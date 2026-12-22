@@ -40,9 +40,9 @@ collections:
       field: "categoria"
       value: "elaborades"
     fields:
-      - {label: "ID únic (auto)", name: "id", widget: "string", required: true, pattern: "^[a-z0-9-]+$", hint: "Identificador únic en minúscules sense espais (ex: la-pebre). Es genera automàticament."}
+      - {label: "ID únic (auto)", name: "id", widget: "string", required: true, pattern: ['^[a-z0-9-]+$', 'Només minúscules, números i guions'], hint: "Identificador únic en minúscules sense espais (ex: la-pebre). Es genera automàticament."}
       - {label: "Nom", name: "nom", widget: "string", required: true}
-      - {label: "Slug (URL)", name: "slug", widget: "string", required: true, pattern: "^[a-z0-9-]+$", hint: "URL amigable (ex: la-pebre). Ha de coincidir amb l'ID."}
+      - {label: "Slug (URL)", name: "slug", widget: "string", required: true, pattern: ['^[a-z0-9-]+$', 'Només minúscules, números i guions'], hint: "URL amigable (ex: la-pebre). Ha de coincidir amb l'ID."}
       - {label: "Categoria", name: "categoria", widget: "select", default: "elaborades", options: ["elaborades", "senzilles"], required: true}
       - {label: "Preu (€)", name: "preu", widget: "number", required: true, min: 0, step: 0.01, valueType: "float"}
       - {label: "Descripció curta", name: "descripcioCurta", widget: "text", required: true, hint: "Màx. 200 caràcters. Es mostra a les llistes."}
@@ -69,9 +69,9 @@ collections:
       field: "categoria"
       value: "senzilles"
     fields:
-      - {label: "ID únic (auto)", name: "id", widget: "string", required: true, pattern: "^[a-z0-9-]+$", hint: "Identificador únic en minúscules sense espais (ex: la-manolita)."}
+      - {label: "ID únic (auto)", name: "id", widget: "string", required: true, pattern: ['^[a-z0-9-]+$', 'Només minúscules, números i guions'], hint: "Identificador únic en minúscules sense espais (ex: la-manolita)."}
       - {label: "Nom", name: "nom", widget: "string", required: true}
-      - {label: "Slug (URL)", name: "slug", widget: "string", required: true, pattern: "^[a-z0-9-]+$", hint: "URL amigable (ex: la-manolita). Ha de coincidir amb l'ID."}
+      - {label: "Slug (URL)", name: "slug", widget: "string", required: true, pattern: ['^[a-z0-9-]+$', 'Només minúscules, números i guions'], hint: "URL amigable (ex: la-manolita). Ha de coincidir amb l'ID."}
       - {label: "Categoria", name: "categoria", widget: "select", default: "senzilles", options: ["elaborades", "senzilles"], required: true}
       - {label: "Preu (€)", name: "preu", widget: "number", required: true, min: 0, step: 0.01, valueType: "float"}
       - {label: "Descripció curta", name: "descripcioCurta", widget: "text", required: true, hint: "Màx. 200 caràcters."}
