@@ -10,16 +10,8 @@ export default function Header() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegació principal">
         <div className="flex items-center justify-between h-16 sm:h-20">
           <a href="/" className="flex items-center gap-2 animate-fade-in" aria-label="GLAMXET - Inici">
-            <svg className="w-10 h-10 sm:w-12 sm:h-12 text-glamxet-terracotta" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M60 15 L30 75 L90 75 Z" stroke="#D47B4A" strokeWidth="3" fill="#FDF8F3"/>
-              <path d="M45 75 L35 95" stroke="#8BA896" strokeWidth="2.5" strokeLinecap="round"/>
-              <path d="M55 75 L50 95" stroke="#8BA896" strokeWidth="2.5" strokeLinecap="round"/>
-              <path d="M65 75 L70 95" stroke="#8BA896" strokeWidth="2.5" strokeLinecap="round"/>
-              <path d="M75 75 L85 95" stroke="#8BA896" strokeWidth="2.5" strokeLinecap="round"/>
-              <circle cx="90" cy="25" r="12" fill="#D4A84A"/>
-              <text x="60" y="110" fontFamily="Georgia, serif" fontSize="11" fontWeight="600" fill="#3D3D3D" textAnchor="middle">GLAMXET</text>
-            </svg>
-            <span className="font-display font-semibold text-xl sm:text-2xl text-glamxet-charcoal hidden sm:block">GLAMXET</span>
+            <img src="/images/logo-arbres.png" alt="" className="h-12 sm:h-16 w-auto" />
+            <img src="/images/logo-nom.png" alt="glamxet" className="h-9 sm:h-11 w-auto" />
           </a>
 
           <div className="hidden md:flex items-center gap-8">

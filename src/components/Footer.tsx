@@ -8,16 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div className="lg:col-span-1">
             <a href="/" className="flex items-center gap-2 mb-6" aria-label="GLAMXET - Inici">
-              <svg className="w-10 h-10 text-glamxet-terracottaLight" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M60 15 L30 75 L90 75 Z" stroke="#D47B4A" strokeWidth="3" fill="#FDF8F3"/>
-                <path d="M45 75 L35 95" stroke="#8BA896" strokeWidth="2.5" strokeLinecap="round"/>
-                <path d="M55 75 L50 95" stroke="#8BA896" strokeWidth="2.5" strokeLinecap="round"/>
-                <path d="M65 75 L70 95" stroke="#8BA896" strokeWidth="2.5" strokeLinecap="round"/>
-                <path d="M75 75 L85 95" stroke="#8BA896" strokeWidth="2.5" strokeLinecap="round"/>
-                <circle cx="90" cy="25" r="12" fill="#D4A84A"/>
-                <text x="60" y="110" fontFamily="Georgia, serif" fontSize="11" fontWeight="600" fill="#3D3D3D" textAnchor="middle">GLAMXET</text>
-              </svg>
-              <span className="font-display font-semibold text-xl text-glamxet-cream">GLAMXET</span>
+              <img src="/images/logo-glamxet-clar.png" alt="glamxet" className="h-36 w-auto" />
             </a>
             
             <p className="font-accent italic text-glamxet-sand text-sm sm:text-base leading-relaxed mb-6">{textos.peu.lema}</p>
