@@ -55,6 +55,4 @@
 #   node_bundler = "esbuild"
 #   external_node_modules = ["@stripe/stripe-js", "stripe"]
 
-# Plugins
-[[plugins]]
-  package = "@netlify/functions-git-gateway"
+# Plugins
