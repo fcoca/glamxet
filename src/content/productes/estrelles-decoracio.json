@@ -1,0 +1,16 @@
+{
+  "id": "estrelles-decoracio",
+  "nom": "Estrelles de decoració",
+  "slug": "estrelles-decoracio",
+  "categoria": "senzilles",
+  "preu": 15,
+  "descripcioCurta": "Estrelles tèxtils per decorar espais màgics. Pack de 3 unitats.",
+  "descripcioLlarga": "Un conjunt de 3 estrelles fetes a mà per penjar, decorar el sostre, la paret o on la imaginació porti. Colors suaus i materials naturals.",
+  "imatgePrincipal": "/images/placeholder-estrelles.jpg",
+  "galeriaImatges": [],
+  "destacat": false,
+  "ordre": 3,
+  "etiquetes": ["accessible", "decoració", "estrelles", "pack 3", "fent a mà"],
+  "stock": 40,
+  "packagingPersonalitzat": false
+}

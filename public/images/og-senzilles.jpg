@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect fill="#FDF8F3" width="1200" height="630"/>
+  <text x="600" y="280" font-family="Georgia, serif" font-size="48" font-weight="600" fill="#3D3D3D" text-anchor="middle">GLAMXET</text>
+  <text x="600" y="340" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#8B7D6E" text-anchor="middle">Companys tèxtils artesanals</text>
+  <circle cx="950" cy="100" r="80" fill="#D4A84A"/>
+  <path d="M300 400 L150 550 L450 550 Z" stroke="#D47B4A" stroke-width="3" fill="#FDF8F3"/>
+  <path d="M250 550 L200 600" stroke="#8BA896" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M300 550 L275 600" stroke="#8BA896" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M350 550 L350 600" stroke="#8BA896" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M400 550 L425 600" stroke="#8BA896" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

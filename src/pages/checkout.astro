@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CheckoutPage from '../components/CheckoutPage.tsx';
+---
+
+<Layout 
+  title="Finalitzar compra | GLAMXET"
+  description="Completa el teu pedit de forma segura amb Stripe, PayPal o Bizum."
+  noIndex={true}
+>
+  <CheckoutPage client:only="react" />
+</Layout>

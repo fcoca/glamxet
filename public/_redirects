@@ -1,0 +1,19 @@
+# Netlify Redirects per GLAMXET
+# Documentació: https://docs.netlify.com/routing/redirects/
+
+# Decap CMS - Git Gateway
+/admin/*  /.netlify/functions/git-gateway/:splat  200
+
+# Pàgines d'èxit/cancel·lació de comanda
+/comanda/exit         /comanda/exit/        200
+/comanda/cancel-lat   /comanda/cancel-lat/  200
+
+# API Routes
+/api/*                /.netlify/functions/:splat  200
+
+# Headers de seguretat
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

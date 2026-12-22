@@ -1,16 +1,54 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.tsx';
+import ProductGrid from '../components/ProductGrid.astro';
+import InstagramFeed from '../components/InstagramFeed.tsx';
+import { getCollection } from 'astro:content';
+
+const productes = await getCollection('productes');
+const elaborades = productes.filter(p => p.data.categoria === 'elaborades').sort((a, b) => (a.data.ordre || 0) - (b.data.ordre || 0));
+const senzilles = productes.filter(p => p.data.categoria === 'senzilles').sort((a, b) => (a.data.ordre || 0) - (b.data.ordre || 0));
+const destacats = productes.filter(p => p.data.destacat).sort((a, b) => (a.data.ordre || 0) - (b.data.ordre || 0)).slice(0, 4);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout 
+  title="GLAMXET - Companys tèxtils artesanals"
+  description="Descobreix els personatges tèxtils de GLAMXET: creacions artesanals fetes a mà per Sònia Rodríguez. Elaborades amb packaging personalitzat i línies accessibles. Companys per l'aventura de jugar."
+  image="/images/og-home.jpg"
+>
+  <Hero
+    title="Companys tèxtils per l'aventura de jugar, expressar-se i entendre el món"
+    subtitle="Creacions artesanals fetes a mà amb amor a Catalunya. Cada peça és única, com tu."
+    ctaText="Veure elaborades (Premium)"
+    ctaHref="/elaborades"
+    secondaryCtaText="Veure senzilles (Accessibles)"
+    secondaryCtaHref="/senzilles"
+    backgroundImage="/images/pebre1.jpg"
+    client:load
+  />
+
+  <section class="section-container" aria-labelledby="destacats-title">
+    <div class="flex items-center justify-between mb-8">
+      <h2 id="destacats-title" class="font-display text-2xl sm:text-3xl text-glamxet-charcoal">Destacats</h2>
+    </div>
+    <ProductGrid products={destacats.map(p => p.data)} />
+    
+    <div class="text-center mt-12">
+      <a href="/elaborades" class="btn-primary mr-4">Veure totes les Elaborades</a>
+      <a href="/senzilles" class="btn-outline">Veure totes les Senzilles</a>
+    </div>
+  </section>
+
+  <section class="section-container bg-glamxet-cream" aria-labelledby="instagram-title">
+    <div class="mb-8 text-center">
+      <h2 id="instagram-title" class="font-display text-2xl sm:text-3xl text-glamxet-charcoal mb-2">@amblaltrama</h2>
+      <p class="font-accent italic text-glamxet-charcoalLight">El dia a dia del taller, processos i inspirations.</p>
+    </div>
+    <InstagramFeed client:load />
+    <div class="text-center mt-8">
+      <a href="https://instagram.com/amblaltrama" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        Seguir a Instagram →
+      </a>
+    </div>
+  </section>
+</Layout>

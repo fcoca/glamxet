@@ -1,0 +1,23 @@
+---
+import LayoutWrapper from '../components/LayoutWrapper.astro';
+const { 
+  title, 
+  description = 'GLAMXET - Companys tèxtils artesanals fets a mà per Sònia Rodríguez. Personatges tèxtils premium i accessibles per jugar, expressar-se i entendre el món.',
+  image = '/images/og-default.jpg',
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  noIndex = false,
+} = Astro.props;
+---
+<LayoutWrapper 
+  title={title}
+  description={description}
+  image={image}
+  type={type}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  noIndex={noIndex}
+>
+  <slot />
+</LayoutWrapper>

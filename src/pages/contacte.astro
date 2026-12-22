@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.tsx';
+---
+
+<Layout 
+  title="Contacte | GLAMXET"
+  description="Contacta amb GLAMXET: dubtes, comandes personalitzades, col·laboracions o simplement per saludar. La Sònia t'escoltarà."
+  image="/images/og-contacte.jpg"
+>
+  <section class="section-container">
+    <div class="max-w-3xl mx-auto">
+      <header class="text-center mb-12">
+        <h1 class="font-display text-3xl sm:text-4xl text-glamxet-charcoal mb-4">Contacte</h1>
+        <p class="font-accent italic text-lg text-glamxet-charcoalLight">
+          Tinc ganes de escoltar-te. Escrig-me el que necessitis.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+        <div class="space-y-6">
+          <div class="bg-glamxet-white rounded-2xl p-6 shadow-soft">
+            <h2 class="font-display text-xl text-glamxet-charcoal mb-4">Informació de contacte</h2>
+            <dl class="space-y-4 font-body text-glamxet-charcoal">
+              <div class="flex items-start gap-3">
+                <dt class="font-semibold min-w-[100px]">Email</dt>
+                <dd><a href="mailto:glamxet@gmail.com" class="text-glamxet-terracotta hover:underline">glamxet@gmail.com</a></dd>
+              </div>
+              <div class="flex items-start gap-3">
+                <dt class="font-semibold min-w-[100px]">Telèfon</dt>
+                <dd><a href="tel:+34606903663" class="text-glamxet-terracotta hover:underline">606 90 36 63</a></dd>
+              </div>
+              <div class="flex items-start gap-3">
+                <dt class="font-semibold min-w-[100px]">Instagram</dt>
+                <dd><a href="https://instagram.com/amblaltrama" target="_blank" rel="noopener noreferrer" class="text-glamxet-terracotta hover:underline">@amblaltrama</a></dd>
+              </div>
+              <div class="flex items-start gap-3">
+                <dt class="font-semibold min-w-[100px]">Taller</dt>
+                <dd>Catalunya (visita per cita prèvia)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="bg-glamxet-terracottaLight rounded-2xl p-6">
+            <h2 class="font-display text-xl text-glamxet-charcoal mb-3">Comandes personalitzades</h2>
+            <p class="font-body text-glamxet-charcoal mb-4">
+              Vols un personatge únic? Un regal especial? Una col·laboració? Escrig-m'explicant la teva idea i en parlem.
+            </p>
+            <ul class="font-body text-sm text-glamxet-charcoal space-y-2">
+              <li>• Personatges a mida (colors, mides, detalls)</li>
+              <li>• Packaging personalitzat per regals</li>
+              <li>• Col·laboracions amb marques i botigues</li>
+              <li>• Tallers i activitats creatives</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <ContactForm client:load />
+        </div>
+      </div>
+
+      <div class="text-center pt-8 border-t border-glamxet-sand">
+        <p class="font-body text-glamxet-charcoalLight">
+          Normalment responc en menys de 24h en dies laborables. Si és urgent, truca'm directament.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,16 @@
+{
+  "id": "bosses-animals",
+  "nom": "Bosses animals",
+  "slug": "bosses-animals",
+  "categoria": "senzilles",
+  "preu": 20,
+  "descripcioCurta": "Bosses de tela amb disseny d'animals. Pràctiques i boniques.",
+  "descripcioLlarga": "Bosses de tela reutilitzables amb estampats d'animals fets a mà. Perfectes per guardar joguines, roba o com a bossa de compra sostenible. Dissenys únics GLAMXET.",
+  "imatgePrincipal": "/images/placeholder-bosses.jpg",
+  "galeriaImatges": [],
+  "destacat": false,
+  "ordre": 4,
+  "etiquetes": ["accessible", "bosses", "animals", "sostenible", "reutilitzable"],
+  "stock": 35,
+  "packagingPersonalitzat": false
+}

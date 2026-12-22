@@ -1,0 +1,16 @@
+# robots.txt per GLAMXET
+User-agent: *
+Allow: /
+
+# Disallow admin i API
+Disallow: /admin/
+Disallow: /api/
+Disallow: /carret
+Disallow: /checkout
+Disallow: /comanda/
+
+# Sitemap
+Sitemap: https://glamxet.cat/sitemap-index.xml
+
+# Host
+Host: https://glamxet.cat

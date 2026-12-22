@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  return [
+    { params: { slug: 'exit' } },
+    { params: { slug: 'cancel-lat' } },
+  ];
+}
+
+const { slug } = Astro.props;
+const isSuccess = slug === 'exit';
+const isCanceled = slug === 'cancel-lat';
+---
+
+<Layout 
+  title={isSuccess ? "Comanda confirmada | GLAMXET" : "Compra cancel·lada | GLAMXET"}
+  description={isSuccess ? "Gràcies per la teva comanda a GLAMXET. Rebràs un email de confirmació aviat." : "La compra s'ha cancel·lat. El teu carret segueix guardat."}
+  noIndex={true}
+>
+  <section class="section-container min-h-[60vh] flex items-center justify-center" aria-labelledby="order-title">
+    <div class="max-w-md mx-auto text-center animate-fade-in">
+      {isSuccess ? (
+        <>
+          <svg class="w-24 h-24 mx-auto text-glamxet-sage mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
+          </svg>
+          <h1 id="order-title" class="font-display text-3xl text-glamxet-charcoal mb-4">Comanda confirmada!</h1>
+          <p class="font-body text-glamxet-charcoalLight mb-6">Gràcies per confiar en GLAMXET. La teva comanda s'està processant i rebràs un email de confirmació a l'adreça que has indicat.</p>
+          <p class="font-body text-sm text-glamxet-charcoalLight/70 mb-8">Número de comanda: <strong class="font-display">GLX-{new Date().getTime().toString().slice(-6)}</strong></p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/" class="btn-primary">Tornar a l'inici</a>
+            <a href="/qui-soc" class="btn-outline">Coneixer l'història</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <svg class="w-24 h-24 mx-auto text-glamxet-rose mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          <h1 id="order-title" class="font-display text-3xl text-glamxet-charcoal mb-4">Compra cancel·lada</h1>
+          <p class="font-body text-glamxet-charcoalLight mb-6">No s'ha processat cap pagament. El teu carret segueix guardat amb els productes que havies seleccionat.</p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/carret" class="btn-primary">Veure el carret</a>
+            <a href="/" class="btn-outline">Seguir comprant</a>
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,18 @@
+---
+import LayoutReact from './Layout.tsx';
+export const ssr = false;
+---
+<LayoutReact 
+  client:load
+  title={Astro.props.title}
+  description={Astro.props.description}
+  image={Astro.props.image}
+  type={Astro.props.type}
+  publishedTime={Astro.props.publishedTime}
+  modifiedTime={Astro.props.modifiedTime}
+  noIndex={Astro.props.noIndex}
+  pathname={Astro.url.pathname}
+  site={Astro.site}
+>
+  <slot />
+</LayoutReact>

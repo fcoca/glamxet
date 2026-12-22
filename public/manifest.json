@@ -1,0 +1,17 @@
+{
+  "name": "GLAMXET - Companys tèxtils artesanals",
+  "short_name": "GLAMXET",
+  "description": "Creacions artesanals fetes a mà per Sònia Rodríguez. Personatges tèxtils premium i accessibles per jugar, expressar-se i entendre el món.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF8F3",
+  "theme_color": "#D47B4A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

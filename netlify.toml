@@ -1,0 +1,60 @@
+# Netlify Configuration per GLAMXET
+# Documentació: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+# Redirects i headers s'arrencen des de public/_redirects i public/_headers
+
+# Funcions serverless per API
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# Decap CMS - Git Gateway
+[[redirects]]
+  from = "/admin/*"
+  to = "/.netlify/functions/git-gateway/:splat"
+  status = 200
+
+# Single Page App fallback (no necessari per Astro static, però per si de cas)
+# [[redirects]]
+#   from = "/*"
+#   to = "/index.html"
+#   status = 200
+
+# Headers de seguretat globals
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Cache per assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Environment variables (configurar al dashboard de Netlify)
+# [functions]
+#   node_bundler = "esbuild"
+#   external_node_modules = ["@stripe/stripe-js", "stripe"]
+
+# Plugins
+[[plugins]]
+  package = "@netlify/functions-git-gateway"

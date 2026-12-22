@@ -1,0 +1,16 @@
+{
+  "id": "la-polo",
+  "nom": "La Polo",
+  "slug": "la-polo",
+  "categoria": "elaborades",
+  "preu": 44,
+  "descripcioCurta": "Personatge tèxtil d'estil clàssic amb toc modern. Elegància artesanal.",
+  "descripcioLlarga": "La Polo combina la tradició del joguinet de tela amb un disseny contemporani. Les seves línies netes i colors sofisticats en fan una peça atemporal. Amb packaging exclusiu GLAMXET.",
+  "imatgePrincipal": "/images/placeholder-polo.jpg",
+  "galeriaImatges": [],
+  "destacat": false,
+  "ordre": 4,
+  "etiquetes": ["premium", "packaging personalitzat", "personatge tèxtil", "disseny clàssic"],
+  "stock": 9,
+  "packagingPersonalitzat": true
+}

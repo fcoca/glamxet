@@ -1,0 +1,16 @@
+{
+  "id": "la-molles",
+  "nom": "La Molles",
+  "slug": "la-molles",
+  "categoria": "elaborades",
+  "preu": 46,
+  "descripcioCurta": "Personatge tèxtil artesanal amb textura única. Suavetat per acariciar.",
+  "descripcioLlarga": "La Molles destaca per la seva textura especial i el seu tacte increïblement suau. Cada punt està fet amb atenció al detall. Packaging personalitzat inclòs.",
+  "imatgePrincipal": "/images/placeholder-molles.jpg",
+  "galeriaImatges": [],
+  "destacat": false,
+  "ordre": 3,
+  "etiquetes": ["premium", "packaging personalitzat", "personatge tèxtil", "textura especial"],
+  "stock": 7,
+  "packagingPersonalitzat": true
+}

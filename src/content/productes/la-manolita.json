@@ -1,0 +1,16 @@
+{
+  "id": "la-manolita",
+  "nom": "La Manolita",
+  "slug": "la-manolita",
+  "categoria": "senzilles",
+  "preu": 22,
+  "descripcioCurta": "Personatge tèxtil accessible i encisador, fet a mà amb amor.",
+  "descripcioLlarga": "La Manolita forma part de la línia accessible de GLAMXET. És un personatge tèxtil senzill però ple de personalitat, creat per acompanyar en el joc quotidià. Fet a mà amb teixits suaus i colors alegres.",
+  "imatgePrincipal": "/images/manolita01.jpg",
+  "galeriaImatges": ["/images/manolita02.jpg", "/images/manolita03.jpg", "/images/manolita04.jpg"],
+  "destacat": true,
+  "ordre": 1,
+  "etiquetes": ["accessible", "personatge tèxtil", "fent a mà", "joc"],
+  "stock": 25,
+  "packagingPersonalitzat": false
+}

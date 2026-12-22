@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { getCollection } from 'astro:content';
+
+const productes = await getCollection('productes');
+const elaborades = productes.filter(p => p.data.categoria === 'elaborades').sort((a, b) => (a.data.ordre || 0) - (b.data.ordre || 0));
+---
+
+<Layout 
+  title="Elaborades (Premium) | GLAMXET"
+  description="Personatges tèxtils artesanals amb packaging personalitzat, materials selectes i cura al detall. Creacions premium fetes a mà per Sònia Rodríguez."
+  image="/images/og-elaborades.jpg"
+>
+  <section class="section-container" aria-labelledby="page-title">
+    <header class="mb-12 text-center max-w-3xl mx-auto">
+      <h1 id="page-title" class="font-display text-3xl sm:text-4xl text-glamxet-charcoal mb-4">Elaborades <span class="badge-premium ml-2 inline-block mt-2">Premium</span></h1>
+      <p class="font-accent italic text-lg text-glamxet-charcoalLight">
+        Personatges tèxtils amb packaging personalitzat exclusiu. Materials d'alta qualitat, acabats impecables i una atenció al detall que fa cada peça única. Per a qui busca una companya especial per l'aventura de créixer.
+      </p>
+    </header>
+    
+    <ProductGrid products={elaborades.map(p => p.data)} />
+    
+    <div class="text-center mt-16">
+      <a href="/senzilles" class="btn-outline">Veure la línia Senzilles (Accessibles) →</a>
+    </div>
+  </section>
+</Layout>

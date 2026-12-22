@@ -1,0 +1,101 @@
+---
+import Providers from '../components/Providers.tsx';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = 'GLAMXET - Companys tèxtils artesanals fets a mà per Sònia Rodríguez. Personatges tèxtils premium i accessibles per jugar, expressar-se i entendre el món.',
+  image = '/images/og-default.jpg',
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  noIndex = false,
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang=\"ca\" class=\"scroll-smooth\">
+  <head>
+    <meta charset=\"UTF-8\" />
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />
+    <meta name=\"generator\" content={Astro.generator} />
+    
+    <title>{title} | GLAMXET</title>
+    <meta name=\"description\" content={description} />
+    <link rel=\"canonical\" href={new URL(Astro.url.pathname, Astro.site).href} />
+    {noIndex && <meta name=\"robots\" content=\"noindex, nofollow\" />}
+    
+    <meta property=\"og:type\" content={type} />
+    <meta property=\"og:url\" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property=\"og:title\" content={title} />
+    <meta property=\"og:description\" content={description} />
+    <meta property=\"og:image\" content={new URL(image, Astro.site).href} />
+    <meta property=\"og:site_name\" content=\"GLAMXET\" />
+    {publishedTime && <meta property=\"article:published_time\" content={publishedTime} />}
+    {modifiedTime && <meta property=\"article:modified_time\" content={modifiedTime} />}
+    
+    <meta name=\"twitter:card\" content=\"summary_large_image\" />
+    <meta name=\"twitter:title\" content={title} />
+    <meta name=\"twitter:description\" content={description} />
+    <meta name=\"twitter:image\" content={new URL(image, Astro.site).href} />
+    
+    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />
+    <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" />
+    <link rel=\"manifest\" href=\"/manifest.json\" />
+    
+    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />
+    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin=\"anonymous\" />
+    <link rel=\"preconnect\" href=\"https://js.stripe.com\" />
+    <link rel=\"preconnect\" href=\"https://www.paypal.com\" />
+    
+    <link rel=\"stylesheet\" href=\"/src/styles/global.css\" />
+  </head>
+  <body class=\"font-body text-glamxet-charcoal bg-glamxet-cream\">
+    <script is:inline>
+      window.__GLAMXET_CART__ = JSON.parse(localStorage.getItem('glamxet-cart') || '[]');
+    </script>
+    
+    <!-- React Providers wrapper (CartProvider + CartSidebarProvider) -->
+    <Providers client:load pathname={Astro.url.pathname}>
+      <main>
+        <slot />
+      </main>
+    </Providers>
+    
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        const overlay = document.getElementById('overlay');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        
+        function closeMobileMenu() {
+          overlay?.classList.add('hidden');
+          overlay?.classList.remove('opacity-100');
+          mobileMenu?.classList.add('hidden');
+          mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+        }
+        
+        mobileMenuToggle?.addEventListener('click', () => {
+          const isOpen = mobileMenu?.classList.toggle('hidden') === false;
+          mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+          overlay?.classList.toggle('hidden', !isOpen);
+          setTimeout(() => overlay?.classList.toggle('opacity-100', isOpen), 10);
+        });
+        
+        overlay?.addEventListener('click', closeMobileMenu);
+        
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeMobileMenu();
+        });
+      });
+    </script>
+  </body>
+</html>

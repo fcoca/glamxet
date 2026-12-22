@@ -1,0 +1,16 @@
+{
+  "id": "la-orxata",
+  "nom": "La Orxata",
+  "slug": "la-orxata",
+  "categoria": "elaborades",
+  "preu": 42,
+  "descripcioCurta": "Personatge tèxtil refrescant i dolç. La companya ideal per estius infinits.",
+  "descripcioLlarga": "La Orxata evoca la frescor i la dolçor de l'orxata tradicional. Els seus tons clars i suaus transmeten tranquilitat. Creada amb teixits naturals i packaging personalitzat.",
+  "imatgePrincipal": "/images/3orxata.jpg",
+  "galeriaImatges": ["/images/4orxata.jpg", "/images/5orxata.jpg", "/images/6orxata.jpg"],
+  "destacat": true,
+  "ordre": 5,
+  "etiquetes": ["premium", "packaging personalitzat", "personatge tèxtil", "tons clars"],
+  "stock": 12,
+  "packagingPersonalitzat": true
+}

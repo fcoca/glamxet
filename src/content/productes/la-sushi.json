@@ -1,0 +1,16 @@
+{
+  "id": "la-sushi",
+  "nom": "La Sushi",
+  "slug": "la-sushi",
+  "categoria": "senzilles",
+  "preu": 18,
+  "descripcioCurta": "Personatge tèxtil petit i encisador. Diversió en format bolsillo.",
+  "descripcioLlarga": "La Sushi és la petita de la família accessible. El seu format compacte la fa ideal per portar a tot arreu. Feta a mà amb el mateix cariño que les grans.",
+  "imatgePrincipal": "/images/placeholder-sushi.jpg",
+  "galeriaImatges": [],
+  "destacat": false,
+  "ordre": 2,
+  "etiquetes": ["accessible", "personatge tèxtil", "format petit", "portable"],
+  "stock": 30,
+  "packagingPersonalitzat": false
+}

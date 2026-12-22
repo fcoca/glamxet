@@ -1,0 +1,16 @@
+{
+  "id": "la-bombo",
+  "nom": "La Bombó",
+  "slug": "la-bombo",
+  "categoria": "elaborades",
+  "preu": 48,
+  "descripcioCurta": "Personatge tèxtil premium amb packaging exclusiu. Dulça companya per somiar.",
+  "descripcioLlarga": "La Bombó és una creació elaborada amb teixits d'alta qualitat i acabats impecables. El seu disseny rodó i suavet la converteix en la companya perfecta per nens i grans. Ve presentada en packaging personalitzat GLAMXET.",
+  "imatgePrincipal": "/images/placeholder-bombo.jpg",
+  "galeriaImatges": [],
+  "destacat": false,
+  "ordre": 2,
+  "etiquetes": ["premium", "packaging personalitzat", "personatge tèxtil", "fent a mà"],
+  "stock": 8,
+  "packagingPersonalitzat": true
+}

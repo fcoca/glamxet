@@ -1,0 +1,104 @@
+# Decap CMS Configuration per GLAMXET
+# Documentació: https://decapcms.org/docs/configuration-options/
+
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "Crea {{collection}} «{{slug}}»"
+    update: "Actualitza {{collection}} «{{slug}}»"
+    delete: "Elimina {{collection}} «{{slug}}»"
+    uploadMedia: "Puja {{path}}"
+    deleteMedia: "Elimina {{path}}"
+
+# Configuració del lloc
+site_url: https://glamxet.cat
+display_url: https://glamxet.cat
+
+# Configuració de mitjans (imatges)
+media_folder: public/images
+public_folder: /images
+
+# Configuració regional
+locale: ca
+date_format: DD/MM/YYYY
+datetime_format: DD/MM/YYYY HH:mm
+
+# Col·leccions
+collections:
+  # Productes Elaborades (Premium)
+  - name: "productes_elaborades"
+    label: "Productes Elaborades (Premium)"
+    folder: "src/content/productes"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    identifier_field: "nom"
+    summary: "{{nom}} - {{preu}}€ - {{categoria}}"
+    filter:
+      field: "categoria"
+      value: "elaborades"
+    fields:
+      - {label: "ID únic (auto)", name: "id", widget: "string", required: true, pattern: "^[a-z0-9-]+$", hint: "Identificador únic en minúscules sense espais (ex: la-pebre). Es genera automàticament."}
+      - {label: "Nom", name: "nom", widget: "string", required: true}
+      - {label: "Slug (URL)", name: "slug", widget: "string", required: true, pattern: "^[a-z0-9-]+$", hint: "URL amigable (ex: la-pebre). Ha de coincidir amb l'ID."}
+      - {label: "Categoria", name: "categoria", widget: "select", default: "elaborades", options: ["elaborades", "senzilles"], required: true}
+      - {label: "Preu (€)", name: "preu", widget: "number", required: true, min: 0, step: 0.01, valueType: "float"}
+      - {label: "Descripció curta", name: "descripcioCurta", widget: "text", required: true, hint: "Màx. 200 caràcters. Es mostra a les llistes."}
+      - {label: "Descripció llarga", name: "descripcioLlarga", widget: "markdown", required: false, hint: "Descripció completa per a la pàgina de producte."}
+      - {label: "Imatge principal", name: "imatgePrincipal", widget: "image", required: true, media_library: {config: {multiple: false}}}
+      - {label: "Galeria d'imatges", name: "galeriaImatges", widget: "list", required: false, field: {label: "Imatge", name: "imatge", widget: "image", media_library: {config: {multiple: false}}}}
+      - {label: "Destacat a l'inici", name: "destacat", widget: "boolean", default: false, required: false}
+      - {label: "Ordre de visualització", name: "ordre", widget: "number", default: 0, required: false, min: 0}
+      - {label: "Etiquetes", name: "etiquetes", widget: "list", required: false, field: {label: "Etiqueta", name: "etiqueta", widget: "string"}}
+      - {label: "Stock", name: "stock", widget: "number", default: 99, required: false, min: 0, valueType: "int"}
+      - {label: "Packaging personalitzat", name: "packagingPersonalitzat", widget: "boolean", default: true, required: false}
+
+  # Productes Senzilles (Accessibles)
+  - name: "productes_senzilles"
+    label: "Productes Senzilles (Accessibles)"
+    folder: "src/content/productes"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    identifier_field: "nom"
+    summary: "{{nom}} - {{preu}}€ - {{categoria}}"
+    filter:
+      field: "categoria"
+      value: "senzilles"
+    fields:
+      - {label: "ID únic (auto)", name: "id", widget: "string", required: true, pattern: "^[a-z0-9-]+$", hint: "Identificador únic en minúscules sense espais (ex: la-manolita)."}
+      - {label: "Nom", name: "nom", widget: "string", required: true}
+      - {label: "Slug (URL)", name: "slug", widget: "string", required: true, pattern: "^[a-z0-9-]+$", hint: "URL amigable (ex: la-manolita). Ha de coincidir amb l'ID."}
+      - {label: "Categoria", name: "categoria", widget: "select", default: "senzilles", options: ["elaborades", "senzilles"], required: true}
+      - {label: "Preu (€)", name: "preu", widget: "number", required: true, min: 0, step: 0.01, valueType: "float"}
+      - {label: "Descripció curta", name: "descripcioCurta", widget: "text", required: true, hint: "Màx. 200 caràcters."}
+      - {label: "Descripció llarga", name: "descripcioLlarga", widget: "markdown", required: false, hint: "Descripció completa per a la pàgina de producte."}
+      - {label: "Imatge principal", name: "imatgePrincipal", widget: "image", required: true, media_library: {config: {multiple: false}}}
+      - {label: "Galeria d'imatges", name: "galeriaImatges", widget: "list", required: false, field: {label: "Imatge", name: "imatge", widget: "image", media_library: {config: {multiple: false}}}}
+      - {label: "Destacat a l'inici", name: "destacat", widget: "boolean", default: false, required: false}
+      - {label: "Ordre de visualització", name: "ordre", widget: "number", default: 0, required: false, min: 0}
+      - {label: "Etiquetes", name: "etiquetes", widget: "list", required: false, field: {label: "Etiqueta", name: "etiqueta", widget: "string"}}
+      - {label: "Stock", name: "stock", widget: "number", default: 99, required: false, min: 0, valueType: "int"}
+      - {label: "Packaging personalitzat", name: "packagingPersonalitzat", widget: "boolean", default: false, required: false}
+
+# Configuració global del lloc (opcional)
+# - name: "configuracio"
+#   label: "Configuració del lloc"
+#   files:
+#     - name: "site"
+#       label: "Dades generals"
+#       file: "src/data/site.json"
+#       fields:
+#         - {label: "Títol del lloc", name: "title", widget: "string"}
+#         - {label: "Descripció", name: "description", widget: "text"}
+#         - {label: "Email contacte", name: "contactEmail", widget: "string"}
+#         - {label: "Telèfon", name: "phone", widget: "string"}
+#         - {label: "Instagram", name: "instagram", widget: "string"}
+
+# Configuració de previsualització (opcional, requereix preview server)
+# preview:
+#   path: "/api/cms-preview"
+#   target: "_blank"

@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-body text-glamxet-charcoal bg-glamxet-cream antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold text-glamxet-charcoal;
+  }
+  
+  ::selection {
+    @apply bg-glamxet-terracottaLight text-glamxet-white;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full font-body font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-glamxet-terracotta text-glamxet-white hover:bg-glamxet-terracottaLight focus:ring-glamxet-terracotta;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-glamxet-sage text-glamxet-white hover:bg-glamxet-sageLight focus:ring-glamxet-sage;
+  }
+  
+  .btn-outline {
+    @apply btn border-2 border-glamxet-terracotta text-glamxet-terracotta hover:bg-glamxet-terracotta hover:text-glamxet-white focus:ring-glamxet-terracotta;
+  }
+  
+  .btn-ghost {
+    @apply btn text-glamxet-charcoalLight hover:text-glamxet-terracotta hover:bg-glamxet-sand focus:ring-glamxet-terracotta;
+  }
+  
+  .card {
+    @apply bg-glamxet-white rounded-2xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-medium;
+  }
+  
+  .card-hover-lift {
+    @apply hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-glamxet-sand bg-glamxet-white text-glamxet-charcoal placeholder-glamxet-charcoalLight focus:outline-none focus:ring-2 focus:ring-glamxet-terracottaLight focus:border-transparent transition-all duration-200;
+  }
+  
+  .label-field {
+    @apply block text-sm font-medium text-glamxet-charcoalLight mb-1;
+  }
+  
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-premium {
+    @apply badge bg-glamxet-mustardLight text-glamxet-charcoal;
+  }
+  
+  .badge-accessible {
+    @apply badge bg-glamxet-sageLight text-glamxet-charcoal;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: 0 2px 15px -3px rgba(61, 61, 61, 0.07), 0 10px 20px -2px rgba(61, 61, 61, 0.04);
+  }
+  
+  .shadow-medium {
+    box-shadow: 0 4px 25px -5px rgba(61, 61, 61, 0.1), 0 20px 40px -5px rgba(61, 61, 61, 0.06);
+  }
+  
+  .shadow-lg {
+    box-shadow: 0 10px 40px -10px rgba(61, 61, 61, 0.15), 0 30px 60px -10px rgba(61, 61, 61, 0.08);
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* Decap CMS styles */
+.decap-cms-preview {
+  @apply font-body text-glamxet-charcoal;
+}
+
+/* Scrollbar personalitzada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-glamxet-sand;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-glamxet-terracottaLight rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-glamxet-terracotta;
+}
+
+/* Focus visible per accessibilitat */
+:focus-visible {
+  @apply outline-none ring-2 ring-glamxet-terracotta ring-offset-2 ring-offset-glamxet-cream;
+}

@@ -1,0 +1,33 @@
+# Netlify Headers per GLAMXET
+# Documentació: https://docs.netlify.com/routing/headers/
+
+# Cache per assets estàtics
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML - no cache (perquè pot canviar)
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Decap CMS
+/admin/*
+  Cache-Control: no-store, must-revalidate
+  X-Frame-Options: SAMEORIGIN
+
+# API
+/api/*
+  Cache-Control: no-store
+  Access-Control-Allow-Origin: *
+
+# Seguretat general
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://js.stripe.com" "https://www.paypal.com")

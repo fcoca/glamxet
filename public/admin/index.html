@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLAMXET - Administrador de continguts</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/decap-cms@3.2.2/dist/decap-cms.css" />
+  </head>
+  <body>
+    <script>
+      // Netlify Identity widget
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', (user) => {
+          if (!user) {
+            window.netlifyIdentity.on('login', () => {
+              document.location.href = '/admin/';
+            });
+          }
+        });
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.2.2/dist/decap-cms.js"></script>
+  </body>
+</html>

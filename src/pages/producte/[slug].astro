@@ -1,0 +1,135 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const productes = await getCollection('productes');
+  return productes.map(p => ({
+    params: { slug: p.data.slug },
+    props: { product: p.data }
+  }));
+}
+
+const { product } = Astro.props;
+
+const categoriaLabels = {
+  elaborades: 'Premium',
+  senzilles: 'Accessible'
+};
+---
+
+<Layout 
+  title={`${product.nom} | GLAMXET`}
+  description={`${product.descripcioCurta} - ${product.preu.toFixed(2)} €`}
+  image={product.imatgePrincipal}
+  type="article"
+>
+  <section class="section-container" aria-labelledby="product-title">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+      <div class="space-y-4">
+        <div class="relative aspect-[4/5] overflow-hidden bg-glamxet-sand rounded-2xl">
+          <img
+            src={product.imatgePrincipal}
+            alt={`${product.nom} - Vista principal`}
+            class="w-full h-full object-cover"
+          />
+          {product.packagingPersonalitzat && (
+            <div class="absolute top-4 left-4 right-4 flex flex-wrap gap-2">
+              <span class={product.categoria === 'elaborades' ? 'badge-premium' : 'badge-accessible'}>{categoriaLabels[product.categoria]}</span>
+              <span class="badge bg-glamxet-roseLight text-glamxet-charcoal">Packaging personalitzat</span>
+              {product.destacat && (
+                <span class="badge bg-glamxet-mustardLight text-glamxet-charcoal">Destacat</span>
+              )}
+            </div>
+          )}
+        </div>
+        
+        {(product.galeriaImatges && product.galeriaImatges.length > 0) && (
+          <div class="flex gap-3 overflow-x-auto pb-2" role="list" aria-label="Imatges del producte">
+            {(product.galeriaImatges || []).map((img, index) => (
+              <div key={index} class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 border-glamxet-sand" role="listitem">
+                <img src={img.imatge || img} alt={`${product.nom} - Imatge ${index + 1}`} class="w-full h-full object-cover" />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="lg:sticky lg:top-24">
+        <div class="space-y-6">
+          <div>
+            <span class={product.categoria === 'elaborades' ? 'badge-premium' : 'badge-accessible'}>
+              {categoriaLabels[product.categoria]}
+            </span>
+            {product.packagingPersonalizat && (
+              <span class="badge bg-glamxet-roseLight text-glamxet-charcoal ml-2">Packaging personalitzat</span>
+            )}
+            {product.destacat && (
+              <span class="badge bg-glamxet-mustardLight text-glamxet-charcoal ml-2">Destacat</span>
+            )}
+          </div>
+
+          <h1 id="product-title" class="font-display text-3xl sm:text-4xl text-glamxet-charcoal">{product.nom}</h1>
+
+          <p class="font-display font-semibold text-3xl text-glamxet-terracotta">{product.preu.toFixed(2)} €</p>
+
+          <div class="prose prose-glamxet max-w-none font-body text-glamxet-charcoalLight">
+            <p class="text-lg leading-relaxed">{product.descripcioCurta}</p>
+            {product.descripcioLlarga && (
+              <p class="mt-4 leading-relaxed">{product.descripcioLlarga}</p>
+            )}
+          </div>
+
+          {product.etiquetes && product.etiquetes.length > 0 && (
+            <div class="flex flex-wrap gap-2" aria-label="Etiquetes">
+              {product.etiquetes.map((tag) => (
+                <span key={tag} class="badge bg-glamxet-sand text-glamxet-charcoal">{tag}</span>
+              ))}
+            </div>
+          )}
+
+          <form action="/api/add-to-cart" method="POST" class="w-full">
+            <input type="hidden" name="id" value={product.id} />
+            <input type="hidden" name="nom" value={product.nom} />
+            <input type="hidden" name="preu" value={product.preu} />
+            <input type="hidden" name="imatge" value={product.imatgePrincipal} />
+            <input type="hidden" name="redirect" value="/carret" />
+            <button type="submit" class="btn-primary w-full py-5 text-xl" aria-label={`Afegir ${product.nom} al carret`}>
+              Afegir al carret
+            </button>
+          </form>
+
+          <div class="pt-4 border-t border-glamxet-sand space-y-4 text-sm text-glamxet-charcoalLight">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-glamxet-sage flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span>Enviament a tota Catalunya i Espanya peninsular</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-glamxet-sage flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>Pagament segur: Stripe · PayPal · Bizum (properament)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-glamxet-sage flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Fet a mà a Catalunya amb materials sostenibles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {product.descripcioLlarga && (
+      <div class="mt-16 pt-12 border-t border-glamxet-sand">
+        <h2 class="font-display text-2xl text-glamxet-charcoal mb-6">Detalls del producte</h2>
+        <div class="prose prose-glamxet max-w-none font-body text-glamxet-charcoalLight">
+          {product.descripcioLlarga}
+        </div>
+      </div>
+    )}
+  </section>
+</Layout>

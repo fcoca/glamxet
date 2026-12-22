@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Qui sóc | GLAMXET"
+  description="Coneix la Sònia Rodríguez, creadora de personatges tèxtils artesanals. El taller, el procés creatiu i la història darrera de GLAMXET."
+  image="/images/og-qui-soc.jpg"
+>
+  <section class="section-container">
+    <div className="max-w-4xl mx-auto">
+      <header className="text-center mb-16">
+        <h1 className="font-display text-3xl sm:text-4xl text-glamxet-charcoal mb-6">Qui sóc</h1>
+        <p className="font-accent italic text-xl text-glamxet-charcoalLight max-w-2xl mx-auto">
+          "Companys tèxtils per l'aventura de jugar, expressar-se i entendre el món"
+        </p>
+      </header>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+        <div>
+          <img 
+            src="/images/sonia-taller.jpg" 
+            alt="Sònia Rodríguez al taller creant personatges tèxtils"
+            className="w-full aspect-[4/5] object-cover rounded-2xl shadow-lg"
+          />
+        </div>
+        <div className="space-y-6">
+          <p className="font-body text-lg text-glamxet-charcoal leading-relaxed">
+            Soc <strong>Sònia Rodríguez</strong>, creadora de personatges tèxtils i la persona darrere de GLAMXET. Des de petita he tingut les mans ocupades: cosir, trencar, volver a cosir, inventar històries amb retalls de tela i botons.
+          </p>
+          <p className="font-body text-glamxet-charcoal leading-relaxed">
+            GLAMXET neix de la necessitat de crear objectes que acompanyin. No només joguines, sinó companys: presència silenciosa, testura acoliment, forma amable. Cada peça és feta a mà al meu taller a Catalunya, amb temps, atenció i materials escollits un a un.
+          </p>
+          <p className="font-body text-glamxet-charcoal leading-relaxed">
+            Creic que els objectes que nosaltres triem per envoltar-nos diuen qui som. Un personatge tèxtil pot ser un confident, un testigo del creixement, una excusa per imaginar mons nous. Per això cada creació porta una part de mi: la paciència del punt a punt, la decisió del color, la cura de l'acabat.
+          </p>
+        </div>
+      </div>
+
+      <div className="bg-glamxet-white rounded-2xl p-8 sm:p-12 shadow-soft mb-16">
+        <h2 className="font-display text-2xl text-glamxet-charcoal mb-8 text-center">El procés</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div className="text-center">
+            <div className="w-16 h-16 mx-auto mb-4 bg-glamxet-terracottaLight rounded-full flex items-center justify-center">
+              <svg className="w-8 h-8 text-glamxet-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h3 className="font-display text-lg text-glamxet-charcoal mb-2">Disseny i patrons</h3>
+            <p className="font-body text-sm text-glamxet-charcoalLight">Cada personatge neix d'un dibuix a mà, provat en paper i ajustat fins que la forma és perfecta.</p>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 mx-auto mb-4 bg-glamxet-sageLight rounded-full flex items-center justify-center">
+              <svg className="w-8 h-8 text-glamxet-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </div>
+            <h3 className="font-display text-lg text-glamxet-charcoal mb-2">Tall i selecció</h3>
+            <p className="font-body text-sm text-glamxet-charcoalLight">Tricotoses, lliners i cotons ecològics. Cada talla es talla a mà, respeitant el fil del teixit.</p>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 mx-auto mb-4 bg-glamxet-mustardLight rounded-full flex items-center justify-center">
+              <svg className="w-8 h-8 text-glamxet-mustard" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            <h3 className="font-display text-lg text-glamxet-charcoal mb-2">Cosit i acabat</h3>
+            <p className="font-body text-sm text-glamxet-charcoalLight">Cosit a mà i màquina, omplert amb fibres reciclades. Ulls, nassos i detalls bordats un a un.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="text-center">
+        <h2 className="font-display text-2xl text-glamxet-charcoal mb-4">Vols saber més?</h2>
+        <p className="font-body text-glamxet-charcoalLight mb-6 max-w-xl mx-auto">
+          Cada peça té la seva història. Si tens curiositat pel procés, vols una comanda personalitzada o simplement vols saludar, m'agrada escoltar.
+        </p>
+        <a href="/contacte" className="btn-primary inline-block">Contactar amb la Sònia →</a>
+      </div>
+    </div>
+  </section>
+</Layout>

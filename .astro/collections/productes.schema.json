@@ -1,0 +1,83 @@
+{
+  "$ref": "#/definitions/productes",
+  "definitions": {
+    "productes": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "nom": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "categoria": {
+          "type": "string",
+          "enum": [
+            "elaborades",
+            "senzilles"
+          ]
+        },
+        "preu": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "descripcioCurta": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "descripcioLlarga": {
+          "type": "string"
+        },
+        "imatgePrincipal": {
+          "type": "string"
+        },
+        "galeriaImatges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "destacat": {
+          "type": "boolean",
+          "default": false
+        },
+        "ordre": {
+          "type": "number",
+          "default": 0
+        },
+        "etiquetes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stock": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 99
+        },
+        "packagingPersonalitzat": {
+          "type": "boolean",
+          "default": false
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "nom",
+        "slug",
+        "categoria",
+        "preu",
+        "descripcioCurta",
+        "imatgePrincipal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

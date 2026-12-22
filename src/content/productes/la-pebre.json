@@ -1,0 +1,16 @@
+{
+  "id": "la-pebre",
+  "nom": "La Pebre",
+  "slug": "la-pebre",
+  "categoria": "elaborades",
+  "preu": 45,
+  "descripcioCurta": "Personatge tèxtil artesanal amb packaging personalitzat. Company per l'aventura de jugar.",
+  "descripcioLlarga": "La Pebre és una creació única, feta a mà amb teixits seleccionats i emplomallada amb cura. Cada peça porta la seva pròpia personalitat i ve presentada en un packaging exclusiu dissenyat per GLAMXET. Ideal per regalar o col·leccionar.",
+  "imatgePrincipal": "/images/pebre1.jpg",
+  "galeriaImatges": ["/images/pebre2.jpg", "/images/pebre3.jpg", "/images/pebre4.jpg", "/images/pebre1_25N.jpg"],
+  "destacat": true,
+  "ordre": 1,
+  "etiquetes": ["premium", "packaging personalitzat", "personatge tèxtil", "fent a mà"],
+  "stock": 10,
+  "packagingPersonalitzat": true
+}

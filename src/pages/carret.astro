@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CartPage from '../components/CartPage.tsx';
+---
+
+<Layout 
+  title="El meu carret | GLAMXET"
+  description="Revisa els teus companys tèxtils seleccionats i finalitza la compra."
+  noIndex={true}
+>
+  <CartPage client:only="react" />
+</Layout>

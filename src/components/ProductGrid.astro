@@ -1,0 +1,99 @@
+---
+interface Props {
+  products: Array<{
+    id: string;
+    nom: string;
+    slug: string;
+    categoria: 'elaborades' | 'senzilles';
+    preu: number;
+    descripcioCurta: string;
+    imatgePrincipal: string;
+    destacat?: boolean;
+    packagingPersonalitzat?: boolean;
+    ordre?: number;
+  }>;
+  title?: string;
+  showViewAll?: boolean;
+  viewAllHref?: string;
+}
+const { products, title, showViewAll = false, viewAllHref } = Astro.props;
+---
+{title && (
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="font-display text-2xl sm:text-3xl text-glamxet-charcoal">{title}</h2>
+    {showViewAll && viewAllHref && (
+      <a href={viewAllHref} class="font-body text-sm text-glamxet-sage hover:text-glamxet-terracotta transition-colors font-medium">
+        Veure tots →
+      </a>
+    )}
+  </div>
+)}
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8" role="list">
+  {products.map((product, index) => (
+    <article class="card card-hover-lift group animate-fade-in" style="animation-delay: calc({index % 8} * 100ms)" role="listitem">
+      <div class="relative aspect-[4/5] overflow-hidden bg-glamxet-sand">
+        <a href={`/producte/${product.slug}`} class="block h-full" aria-label={`Veure ${product.nom}`}>
+          <img 
+            src={product.imatgePrincipal} 
+            alt={`${product.nom} - ${product.descripcioCurta}`}
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        </a>
+        
+        <div class="absolute top-3 left-3 right-3 flex flex-wrap gap-2">
+          <span class={product.categoria === 'elaborades' ? 'badge-premium' : 'badge-accessible'}>
+            {product.categoria === 'elaborades' ? 'Premium' : 'Accessible'}
+          </span>
+          {product.packagingPersonalitzat && (
+            <span class="badge bg-glamxet-roseLight text-glamxet-charcoal">Packaging personalitzat</span>
+          )}
+          {product.destacat && (
+            <span class="badge bg-glamxet-mustardLight text-glamxet-charcoal">Destacat</span>
+          )}
+        </div>
+        
+        <form action="/api/add-to-cart" method="POST" class="absolute bottom-3 left-1/2 -translate-x-1/2">
+          <input type="hidden" name="id" value={product.id} />
+          <input type="hidden" name="nom" value={product.nom} />
+          <input type="hidden" name="preu" value={product.preu} />
+          <input type="hidden" name="imatge" value={product.imatgePrincipal} />
+          <input type="hidden" name="redirect" value="/carret" />
+          <button type="submit" class="btn-primary opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 whitespace-nowrap" aria-label={`Afegir ${product.nom} al carret`}>
+            Afegir al carret
+          </button>
+        </form>
+      </div>
+      
+      <div class="p-4 sm:p-5">
+        <h3 class="font-display text-lg sm:text-xl text-glamxet-charcoal mb-1">
+          <a href={`/producte/${product.slug}`} class="hover:text-glamxet-terracotta transition-colors">{product.nom}</a>
+        </h3>
+        <p class="font-body text-sm text-glamxet-charcoalLight mb-3 line-clamp-2">{product.descripcioCurta}</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display font-semibold text-xl text-glamxet-terracotta">{product.preu.toFixed(2)} €</span>
+          <a href={`/producte/${product.slug}`} class="font-body text-sm text-glamxet-sage hover:text-glamxet-terracotta transition-colors font-medium">
+            Veure detalls →
+          </a>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+{products.length === 0 && (
+  <div class="text-center py-16">
+    <p class="font-body text-glamxet-charcoalLight">No hi ha productes en aquesta categoria.</p>
+  </div>
+)}
+
+<style>
+  /* Quick-add to cart via form POST (no JS needed for basic add) */
+  form[action="/api/add-to-cart"] button {
+    @apply btn-primary opacity-0 translate-y-2 transition-all duration-300 whitespace-nowrap;
+  }
+  .group:hover form[action="/api/add-to-cart"] button {
+    @apply opacity-100 translate-y-0;
+  }
+</style>
