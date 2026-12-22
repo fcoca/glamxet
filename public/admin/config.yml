@@ -102,3 +102,66 @@ collections:
 # preview:
 #   path: "/api/cms-preview"
 #   target: "_blank"
+
+  - name: textos
+    label: "Textos de la web"
+    files:
+      - name: inici
+        label: "Inici"
+        file: "src/content/textos/inici.json"
+        fields:
+          - label: "Portada"
+            name: portada
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: text}
+              - {label: "Subtitol", name: subtitol, widget: text}
+              - {label: "Boto elaborades", name: botoElaborades, widget: string}
+              - {label: "Boto senzilles", name: botoSenzilles, widget: string}
+          - label: "Destacats"
+            name: destacats
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Boto elaborades", name: botoElaborades, widget: string}
+              - {label: "Boto senzilles", name: botoSenzilles, widget: string}
+          - label: "Instagram"
+            name: instagram
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Subtitol", name: subtitol, widget: string}
+              - {label: "Boto", name: boto, widget: string}
+      - name: general
+        label: "Menú i peu"
+        file: "src/content/textos/general.json"
+        fields:
+          - label: "Menu"
+            name: menu
+            widget: object
+            fields:
+              - {label: "Elaborades", name: elaborades, widget: string}
+              - {label: "Senzilles", name: senzilles, widget: string}
+              - {label: "Qui soc", name: quiSoc, widget: string}
+              - {label: "Contacte", name: contacte, widget: string}
+          - label: "Peu"
+            name: peu
+            widget: object
+            fields:
+              - {label: "Lema", name: lema, widget: text}
+              - {label: "Presentacio", name: presentacio, widget: text}
+              - {label: "Titol navegacio", name: titolNavegacio, widget: string}
+              - {label: "Enllac elaborades", name: enllacElaborades, widget: string}
+              - {label: "Enllac senzilles", name: enllacSenzilles, widget: string}
+              - {label: "Enllac qui soc", name: enllacQuiSoc, widget: string}
+              - {label: "Enllac contacte", name: enllacContacte, widget: string}
+              - {label: "Titol contacte", name: titolContacte, widget: string}
+              - {label: "Lloc", name: lloc, widget: string}
+              - {label: "Titol connecta", name: titolConnecta, widget: string}
+              - {label: "Camp email", name: campEmail, widget: string}
+              - {label: "Boto", name: boto, widget: string}
+              - {label: "Nota", name: nota, widget: text}
+              - {label: "Drets", name: drets, widget: text}
+              - {label: "Privacitat", name: privacitat, widget: string}
+              - {label: "Condicions", name: condicions, widget: string}
+              - {label: "Cookies", name: cookies, widget: string}

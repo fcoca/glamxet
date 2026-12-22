@@ -1,0 +1,18 @@
+{
+  "portada": {
+    "titol": "Companys tèxtils per l'aventura de jugar, expressar-se i entendre el món",
+    "subtitol": "Creacions artesanals fetes a mà amb amor a Catalunya. Cada peça és única, com tu.",
+    "botoElaborades": "Veure elaborades (Premium)",
+    "botoSenzilles": "Veure senzilles (Accessibles)"
+  },
+  "destacats": {
+    "titol": "Destacats",
+    "botoElaborades": "Veure totes les Elaborades",
+    "botoSenzilles": "Veure totes les Senzilles"
+  },
+  "instagram": {
+    "titol": "@amblaltrama",
+    "subtitol": "El dia a dia del taller, processos i inspirations.",
+    "boto": "Seguir a Instagram →"
+  }
+}

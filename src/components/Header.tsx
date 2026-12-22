@@ -1,3 +1,4 @@
+import textos from '../content/textos/general.json';
 import { useCart } from './CartProvider';
 import CartButton from './CartButton';
 
@@ -22,10 +23,10 @@ export default function Header() {
           </a>
 
           <div className="hidden md:flex items-center gap-8">
-            <a href="/elaborades" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">Elaborades</a>
-            <a href="/senzilles" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">Senzilles</a>
-            <a href="/qui-soc" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">Qui sóc</a>
-            <a href="/contacte" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">Contacte</a>
+            <a href="/elaborades" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">{textos.menu.elaborades}</a>
+            <a href="/senzilles" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">{textos.menu.senzilles}</a>
+            <a href="/qui-soc" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">{textos.menu.quiSoc}</a>
+            <a href="/contacte" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">{textos.menu.contacte}</a>
           </div>
 
           <div className="flex items-center gap-4">
@@ -47,10 +48,10 @@ export default function Header() {
 
         <div id="mobile-menu" className="md:hidden hidden overflow-hidden transition-all duration-300 bg-glamxet-cream border-t border-glamxet-sand">
           <div className="py-4 space-y-2">
-            <a href="/elaborades" className="block px-4 py-2 font-body text-glamxet-charcoal hover:bg-glamxet-sand hover:text-glamxet-terracotta rounded-lg transition-colors">Elaborades</a>
-            <a href="/senzilles" className="block px-4 py-2 font-body text-glamxet-charcoal hover:bg-glamxet-sand hover:text-glamxet-terracotta rounded-lg transition-colors">Senzilles</a>
-            <a href="/qui-soc" className="block px-4 py-2 font-body text-glamxet-charcoal hover:bg-glamxet-sand hover:text-glamxet-terracotta rounded-lg transition-colors">Qui sóc</a>
-            <a href="/contacte" className="block px-4 py-2 font-body text-glamxet-charcoal hover:bg-glamxet-sand hover:text-glamxet-terracotta rounded-lg transition-colors">Contacte</a>
+            <a href="/elaborades" className="block px-4 py-2 font-body text-glamxet-charcoal hover:bg-glamxet-sand hover:text-glamxet-terracotta rounded-lg transition-colors">{textos.menu.elaborades}</a>
+            <a href="/senzilles" className="block px-4 py-2 font-body text-glamxet-charcoal hover:bg-glamxet-sand hover:text-glamxet-terracotta rounded-lg transition-colors">{textos.menu.senzilles}</a>
+            <a href="/qui-soc" className="block px-4 py-2 font-body text-glamxet-charcoal hover:bg-glamxet-sand hover:text-glamxet-terracotta rounded-lg transition-colors">{textos.menu.quiSoc}</a>
+            <a href="/contacte" className="block px-4 py-2 font-body text-glamxet-charcoal hover:bg-glamxet-sand hover:text-glamxet-terracotta rounded-lg transition-colors">{textos.menu.contacte}</a>
           </div>
         </div>
       </nav>

@@ -1,0 +1,27 @@
+{
+  "menu": {
+    "elaborades": "Elaborades",
+    "senzilles": "Senzilles",
+    "quiSoc": "Qui sóc",
+    "contacte": "Contacte"
+  },
+  "peu": {
+    "lema": "\"Companys tèxtils per l'aventura de jugar, expressar-se i entendre el món\"",
+    "presentacio": "Sònia Rodríguez — Creadora de personatges tèxtils, generadora d'imaginació i teixidora de somnis.",
+    "titolNavegacio": "Navegació",
+    "enllacElaborades": "Elaborades (Premium)",
+    "enllacSenzilles": "Senzilles (Accessibles)",
+    "enllacQuiSoc": "Qui sóc",
+    "enllacContacte": "Contacte",
+    "titolContacte": "Contacte",
+    "lloc": "Taller a Catalunya",
+    "titolConnecta": "Connecta",
+    "campEmail": "El teu email",
+    "boto": "Subscriure'm",
+    "nota": "Rebràs novetats i històries del taller. Sense spam.",
+    "drets": "© 2025 GLAMXET. Tots els drets reservats. Fet a mà amb ❤️ a Catalunya.",
+    "privacitat": "Privacitat",
+    "condicions": "Condicions",
+    "cookies": "Cookies"
+  }
+}

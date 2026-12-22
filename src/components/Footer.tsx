@@ -1,3 +1,4 @@
+import textos from '../content/textos/general.json';
 export default function Footer() {
   return (
     <footer className="bg-glamxet-charcoal text-glamxet-cream relative overflow-hidden">
@@ -19,27 +20,23 @@ export default function Footer() {
               <span className="font-display font-semibold text-xl text-glamxet-cream">GLAMXET</span>
             </a>
             
-            <p className="font-accent italic text-glamxet-sand text-sm sm:text-base leading-relaxed mb-6">
-              "Companys tèxtils per l'aventura de jugar, expressar-se i entendre el món"
-            </p>
+            <p className="font-accent italic text-glamxet-sand text-sm sm:text-base leading-relaxed mb-6">{textos.peu.lema}</p>
             
-            <p className="font-body text-glamxet-sand/80 text-sm leading-relaxed">
-              Sònia Rodríguez — Creadora de personatges tèxtils, generadora d'imaginació i teixidora de somnis.
-            </p>
+            <p className="font-body text-glamxet-sand/80 text-sm leading-relaxed">{textos.peu.presentacio}</p>
           </div>
 
           <nav className="lg:col-span-1" aria-label="Enllaços web">
-            <h3 className="font-display font-semibold text-glamxet-cream mb-4">Navegació</h3>
+            <h3 className="font-display font-semibold text-glamxet-cream mb-4">{textos.peu.titolNavegacio}</h3>
             <ul className="space-y-3 font-body text-sm">
-              <li><a href="/elaborades" className="text-glamxet-sand/80 hover:text-glamxet-terracottaLight transition-colors">Elaborades (Premium)</a></li>
-              <li><a href="/senzilles" className="text-glamxet-sand/80 hover:text-glamxet-terracottaLight transition-colors">Senzilles (Accessibles)</a></li>
-              <li><a href="/qui-soc" className="text-glamxet-sand/80 hover:text-glamxet-terracottaLight transition-colors">Qui sóc</a></li>
-              <li><a href="/contacte" className="text-glamxet-sand/80 hover:text-glamxet-terracottaLight transition-colors">Contacte</a></li>
+              <li><a href="/elaborades" className="text-glamxet-sand/80 hover:text-glamxet-terracottaLight transition-colors">{textos.peu.enllacElaborades}</a></li>
+              <li><a href="/senzilles" className="text-glamxet-sand/80 hover:text-glamxet-terracottaLight transition-colors">{textos.peu.enllacSenzilles}</a></li>
+              <li><a href="/qui-soc" className="text-glamxet-sand/80 hover:text-glamxet-terracottaLight transition-colors">{textos.peu.enllacQuiSoc}</a></li>
+              <li><a href="/contacte" className="text-glamxet-sand/80 hover:text-glamxet-terracottaLight transition-colors">{textos.peu.enllacContacte}</a></li>
             </ul>
           </nav>
 
           <div className="lg:col-span-1" aria-label="Informació de contacte">
-            <h3 className="font-display font-semibold text-glamxet-cream mb-4">Contacte</h3>
+            <h3 className="font-display font-semibold text-glamxet-cream mb-4">{textos.peu.titolContacte}</h3>
             <ul className="space-y-3 font-body text-sm text-glamxet-sand/80">
               <li className="flex items-center gap-2">
                 <svg className="w-5 h-5 text-glamxet-terracottaLight flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -57,13 +54,13 @@ export default function Footer() {
                 <svg className="w-5 h-5 text-glamxet-terracottaLight flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
                 </svg>
-                <span>Taller a Catalunya</span>
+                <span>{textos.peu.lloc}</span>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-1" aria-label="Xarxes socials i subscripció">
-            <h3 className="font-display font-semibold text-glamxet-cream mb-4">Connecta</h3>
+            <h3 className="font-display font-semibold text-glamxet-cream mb-4">{textos.peu.titolConnecta}</h3>
             <div className="flex gap-4 mb-6">
               <a href="https://instagram.com/amblaltrama" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-glamxet-charcoalLight/30 hover:bg-glamxet-terracotta/30 transition-colors text-glamxet-sand hover:text-glamxet-cream" aria-label="Instagram @amblaltrama">
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -74,22 +71,20 @@ export default function Footer() {
 
             <form action="https://formspree.io/f/glamxet-newsletter" method="POST" className="space-y-3" aria-label="Subscripció al butlletí">
               <label htmlFor="email-footer" className="sr-only">Email per al butlletí</label>
-              <input type="email" id="email-footer" name="email" placeholder="El teu email" className="input-field bg-glamxet-charcoalLight/20 border-glamxet-charcoalLight/30 text-glamxet-cream placeholder-glamxet-sand/60 focus:ring-glamxet-terracotta" required />
-              <button type="submit" className="btn-primary w-full text-sm">Subscriure'm</button>
-              <p className="text-xs text-glamxet-sand/60 text-center">Rebràs novetats i històries del taller. Sense spam.</p>
+              <input type="email" id="email-footer" name="email" placeholder={textos.peu.campEmail} className="input-field bg-glamxet-charcoalLight/20 border-glamxet-charcoalLight/30 text-glamxet-cream placeholder-glamxet-sand/60 focus:ring-glamxet-terracotta" required />
+              <button type="submit" className="btn-primary w-full text-sm">{textos.peu.boto}</button>
+              <p className="text-xs text-glamxet-sand/60 text-center">{textos.peu.nota}</p>
             </form>
           </div>
         </div>
 
         <div className="mt-12 pt-8 border-t border-glamxet-charcoalLight/20">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="font-body text-xs text-glamxet-sand/60">
-              © 2025 GLAMXET. Tots els drets reservats. Fet a mà amb ❤️ a Catalunya.
-            </p>
+            <p className="font-body text-xs text-glamxet-sand/60">{textos.peu.drets}</p>
             <div className="flex items-center gap-6 font-body text-xs text-glamxet-sand/60">
-              <a href="/privacitat" className="hover:text-glamxet-terracottaLight transition-colors">Privacitat</a>
-              <a href="/condicions" className="hover:text-glamxet-terracottaLight transition-colors">Condicions</a>
-              <a href="/cookies" className="hover:text-glamxet-terracottaLight transition-colors">Cookies</a>
+              <a href="/privacitat" className="hover:text-glamxet-terracottaLight transition-colors">{textos.peu.privacitat}</a>
+              <a href="/condicions" className="hover:text-glamxet-terracottaLight transition-colors">{textos.peu.condicions}</a>
+              <a href="/cookies" className="hover:text-glamxet-terracottaLight transition-colors">{textos.peu.cookies}</a>
             </div>
           </div>
         </div>

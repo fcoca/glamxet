@@ -1,4 +1,5 @@
 ---
+import textos from '../content/textos/inici.json';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.tsx';
 import ProductGrid from '../components/ProductGrid.astro';
@@ -17,11 +18,11 @@ const destacats = productes.filter(p => p.data.destacat).sort((a, b) => (a.data.
   image="/images/og-home.jpg"
 >
   <Hero
-    title="Companys tèxtils per l'aventura de jugar, expressar-se i entendre el món"
-    subtitle="Creacions artesanals fetes a mà amb amor a Catalunya. Cada peça és única, com tu."
-    ctaText="Veure elaborades (Premium)"
+    title={textos.portada.titol}
+    subtitle={textos.portada.subtitol}
+    ctaText={textos.portada.botoElaborades}
     ctaHref="/elaborades"
-    secondaryCtaText="Veure senzilles (Accessibles)"
+    secondaryCtaText={textos.portada.botoSenzilles}
     secondaryCtaHref="/senzilles"
     backgroundImage="/images/pebre1.jpg"
     client:load
@@ -29,26 +30,24 @@ const destacats = productes.filter(p => p.data.destacat).sort((a, b) => (a.data.
 
   <section class="section-container" aria-labelledby="destacats-title">
     <div class="flex items-center justify-between mb-8">
-      <h2 id="destacats-title" class="font-display text-2xl sm:text-3xl text-glamxet-charcoal">Destacats</h2>
+      <h2 id="destacats-title" class="font-display text-2xl sm:text-3xl text-glamxet-charcoal">{textos.destacats.titol}</h2>
     </div>
     <ProductGrid products={destacats.map(p => p.data)} />
     
     <div class="text-center mt-12">
-      <a href="/elaborades" class="btn-primary mr-4">Veure totes les Elaborades</a>
-      <a href="/senzilles" class="btn-outline">Veure totes les Senzilles</a>
+      <a href="/elaborades" class="btn-primary mr-4">{textos.destacats.botoElaborades}</a>
+      <a href="/senzilles" class="btn-outline">{textos.destacats.botoSenzilles}</a>
     </div>
   </section>
 
   <section class="section-container bg-glamxet-cream" aria-labelledby="instagram-title">
     <div class="mb-8 text-center">
-      <h2 id="instagram-title" class="font-display text-2xl sm:text-3xl text-glamxet-charcoal mb-2">@amblaltrama</h2>
-      <p class="font-accent italic text-glamxet-charcoalLight">El dia a dia del taller, processos i inspirations.</p>
+      <h2 id="instagram-title" class="font-display text-2xl sm:text-3xl text-glamxet-charcoal mb-2">{textos.instagram.titol}</h2>
+      <p class="font-accent italic text-glamxet-charcoalLight">{textos.instagram.subtitol}</p>
     </div>
     <InstagramFeed client:load />
     <div class="text-center mt-8">
-      <a href="https://instagram.com/amblaltrama" target="_blank" rel="noopener noreferrer" class="btn-outline">
-        Seguir a Instagram →
-      </a>
+      <a href="https://instagram.com/amblaltrama" target="_blank" rel="noopener noreferrer" class="btn-outline">{textos.instagram.boto}</a>
     </div>
   </section>
 </Layout>
