@@ -1,0 +1,27 @@
+{
+  "elaborades": {
+    "titolPestanya": "Elaborades (Premium) | GLAMXET",
+    "descripcioGoogle": "Personatges tèxtils artesanals amb packaging personalitzat, materials selectes i cura al detall. Creacions premium fetes a mà per Sònia Rodríguez.",
+    "titol": "Elaborades",
+    "titolDestacat": "Premium",
+    "introduccio": "Personatges tèxtils amb packaging personalitzat exclusiu. Materials d'alta qualitat, acabats impecables i una atenció al detall que fa cada peça única. Per a qui busca una companya especial per l'aventura de créixer.",
+    "enllac": "Veure la línia Senzilles (Accessibles) →"
+  },
+  "senzilles": {
+    "titolPestanya": "Senzilles (Accessibles) | GLAMXET",
+    "descripcioGoogle": "Personatges tèxtils artesanals accessibles, materials de qualitat i disseny encantador. Creacions fetes a mà per Sònia Rodríguez per acompanyar el dia a dia.",
+    "titol": "Senzilles",
+    "titolDestacat": "Accessibles",
+    "introduccio": "Personatges tèxtils més senzills però igual d'encantadors. Materials bonics, acoliments i fets amb l'amor de sempre. Per a qui busca companyes per jugar cada dia.",
+    "enllac": "Veure la línia Elaborades (Premium) →"
+  },
+  "targetes": {
+    "etiquetaPremium": "Premium",
+    "etiquetaAccessible": "Accessible",
+    "packaging": "Packaging personalitzat",
+    "destacat": "Destacat",
+    "afegir": "Afegir al carret",
+    "detalls": "Veure detalls →",
+    "buit": "No hi ha productes en aquesta categoria."
+  }
+}

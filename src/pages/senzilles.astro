@@ -1,4 +1,5 @@
 ---
+import textos from '../content/textos/colleccions.json';
 import Layout from '../layouts/Layout.astro';
 import ProductGrid from '../components/ProductGrid.astro';
 import { getCollection } from 'astro:content';
@@ -8,22 +9,22 @@ const senzilles = productes.filter(p => p.data.categoria === 'senzilles').sort((
 ---
 
 <Layout 
-  title="Senzilles (Accessibles) | GLAMXET"
-  description="Personatges tèxtils artesanals accessibles, materials de qualitat i disseny encantador. Creacions fetes a mà per Sònia Rodríguez per acompanyar el dia a dia."
+  title={textos.senzilles.titolPestanya}
+  description={textos.senzilles.descripcioGoogle}
   image="/images/og-senzilles.jpg"
 >
   <section class="section-container" aria-labelledby="page-title">
     <header class="mb-12 text-center max-w-3xl mx-auto">
-      <h1 id="page-title" class="font-display text-3xl sm:text-4xl text-glamxet-charcoal mb-4">Senzilles <span class="badge-accessible ml-2 inline-block mt-2">Accessibles</span></h1>
+      <h1 id="page-title" class="font-display text-3xl sm:text-4xl text-glamxet-charcoal mb-4">{textos.senzilles.titol} <span class="badge-accessible ml-2 inline-block mt-2">{textos.senzilles.titolDestacat}</span></h1>
       <p class="font-accent italic text-lg text-glamxet-charcoalLight">
-        Personatges tèxtils més senzills però igual d'encantadors. Materials bonics, acoliments i fets amb l'amor de sempre. Per a qui busca companyes per jugar cada dia.
+        {textos.senzilles.introduccio}
       </p>
     </header>
     
     <ProductGrid products={senzilles.map(p => p.data)} />
     
     <div class="text-center mt-16">
-      <a href="/elaborades" class="btn-outline">Veure la línia Elaborades (Premium) →</a>
+      <a href="/elaborades" class="btn-outline">{textos.senzilles.enllac}</a>
     </div>
   </section>
 </Layout>

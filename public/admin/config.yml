@@ -165,3 +165,142 @@ collections:
               - {label: "Privacitat", name: privacitat, widget: string}
               - {label: "Condicions", name: condicions, widget: string}
               - {label: "Cookies", name: cookies, widget: string}
+      - name: qui-soc
+        label: "Qui sóc"
+        file: "src/content/textos/qui-soc.json"
+        fields:
+          - label: "Seo"
+            name: seo
+            widget: object
+            fields:
+              - {label: "Titol pestanya", name: titolPestanya, widget: string}
+              - {label: "Descripcio google", name: descripcioGoogle, widget: text}
+          - label: "Contingut"
+            name: contingut
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Salutacio", name: salutacio, widget: string}
+              - {label: "Nom", name: nom, widget: string}
+              - {label: "Presentacio", name: presentacio, widget: text}
+              - {label: "Paragraf 1", name: paragraf1, widget: text}
+              - {label: "Paragraf 2", name: paragraf2, widget: text}
+              - {label: "Paragraf 3", name: paragraf3, widget: text}
+              - {label: "Paragraf 4", name: paragraf4, widget: text}
+              - {label: "Paragraf 5", name: paragraf5, widget: text}
+              - {label: "Paragraf 6", name: paragraf6, widget: text}
+              - {label: "Paragraf 7", name: paragraf7, widget: text}
+          - label: "Proces"
+            name: proces
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Pas 1", name: pas1, widget: string}
+              - {label: "Pas 2", name: pas2, widget: string}
+              - {label: "Pas 3", name: pas3, widget: string}
+          - label: "Final"
+            name: final
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Boto", name: boto, widget: string}
+      - name: contacte
+        label: "Contacte"
+        file: "src/content/textos/contacte.json"
+        fields:
+          - label: "Seo"
+            name: seo
+            widget: object
+            fields:
+              - {label: "Titol pestanya", name: titolPestanya, widget: string}
+              - {label: "Descripcio google", name: descripcioGoogle, widget: text}
+          - label: "Pagina"
+            name: pagina
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Paragraf 1", name: paragraf1, widget: text}
+              - {label: "Paragraf 2", name: paragraf2, widget: text}
+              - {label: "Paragraf 3", name: paragraf3, widget: text}
+          - label: "Dades"
+            name: dades
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Etiqueta email", name: etiquetaEmail, widget: string}
+              - {label: "Etiqueta telefon", name: etiquetaTelefon, widget: string}
+              - {label: "Etiqueta taller", name: etiquetaTaller, widget: string}
+              - {label: "Taller", name: taller, widget: string}
+          - label: "Comandes"
+            name: comandes
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Punt 1", name: punt1, widget: string}
+              - {label: "Punt 2", name: punt2, widget: string}
+              - {label: "Punt 3", name: punt3, widget: string}
+              - {label: "Punt 4", name: punt4, widget: string}
+          - label: "Formulari"
+            name: formulari
+            widget: object
+            fields:
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Nom", name: nom, widget: string}
+              - {label: "Email", name: email, widget: string}
+              - {label: "Assumpte", name: assumpte, widget: string}
+              - {label: "Missatge", name: missatge, widget: string}
+              - {label: "Tria", name: tria, widget: string}
+              - {label: "Opcio 1", name: opcio1, widget: string}
+              - {label: "Opcio 2", name: opcio2, widget: string}
+              - {label: "Opcio 3", name: opcio3, widget: string}
+              - {label: "Opcio 4", name: opcio4, widget: string}
+              - {label: "Opcio 5", name: opcio5, widget: string}
+              - {label: "Boto", name: boto, widget: string}
+              - {label: "Enviant", name: enviant, widget: string}
+              - {label: "Enviat", name: enviat, widget: string}
+              - {label: "Gracies", name: gracies, widget: text}
+              - {label: "Altre", name: altre, widget: string}
+              - {label: "Error", name: error, widget: text}
+              - {label: "Identificador de Formspree (no és un text)", name: idFormspree, widget: string, required: false}
+              - {label: "Error nom", name: errorNom, widget: string}
+              - {label: "Error email", name: errorEmail, widget: string}
+              - {label: "Email no valid", name: emailNoValid, widget: string}
+              - {label: "Error assumpte", name: errorAssumpte, widget: string}
+              - {label: "Error missatge", name: errorMissatge, widget: string}
+              - {label: "Privacitat", name: privacitat, widget: string}
+              - {label: "Enllac privacitat", name: enllacPrivacitat, widget: string}
+      - name: colleccions
+        label: "Col·leccions"
+        file: "src/content/textos/colleccions.json"
+        fields:
+          - label: "Elaborades"
+            name: elaborades
+            widget: object
+            fields:
+              - {label: "Titol pestanya", name: titolPestanya, widget: string}
+              - {label: "Descripcio google", name: descripcioGoogle, widget: text}
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Titol destacat", name: titolDestacat, widget: string}
+              - {label: "Introduccio", name: introduccio, widget: text}
+              - {label: "Enllac", name: enllac, widget: string}
+          - label: "Senzilles"
+            name: senzilles
+            widget: object
+            fields:
+              - {label: "Titol pestanya", name: titolPestanya, widget: string}
+              - {label: "Descripcio google", name: descripcioGoogle, widget: text}
+              - {label: "Titol", name: titol, widget: string}
+              - {label: "Titol destacat", name: titolDestacat, widget: string}
+              - {label: "Introduccio", name: introduccio, widget: text}
+              - {label: "Enllac", name: enllac, widget: string}
+          - label: "Targetes"
+            name: targetes
+            widget: object
+            fields:
+              - {label: "Etiqueta premium", name: etiquetaPremium, widget: string}
+              - {label: "Etiqueta accessible", name: etiquetaAccessible, widget: string}
+              - {label: "Packaging", name: packaging, widget: string}
+              - {label: "Destacat", name: destacat, widget: string}
+              - {label: "Afegir", name: afegir, widget: string}
+              - {label: "Detalls", name: detalls, widget: string}
+              - {label: "Buit", name: buit, widget: string}

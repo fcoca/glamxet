@@ -1,4 +1,5 @@
 ---
+import textos from '../content/textos/colleccions.json';
 interface Props {
   products: Array<{
     id: string;
@@ -44,13 +45,13 @@ const { products, title, showViewAll = false, viewAllHref } = Astro.props;
         
         <div class="absolute top-3 left-3 right-3 flex flex-wrap gap-2">
           <span class={product.categoria === 'elaborades' ? 'badge-premium' : 'badge-accessible'}>
-            {product.categoria === 'elaborades' ? 'Premium' : 'Accessible'}
+            {product.categoria === 'elaborades' ? textos.targetes.etiquetaPremium : textos.targetes.etiquetaAccessible}
           </span>
           {product.packagingPersonalitzat && (
-            <span class="badge bg-glamxet-roseLight text-glamxet-charcoal">Packaging personalitzat</span>
+            <span class="badge bg-glamxet-roseLight text-glamxet-charcoal">{textos.targetes.packaging}</span>
           )}
           {product.destacat && (
-            <span class="badge bg-glamxet-mustardLight text-glamxet-charcoal">Destacat</span>
+            <span class="badge bg-glamxet-mustardLight text-glamxet-charcoal">{textos.targetes.destacat}</span>
           )}
         </div>
         
@@ -61,7 +62,7 @@ const { products, title, showViewAll = false, viewAllHref } = Astro.props;
           <input type="hidden" name="imatge" value={product.imatgePrincipal} />
           <input type="hidden" name="redirect" value="/carret" />
           <button type="submit" class="btn-primary opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 whitespace-nowrap" aria-label={`Afegir ${product.nom} al carret`}>
-            Afegir al carret
+            {textos.targetes.afegir}
           </button>
         </form>
       </div>
@@ -74,7 +75,7 @@ const { products, title, showViewAll = false, viewAllHref } = Astro.props;
         <div class="flex items-center justify-between">
           <span class="font-display font-semibold text-xl text-glamxet-terracotta">{product.preu.toFixed(2)} €</span>
           <a href={`/producte/${product.slug}`} class="font-body text-sm text-glamxet-sage hover:text-glamxet-terracotta transition-colors font-medium">
-            Veure detalls →
+            {textos.targetes.detalls}
           </a>
         </div>
       </div>
@@ -84,7 +85,7 @@ const { products, title, showViewAll = false, viewAllHref } = Astro.props;
 
 {products.length === 0 && (
   <div class="text-center py-16">
-    <p class="font-body text-glamxet-charcoalLight">No hi ha productes en aquesta categoria.</p>
+    <p class="font-body text-glamxet-charcoalLight">{textos.targetes.buit}</p>
   </div>
 )}
 

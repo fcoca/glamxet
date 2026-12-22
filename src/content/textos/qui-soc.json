@@ -1,0 +1,29 @@
+{
+  "seo": {
+    "titolPestanya": "Qui sóc | GLAMXET",
+    "descripcioGoogle": "Coneix la Sònia Rodríguez, creadora de personatges tèxtils artesanals. El taller, el procés creatiu i la història darrera de GLAMXET."
+  },
+  "contingut": {
+    "titol": "Qui sóc",
+    "salutacio": "Soc",
+    "nom": "Sònia Rodríguez",
+    "presentacio": ", creadora de personatges tèxtils i la persona darrere de GLAMXET. Des de petita he tingut les mans ocupades: cosir, trencar, volver a cosir, inventar històries amb retalls de tela i botons.",
+    "paragraf1": "\"Companys tèxtils per l'aventura de jugar, expressar-se i entendre el món\"",
+    "paragraf2": "GLAMXET neix de la necessitat de crear objectes que acompanyin. No només joguines, sinó companys: presència silenciosa, testura acoliment, forma amable. Cada peça és feta a mà al meu taller a Catalunya, amb temps, atenció i materials escollits un a un.",
+    "paragraf3": "Creic que els objectes que nosaltres triem per envoltar-nos diuen qui som. Un personatge tèxtil pot ser un confident, un testigo del creixement, una excusa per imaginar mons nous. Per això cada creació porta una part de mi: la paciència del punt a punt, la decisió del color, la cura de l'acabat.",
+    "paragraf4": "Cada personatge neix d'un dibuix a mà, provat en paper i ajustat fins que la forma és perfecta.",
+    "paragraf5": "Tricotoses, lliners i cotons ecològics. Cada talla es talla a mà, respeitant el fil del teixit.",
+    "paragraf6": "Cosit a mà i màquina, omplert amb fibres reciclades. Ulls, nassos i detalls bordats un a un.",
+    "paragraf7": "Cada peça té la seva història. Si tens curiositat pel procés, vols una comanda personalitzada o simplement vols saludar, m'agrada escoltar."
+  },
+  "proces": {
+    "titol": "El procés",
+    "pas1": "Disseny i patrons",
+    "pas2": "Tall i selecció",
+    "pas3": "Cosit i acabat"
+  },
+  "final": {
+    "titol": "Vols saber més?",
+    "boto": "Contactar amb la Sònia →"
+  }
+}

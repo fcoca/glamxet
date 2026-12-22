@@ -1,3 +1,4 @@
+import textos from '../content/textos/contacte.json';
 import { useState } from 'react';
 
 interface FormData {
@@ -26,11 +27,11 @@ export default function ContactForm() {
 
   const validate = (data: FormData): FormErrors => {
     const newErrors: FormErrors = {};
-    if (!data.nom.trim()) newErrors.nom = 'El nom és obligatori';
-    if (!data.email.trim()) newErrors.email = "L'email és obligatori";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) newErrors.email = "Email no vàlid";
-    if (!data.assumpte.trim()) newErrors.assumpte = "L'assumpte és obligatori";
-    if (!data.missatge.trim()) newErrors.missatge = "El missatge és obligatori";
+    if (!data.nom.trim()) newErrors.nom = textos.formulari.errorNom;
+    if (!data.email.trim()) newErrors.email = textos.formulari.errorEmail;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) newErrors.email = textos.formulari.emailNoValid;
+    if (!data.assumpte.trim()) newErrors.assumpte = textos.formulari.errorAssumpte;
+    if (!data.missatge.trim()) newErrors.missatge = textos.formulari.errorMissatge;
     return newErrors;
   };
 
@@ -46,9 +47,9 @@ export default function ContactForm() {
     setErrors({});
 
     try {
-      const response = await fetch('https://formspree.io/f/glamxet-contact', {
+      const response = await fetch(`https://formspree.io/f/${textos.formulari.idFormspree}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(formData)
       });
 
@@ -77,13 +78,13 @@ export default function ContactForm() {
         <svg className="w-16 h-16 mx-auto text-glamxet-sage mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <h2 className="font-display text-2xl text-glamxet-charcoal mb-2">Missatge enviat!</h2>
-        <p className="font-body text-glamxet-charcoalLight mb-6">Gràcies per contactar. La Sònia et respondrà aviat.</p>
+        <h2 className="font-display text-2xl text-glamxet-charcoal mb-2">{textos.formulari.enviat}</h2>
+        <p className="font-body text-glamxet-charcoalLight mb-6">{textos.formulari.gracies}</p>
         <button 
           onClick={() => setStatus('idle')}
           className="btn-outline"
         >
-          Enviar un altre missatge
+          {textos.formulari.altre}
         </button>
       </div>
     );
@@ -91,12 +92,12 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="bg-glamxet-white rounded-2xl p-6 sm:p-8 shadow-soft" noValidate>
-      <h2 className="font-display text-xl text-glamxet-charcoal mb-6">Envia'm un missatge</h2>
+      <h2 className="font-display text-xl text-glamxet-charcoal mb-6">{textos.formulari.titol}</h2>
       
       <div className="space-y-5">
         <div>
           <label htmlFor="nom" className="block font-body text-sm font-medium text-glamxet-charcoal mb-1">
-            Nom <span className="text-glamxet-rose">*</span>
+            {textos.formulari.nom} <span className="text-glamxet-rose">*</span>
           </label>
           <input
             type="text"
@@ -113,7 +114,7 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor="email" className="block font-body text-sm font-medium text-glamxet-charcoal mb-1">
-            Email <span className="text-glamxet-rose">*</span>
+            {textos.formulari.email} <span className="text-glamxet-rose">*</span>
           </label>
           <input
             type="email"
@@ -130,7 +131,7 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor="assumpte" className="block font-body text-sm font-medium text-glamxet-charcoal mb-1">
-            Assumpte <span className="text-glamxet-rose">*</span>
+            {textos.formulari.assumpte} <span className="text-glamxet-rose">*</span>
           </label>
           <select
             id="assumpte"
@@ -141,19 +142,19 @@ export default function ContactForm() {
             aria-invalid={errors.assumpte ? 'true' : 'false'}
             aria-describedby={errors.assumpte ? 'assumpte-error' : undefined}
           >
-            <option value="">Selecciona un assumpte</option>
-            <option value="consulta">Consulta general</option>
-            <option value="comanda-personalitzada">Comanda personalitzada</option>
-            <option value="colaboracio">Col·laboració / Prensa</option>
-            <option value="taller">Taller / Activitats</option>
-            <option value="altres">Altres</option>
+            <option value="">{textos.formulari.tria}</option>
+            <option value="consulta">{textos.formulari.opcio1}</option>
+            <option value="comanda-personalitzada">{textos.formulari.opcio2}</option>
+            <option value="colaboracio">{textos.formulari.opcio3}</option>
+            <option value="taller">{textos.formulari.opcio4}</option>
+            <option value="altres">{textos.formulari.opcio5}</option>
           </select>
           {errors.assumpte && <p id="assumpte-error" className="text-sm text-glamxet-rose mt-1" role="alert">{errors.assumpte}</p>}
         </div>
 
         <div>
           <label htmlFor="missatge" className="block font-body text-sm font-medium text-glamxet-charcoal mb-1">
-            Missatge <span className="text-glamxet-rose">*</span>
+            {textos.formulari.missatge} <span className="text-glamxet-rose">*</span>
           </label>
           <textarea
             id="missatge"
@@ -173,17 +174,17 @@ export default function ContactForm() {
           disabled={status === 'submitting'}
           className="btn-primary w-full py-4 text-lg"
         >
-          {status === 'submitting' ? 'Enviant...' : 'Enviar missatge'}
+          {status === 'submitting' ? textos.formulari.enviant : textos.formulari.boto}
         </button>
 
         {status === 'error' && (
           <p className="text-center text-glamxet-rose text-sm" role="alert">
-            Hi ha hagut un error. Torna-ho a provar o escrig directament a glamxet@gmail.com
+            {textos.formulari.error}
           </p>
         )}
 
         <p className="text-xs text-center text-glamxet-charcoalLight">
-          Les teves dades es processen segons la nostra <a href="/privacitat" className="underline hover:text-glamxet-terracotta">Política de Privacitat</a>.
+          {textos.formulari.privacitat} <a href="/privacitat" className="underline hover:text-glamxet-terracotta">{textos.formulari.enllacPrivacitat}</a>.
         </p>
       </div>
     </form>
