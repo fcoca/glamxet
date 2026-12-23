@@ -5,8 +5,8 @@
   },
   "pagina": {
     "titol": "Contacte",
-    "paragraf1": "Tinc ganes d'escoltar-te. Escriu-me el que necessitis.",
-    "paragraf2": "Vols un personatge únic? Un regal especial? Una col·laboració? Escriu-me explicant la teva idea i en parlem.",
+    "paragraf1": "Tinc ganes de escoltar-te. Escrig-me el que necessitis.",
+    "paragraf2": "Vols un personatge únic? Un regal especial? Una col·laboració? Escrig-m'explicant la teva idea i en parlem.",
     "paragraf3": "Normalment responc en menys de 24h en dies laborables. Si és urgent, truca'm directament."
   },
   "dades": {
@@ -14,7 +14,7 @@
     "etiquetaEmail": "Email",
     "etiquetaTelefon": "Telèfon",
     "etiquetaTaller": "Taller",
-    "taller": "Girona (visita per cita prèvia)"
+    "taller": "Catalunya (visita per cita prèvia)"
   },
   "comandes": {
     "titol": "Comandes personalitzades",
@@ -24,30 +24,30 @@
     "punt4": "• Tallers i activitats creatives"
   },
   "formulari": {
-    "errorNom": "El nom és obligatori",
-    "error": "Hi ha hagut un error. Torna-ho a provar o escriu directament a glamxet@gmail.com",
+    "titol": "Envia'm un missatge",
+    "nom": "Nom",
+    "email": "Email",
     "assumpte": "Assumpte",
-    "boto": "Enviar missatge",
+    "missatge": "Missatge",
+    "tria": "Selecciona un assumpte",
     "opcio1": "Consulta general",
-    "gracies": "Gràcies per contactar. La Sònia et respondrà aviat.",
     "opcio2": "Comanda personalitzada",
     "opcio3": "Col·laboració / Prensa",
-    "enviant": "Enviant...",
     "opcio4": "Taller / Activitats",
-    "nom": "Nom",
     "opcio5": "Altres",
-    "missatge": "Missatge",
-    "privacitat": "Les teves dades es processen segons la nostra",
+    "boto": "Enviar missatge",
+    "enviant": "Enviant...",
     "enviat": "Missatge enviat!",
-    "errorAssumpte": "L'assumpte és obligatori",
-    "errorEmail": "L'email és obligatori",
-    "errorMissatge": "El missatge és obligatori",
-    "tria": "Selecciona un assumpte",
-    "idFormspree": "mkjbpjkb",
-    "enllacPrivacitat": "Política de Privacitat",
+    "gracies": "Gràcies per contactar. La Sònia et respondrà aviat.",
     "altre": "Enviar un altre missatge",
-    "titol": "Envia'm un missatge",
-    "email": "Email",
-    "emailNoValid": "Email no vàlid"
+    "error": "Hi ha hagut un error. Torna-ho a provar o escrig directament a glamxet@gmail.com",
+    "errorNom": "El nom és obligatori",
+    "errorEmail": "L'email és obligatori",
+    "emailNoValid": "Email no vàlid",
+    "errorAssumpte": "L'assumpte és obligatori",
+    "errorMissatge": "El missatge és obligatori",
+    "privacitat": "Les teves dades es processen segons la nostra",
+    "enllacPrivacitat": "Política de Privacitat",
+    "idFormspree": "mkjbpjkb"
   }
 }

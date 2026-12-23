@@ -23,9 +23,7 @@ export default function Hero({ title, subtitle, ctaText, ctaHref, secondaryCtaTe
       
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 id="hero-title" className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-glamxet-cream mb-6 animate-fade-in-up">
-          {title.split(' ').map((word, i) => (
-            <span key={i} className="block">{word}</span>
-          ))}
+          {title}
         </h1>
         
         <p className="font-accent italic text-xl sm:text-2xl text-glamxet-cream/90 mb-10 max-w-3xl mx-auto animate-fade-in-up" style={{ animationDelay: '100ms' }}>
