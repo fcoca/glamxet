@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Gràcies | GLAMXET" description="Comanda rebuda">
+  <section class="section-container text-center py-24">
+    <h1 class="font-display text-3xl text-glamxet-charcoal mb-4">Gràcies per la teva comanda!</h1>
+    <p class="font-body text-glamxet-charcoalLight mb-8">Hem rebut el pagament.</p>
+    <a href="/" class="btn-primary">Tornar a l’inici</a>
+  </section>
+</Layout>
+<script is:inline>localStorage.removeItem('glamxet-cart');</script>

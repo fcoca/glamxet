@@ -2,7 +2,9 @@
 # Documentació: https://decapcms.org/docs/configuration-options/
 
 backend:
-  name: git-gateway
+  name: github
+  repo: fcoca/glamxet
+  auth_endpoint: api/auth
   branch: main
   commit_messages:
     create: "Crea {{collection}} «{{slug}}»"
