@@ -1,9 +1,10 @@
+import { CartProvider } from './CartProvider';
 import { useState } from 'react';
 import { useCart } from './CartProvider';
 import { formatPrice } from './utils/formatPrice';
 import CheckoutForm from './CheckoutForm';
 
-export default function CheckoutPage() {
+function CheckoutPageContingut() {
   const { state, subtotal, clearCart, totalItems } = useCart();
   const { items } = state;
   const [step, setStep] = useState<'form' | 'payment' | 'success'>('form');
@@ -241,5 +242,14 @@ function PaymentMethods({ orderData, items, total, onBack }: {
         El pagament es processa de forma segura. No guardem les dades de la teva targeta.
       </p>
     </div>
+  );
+}
+
+
+export default function CheckoutPage() {
+  return (
+    <CartProvider>
+      <CheckoutPageContingut />
+    </CartProvider>
   );
 }
