@@ -1,8 +1,5 @@
 import { useState, type FormEvent } from 'react';
 import { useCart } from './CartProvider';
-import { loadStripe } from '@stripe/stripe-js';
-
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY || '');
 
 interface CheckoutData {
   email: string;
@@ -17,8 +14,9 @@ interface CheckoutData {
   notes?: string;
 }
 
-export default function CheckoutForm() {
-  const { items, subtotal, clearCart, closeCart } = useCart();
+export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => void; [clau: string]: unknown }) {
+  const { state, subtotal, clearCart, closeCart } = useCart();
+  const { items } = state;
   const [step, setStep] = useState<'form' | 'payment' | 'success' | 'error'>('form');
   const [formData, setFormData] = useState<CheckoutData>({
     email: '',
@@ -55,64 +53,9 @@ export default function CheckoutForm() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!validateForm()) return;
-    
-    setLoading(true);
-    setErrorMessage('');
-
-    try {
-      // Crear ordre al backend (API route)
-      const orderData = {
-        items: items.map(item => ({
-          id: item.id,
-          nom: item.nom,
-          preu: item.preu,
-          quantitat: item.quantitat,
-        })),
-        subtotal,
-        client: formData,
-      };
-
-      const response = await fetch('/api/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(orderData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Error creant la comanda');
-      }
-
-      // Segons mètode de pagament
-      if (formData.metodePagament === 'stripe' && data.stripeSessionId) {
-        const stripe = await stripePromise;
-        if (stripe) {
-          const { error } = await stripe.redirectToCheckout({ sessionId: data.stripeSessionId });
-          if (error) throw error;
-        }
-      } else if (formData.metodePagament === 'paypal' && data.paypalOrderId) {
-        // Redirigir a PayPal (s'obre en finestra nova o iframe)
-        window.location.href = `https://www.paypal.com/checkoutnow?token=${data.paypalOrderId}`;
-      } else if (formData.metodePagament === 'bizum' && data.bizumUrl) {
-        // Redirigir a TPV virtual (Redsys/CECA)
-        window.location.href = data.bizumUrl;
-      } else {
-        // Èxit simulació (per desenvolupament)
-        setStep('success');
-        clearCart();
-        closeCart();
-      }
-    } catch (err) {
-      console.error('Checkout error:', err);
-      setErrorMessage(err instanceof Error ? err.message : 'Error processant el pagament. Torna-ho a provar.');
-      setStep('error');
-    } finally {
-      setLoading(false);
-    }
+    if (validateForm()) onSubmit(formData);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -294,8 +237,6 @@ export default function CheckoutForm() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             { value: 'stripe', label: 'Targeta (Stripe)', icon: '💳' },
-            { value: 'paypal', label: 'PayPal', icon: '🅿️' },
-            { value: 'bizum', label: 'Bizum', icon: '📱' },
           ].map(({ value, label, icon }) => (
             <label key={value} className={`relative cursor-pointer ${formData.metodePagament === value ? 'ring-2 ring-glamxet-terracotta' : ''}`}>
               <input
@@ -340,7 +281,7 @@ export default function CheckoutForm() {
           disabled={loading || items.length === 0}
           className="btn-primary w-full py-4 text-lg"
         >
-          {loading ? 'Processant...' : `Pagar ${new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR' }).format(subtotal)}`}
+          Continuar al pagament
         </button>
         <p className="text-xs text-center text-glamxet-charcoalLight mt-3">Pagament 100% segur · Les teves dades estan protegides</p>
       </div>

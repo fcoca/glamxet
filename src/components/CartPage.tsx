@@ -1,7 +1,8 @@
-﻿import { useCart } from './CartProvider';
+import { CartProvider } from './CartProvider';
+import { useCart } from './CartProvider';
 import { formatPrice } from './utils/formatPrice';
 
-export default function CartPage() {
+function CartPageContingut() {
   const { state, removeItem, updateQuantity, clearCart, subtotal, totalItems } = useCart();
   const { items } = state;
 
@@ -148,5 +149,13 @@ export default function CartPage() {
         </aside>
       </div>
     </section>
+  );
+}
+
+export default function CartPage() {
+  return (
+    <CartProvider>
+      <CartPageContingut />
+    </CartProvider>
   );
 }

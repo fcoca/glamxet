@@ -112,6 +112,24 @@ export function CartProvider({ children }: CartProviderProps) {
     }
   }, [hydrated]);
 
+  // Botons "Afegir al carret" de les pàgines estàtiques
+  useEffect(() => {
+    if (!hydrated) return;
+    const onSubmit = (e: Event) => {
+      const form = e.target as HTMLFormElement;
+      if (form.getAttribute('action') !== '/api/add-to-cart') return;
+      e.preventDefault();
+      const d = new FormData(form);
+      dispatch({ type: 'ADD_ITEM', payload: { id: String(d.get('id')), nom: String(d.get('nom')), preu: Number(d.get('preu')), imatge: String(d.get('imatge')), quantitat: 1 } });
+      if (d.get('redirect')) {
+        // Desar abans de canviar de pàgina
+        setTimeout(() => { window.location.href = '/carret'; }, 50);
+      }
+    };
+    document.addEventListener('submit', onSubmit);
+    return () => document.removeEventListener('submit', onSubmit);
+  }, [hydrated]);
+
   const addItem = (item: Omit<CartItem, 'quantitat'>) => dispatch({ type: 'ADD_ITEM', payload: item as CartItem });
   const removeItem = (id: string) => dispatch({ type: 'REMOVE_ITEM', payload: id });
   const updateQuantity = (id: string, quantitat: number) => dispatch({ type: 'UPDATE_QUANTITY', payload: { id, quantitat } });

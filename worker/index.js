@@ -1,0 +1,79 @@
+const html = (body, status = 200) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
+
+async function checkout(request, env, url) {
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'Origen no permès' }, 403);
+  if (!env.STRIPE_SECRET_KEY) return json({ error: 'El pagament encara no està configurat' }, 500);
+  const body = await request.json().catch(() => null);
+  const items = body?.items;
+  if (!Array.isArray(items) || !items.length || items.length > 30) return json({ error: 'Carret no vàlid' }, 400);
+  const cataleg = await (await env.ASSETS.fetch(new URL('/cataleg.json', url))).json();
+  const p = new URLSearchParams({ mode: 'payment', locale: 'auto', success_url: `${url.origin}/gracies`, cancel_url: `${url.origin}/checkout` });
+  let i = 0, subtotal = 0;
+  const line = (name, cents, qty) => {
+    p.set(`line_items[${i}][price_data][currency]`, 'eur');
+    p.set(`line_items[${i}][price_data][product_data][name]`, name);
+    p.set(`line_items[${i}][price_data][unit_amount]`, String(cents));
+    p.set(`line_items[${i++}][quantity]`, String(qty));
+  };
+  for (const item of items) {
+    const prod = cataleg[item.id];
+    const q = Number(item.quantitat);
+    if (!prod || !Number.isInteger(q) || q < 1 || q > 20) return json({ error: 'Producte no vàlid' }, 400);
+    const cents = Math.round(prod.preu * 100);
+    subtotal += cents * q;
+    line(prod.nom, cents, q);
+  }
+  if (subtotal < 7500) line('Enviament', 495, 1);
+  line('IVA (21%)', Math.round(subtotal * 0.21), 1);
+  const c = body.client || {};
+  if (c.email) p.set('customer_email', String(c.email).slice(0, 200));
+  for (const k of ['nom', 'cognoms', 'adreca', 'codiPostal', 'ciutat', 'provincia', 'telefon', 'notes']) {
+    if (c[k]) p.set(`payment_intent_data[metadata][${k}]`, String(c[k]).slice(0, 500));
+  }
+  const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
+    body: p,
+  });
+  const session = await res.json();
+  if (!res.ok) { console.error(session.error?.message); return json({ error: 'Stripe ha rebutjat la petició' }, 502); }
+  return json({ url: session.url });
+}
+
+function auth(env, url) {
+  const state = crypto.randomUUID();
+  const to = new URL('https://github.com/login/oauth/authorize');
+  to.search = new URLSearchParams({ client_id: env.GITHUB_CLIENT_ID, redirect_uri: `${url.origin}/api/callback`, scope: 'public_repo', state });
+  return new Response(null, { status: 302, headers: { Location: to.href, 'Set-Cookie': `oauth_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/api; Max-Age=600` } });
+}
+
+async function callback(request, env, url) {
+  const state = url.searchParams.get('state');
+  if (!state || !(request.headers.get('Cookie') || '').includes(`oauth_state=${state}`)) return html('Sessió no vàlida. Torna-ho a provar.', 400);
+  const res = await fetch('https://github.com/login/oauth/access_token', {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code: url.searchParams.get('code') }),
+  });
+  const data = await res.json();
+  if (!data.access_token) return html('GitHub no ha autoritzat l’accés.', 401);
+  const msg = 'authorization:github:success:' + JSON.stringify({ token: data.access_token, provider: 'github' });
+  const safe = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+  return html(`<!doctype html><script>
+    const origin = ${safe(url.origin)};
+    addEventListener('message', (e) => { if (e.origin === origin) opener.postMessage(${safe(msg)}, origin); });
+    opener.postMessage('authorizing:github', origin);
+  </script>`);
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/checkout' && request.method === 'POST') return checkout(request, env, url);
+    if (url.pathname === '/api/auth') return auth(env, url);
+    if (url.pathname === '/api/callback') return callback(request, env, url);
+    if (url.pathname.startsWith('/api/')) return new Response('No trobat', { status: 404 });
+    return env.ASSETS.fetch(request);
+  },
+};

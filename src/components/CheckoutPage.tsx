@@ -1,9 +1,10 @@
+import { CartProvider } from './CartProvider';
 import { useState } from 'react';
 import { useCart } from './CartProvider';
 import { formatPrice } from './utils/formatPrice';
 import CheckoutForm from './CheckoutForm';
 
-export default function CheckoutPage() {
+function CheckoutPageContingut() {
   const { state, subtotal, clearCart, totalItems } = useCart();
   const { items } = state;
   const [step, setStep] = useState<'form' | 'payment' | 'success'>('form');
@@ -100,7 +101,7 @@ export default function CheckoutPage() {
             <PaymentMethods 
               orderData={orderData}
               total={total}
-              onSuccess={handlePaymentSuccess}
+              items={items}
               onBack={handleBackToForm}
             />
           </div>
@@ -166,10 +167,10 @@ export default function CheckoutPage() {
   );
 }
 
-function PaymentMethods({ orderData, total, onSuccess, onBack }: {
+function PaymentMethods({ orderData, items, total, onBack }: {
   orderData: NonNullable<typeof orderData>;
   total: number;
-  onSuccess: () => void;
+  items: { id: string; quantitat: number }[];
   onBack: () => void;
 }) {
   const [selectedMethod, setSelectedMethod] = useState<'stripe' | 'paypal' | 'bizum'>('stripe');
@@ -178,27 +179,17 @@ function PaymentMethods({ orderData, total, onSuccess, onBack }: {
   const handlePay = async () => {
     setLoading(true);
     try {
-      if (selectedMethod === 'stripe') {
-        const response = await fetch('/api/create-order', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...orderData, items: orderData, total, paymentMethod: 'stripe' })
-        });
-        const data = await response.json();
-        if (data.sessionId) {
-          const stripe = (window as any).Stripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
-          await stripe.redirectToCheckout({ sessionId: data.sessionId });
-        }
-      } else if (selectedMethod === 'paypal') {
-        window.location.href = '/api/paypal/create-order?total=' + total + '&orderData=' + encodeURIComponent(JSON.stringify(orderData));
-      } else if (selectedMethod === 'bizum') {
-        alert('Bizum estarà disponible properament. Contacta amb nosaltres per gestionar el pagament.');
-      }
-      onSuccess();
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ client: orderData, items: items.map(({ id, quantitat }) => ({ id, quantitat })) })
+      });
+      const data = await response.json();
+      if (!data.url) throw new Error(data.error);
+      window.location.href = data.url;
     } catch (error) {
       console.error('Error al processar el pagament:', error);
       alert('Hi ha hagut un error. Torna-ho a provar.');
-    } finally {
       setLoading(false);
     }
   };
@@ -228,47 +219,6 @@ function PaymentMethods({ orderData, total, onSuccess, onBack }: {
             </div>
           </div>
         </label>
-
-        <label className={'flex items-center gap-4 p-4 rounded-xl border-2 transition-colors cursor-pointer ' + (selectedMethod === 'paypal' ? 'border-glamxet-terracotta bg-glamxet-terracottaLight/10' : 'border-glamxet-sand hover:border-glamxet-terracotta')}>
-          <input
-            type='radio'
-            name='payment'
-            value='paypal'
-            checked={selectedMethod === 'paypal'}
-            onChange={() => setSelectedMethod('paypal')}
-            className='w-5 h-5 text-glamxet-terracotta focus:ring-glamxet-terracotta'
-          />
-          <div className='flex items-center gap-3'>
-            <svg className='w-8 h-8 text-glamxet-charcoal' viewBox='0 0 100 100' fill='none' aria-hidden='true'>
-              <text x='50' y='60' textAnchor='middle' fontFamily='system-ui' fontSize='24' fontWeight='bold' fill='#003087'>PayPal</text>
-            </svg>
-            <div>
-              <p className='font-body font-medium text-glamxet-charcoal'>PayPal</p>
-              <p className='font-body text-sm text-glamxet-charcoalLight'>Paga amb el teu compte PayPal</p>
-            </div>
-          </div>
-        </label>
-
-        <label className={'flex items-center gap-4 p-4 rounded-xl border-2 transition-colors cursor-pointer opacity-60 ' + (selectedMethod === 'bizum' ? 'border-glamxet-terracotta bg-glamxet-terracottaLight/10' : 'border-glamxet-sand')}>
-          <input
-            type='radio'
-            name='payment'
-            value='bizum'
-            checked={selectedMethod === 'bizum'}
-            onChange={() => setSelectedMethod('bizum')}
-            className='w-5 h-5 text-glamxet-terracotta focus:ring-glamxet-terracotta'
-            disabled
-          />
-          <div className='flex items-center gap-3'>
-            <svg className='w-8 h-8 text-glamxet-charcoal' viewBox='0 0 100 100' fill='none' aria-hidden='true'>
-              <text x='50' y='60' textAnchor='middle' fontFamily='system-ui' fontSize='18' fontWeight='bold' fill='#00B4D8'>Bizum</text>
-            </svg>
-            <div>
-              <p className='font-body font-medium text-glamxet-charcoal'>Bizum (Properament)</p>
-              <p className='font-body text-sm text-glamxet-charcoalLight'>Pendent contracte TPV virtual amb el banc</p>
-            </div>
-          </div>
-        </label>
       </div>
 
       <div className='flex gap-4'>
@@ -292,5 +242,14 @@ function PaymentMethods({ orderData, total, onSuccess, onBack }: {
         El pagament es processa de forma segura. No guardem les dades de la teva targeta.
       </p>
     </div>
+  );
+}
+
+
+export default function CheckoutPage() {
+  return (
+    <CartProvider>
+      <CheckoutPageContingut />
+    </CartProvider>
   );
 }
