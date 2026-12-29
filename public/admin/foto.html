@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Millorar fotos | GLAMXET</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#fff;color:#3d3d3d}
+button,.b{font-size:1rem;padding:10px 14px;margin:4px 4px 4px 0;border:0;background:#D47B4A;color:#fff;cursor:pointer}
+button:disabled{opacity:.4}label{display:block;margin:10px 0}input[type=range]{width:100%}
+canvas{max-width:100%;margin:12px 0;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/20px 20px}
+</style>
+</head>
+<body>
+<p><a href="/admin/">← Tornar a l’admin</a></p>
+<h1>Millorar fotos</h1>
+<p>1. Tria la foto. 2. Ajusta-la. 3. Descarrega-la i puja-la al producte des de l’admin.</p>
+<input type="file" id="fitxer" accept="image/jpeg,image/png,image/webp">
+<p><button id="fons" disabled>Treure el fons</button> <button id="original" disabled>Tornar a l’original</button></p>
+<p id="estat" role="status"></p>
+<canvas id="c" width="0" height="0"></canvas>
+<label>Llum <input type="range" id="llum" min="60" max="150" value="100"></label>
+<label>Contrast <input type="range" id="contrast" min="60" max="150" value="100"></label>
+<label>Color <input type="range" id="saturacio" min="0" max="160" value="100"></label>
+<label><input type="checkbox" id="ambFons" checked> Posar un color de fons <input type="color" id="colorFons" value="#ffffff"></label>
+<p><button id="jpg" disabled>Descarregar JPG</button> <button id="png" disabled>Descarregar PNG (transparent)</button></p>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $('c'), ctx = canvas.getContext('2d');
+let fitxer, inicial, actual, nom = 'foto';
+
+function pinta(transparent) {
+  if (!actual) return;
+  canvas.width = actual.width; canvas.height = actual.height;
+  ctx.filter = 'none';
+  if ($('ambFons').checked && !transparent) { ctx.fillStyle = $('colorFons').value; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+  ctx.filter = `brightness(${$('llum').value}%) contrast(${$('contrast').value}%) saturate(${$('saturacio').value}%)`;
+  ctx.drawImage(actual, 0, 0);
+}
+// Reduïm la foto perquè la web carregui de pressa
+async function redueix(blob) {
+  const img = await createImageBitmap(blob);
+  const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+  return createImageBitmap(img, { resizeWidth: Math.round(img.width * k), resizeHeight: Math.round(img.height * k), resizeQuality: 'high' });
+}
+$('fitxer').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    inicial = actual = await redueix(f);
+    nom = f.name.replace(/\.\w+$/, '');
+    fitxer = await new Promise((ok) => { pinta(true); canvas.toBlob(ok, 'image/jpeg', 0.92); });
+    ['fons', 'original', 'jpg', 'png'].forEach((i) => ($(i).disabled = false));
+    $('estat').textContent = '';
+    pinta();
+  } catch { $('estat').textContent = 'No puc obrir aquesta foto. Prova amb un JPG o PNG.'; }
+};
+$('fons').onclick = async () => {
+  let token;
+  try { token = JSON.parse(localStorage.getItem('decap-cms-user')).token; } catch {}
+  if (!token) { $('estat').textContent = 'Primer inicia sessió a /admin/ i torna aquí.'; return; }
+  $('fons').disabled = true; $('estat').textContent = 'Traient el fons…';
+  try {
+    const res = await fetch('/api/foto', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fitxer });
+    if (!res.ok) throw new Error((await res.json()).error);
+    actual = await createImageBitmap(await res.blob());
+    $('estat').textContent = 'Fons tret.';
+    pinta();
+  } catch (err) { $('estat').textContent = err.message || 'No s’ha pogut treure el fons.'; }
+  $('fons').disabled = false;
+};
+$('original').onclick = () => { actual = inicial; ['llum', 'contrast', 'saturacio'].forEach((i) => ($(i).value = 100)); pinta(); };
+['llum', 'contrast', 'saturacio', 'ambFons', 'colorFons'].forEach((i) => ($(i).oninput = () => pinta()));
+function baixa(tipus, ext) {
+  pinta(ext === 'png');
+  canvas.toBlob((b) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = `${nom}-millorada.${ext}`; a.click();
+    pinta();
+  }, tipus, 0.88);
+}
+$('jpg').onclick = () => baixa('image/jpeg', 'jpg');
+$('png').onclick = () => baixa('image/png', 'png');
+</script>
+</body>
+</html>

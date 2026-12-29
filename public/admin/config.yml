@@ -117,6 +117,7 @@ collections:
             widget: object
             fields:
               - {label: "Franja d’avís (buit = no surt)", name: avis, widget: string, required: false}
+              - {label: "Color de la franja del lema", name: colorFranja, widget: color, allowInput: true, enableAlpha: false}
               - {label: "Titol", name: titol, widget: text}
               - {label: "Subtitol", name: subtitol, widget: text}
               - {label: "Boto elaborades", name: botoElaborades, widget: string}

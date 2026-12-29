@@ -67,10 +67,30 @@ async function callback(request, env, url) {
   </script>`);
 }
 
+// Treure el fons d'una foto. Només per a qui pot escriure al repositori.
+async function foto(request, env, url) {
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'Origen no permès' }, 403);
+  const authorization = request.headers.get('Authorization') || '';
+  const repo = await fetch('https://api.github.com/repos/fcoca/glamxet', {
+    headers: { Authorization: authorization, 'User-Agent': 'glamxet', Accept: 'application/vnd.github+json' },
+  });
+  if (!authorization || !repo.ok || !(await repo.json()).permissions?.push) return json({ error: 'Torna a iniciar sessió a l’admin' }, 401);
+  const size = Number(request.headers.get('Content-Length'));
+  if (!size || size > 10_000_000) return json({ error: 'La foto és massa gran' }, 413);
+  try {
+    const out = await env.IMAGES.input(request.body).transform({ segment: 'foreground' }).output({ format: 'image/png' });
+    return out.response();
+  } catch (e) {
+    console.error(e.message);
+    return json({ error: 'No s’ha pogut treure el fons' }, 502);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/checkout' && request.method === 'POST') return checkout(request, env, url);
+    if (url.pathname === '/api/foto' && request.method === 'POST') return foto(request, env, url);
     if (url.pathname === '/api/auth') return auth(env, url);
     if (url.pathname === '/api/callback') return callback(request, env, url);
     if (url.pathname.startsWith('/api/')) return new Response('No trobat', { status: 404 });
