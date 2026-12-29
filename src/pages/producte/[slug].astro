@@ -12,6 +12,9 @@ export async function getStaticPaths() {
 
 const { product } = Astro.props;
 
+// Foto principal + secundàries, sense repetir
+const fotos = [...new Set([product.imatgePrincipal, ...(product.galeriaImatges || []).map((x: any) => x.imatge || x)])].filter(Boolean);
+
 const categoriaLabels = {
   elaborades: 'Premium',
   senzilles: 'Accessible'
@@ -26,30 +29,27 @@ const categoriaLabels = {
 >
   <section class="section-container" aria-labelledby="product-title">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-      <div class="space-y-4">
-        <div class="relative aspect-[4/5] overflow-hidden bg-glamxet-sand rounded-2xl">
-          <img
-            src={product.imatgePrincipal}
-            alt={`${product.nom} - Vista principal`}
-            class="w-full h-full object-cover"
-          />
-          {product.packagingPersonalitzat && (
-            <div class="absolute top-4 left-4 right-4 flex flex-wrap gap-2">
-              <span class={product.categoria === 'elaborades' ? 'badge-premium' : 'badge-accessible'}>{categoriaLabels[product.categoria]}</span>
-              <span class="badge bg-glamxet-roseLight text-glamxet-charcoal">Packaging personalitzat</span>
-              {product.destacat && (
-                <span class="badge bg-glamxet-mustardLight text-glamxet-charcoal">Destacat</span>
-              )}
-            </div>
+      <div class="space-y-4 min-w-0">
+        <div class="relative aspect-[4/5] overflow-hidden bg-glamxet-sand">
+          <div id="visor" tabindex="0" aria-label="Fotos del producte" class="flex h-full overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+            {fotos.map((src, i) => (
+              <img src={src} alt={`${product.nom} - Imatge ${i + 1}`} class="w-full h-full flex-shrink-0 object-cover snap-center cursor-pointer" loading={i ? 'lazy' : 'eager'} />
+            ))}
+          </div>
+          {fotos.length > 1 && (
+            <>
+              <button type="button" data-pas="-1" aria-label="Imatge anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 text-2xl">‹</button>
+              <button type="button" data-pas="1" aria-label="Imatge següent" class="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 text-2xl">›</button>
+              <span id="comptador" class="absolute bottom-3 right-3 bg-white/85 text-sm px-3 py-1 rounded-full">1 / {fotos.length}</span>
+            </>
           )}
         </div>
-        
-        {(product.galeriaImatges && product.galeriaImatges.length > 0) && (
-          <div class="flex gap-3 overflow-x-auto pb-2" role="list" aria-label="Imatges del producte">
-            {(product.galeriaImatges || []).map((img, index) => (
-              <div key={index} class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 border-glamxet-sand" role="listitem">
-                <img src={img.imatge || img} alt={`${product.nom} - Imatge ${index + 1}`} class="w-full h-full object-cover" />
-              </div>
+        {fotos.length > 1 && (
+          <div class="flex gap-3 overflow-x-auto pb-2">
+            {fotos.map((src, i) => (
+              <button type="button" data-foto={i} aria-label={`Veure la imatge ${i + 1}`} class="flex-shrink-0 w-20 h-20 overflow-hidden border-2 border-glamxet-sand aria-[current=true]:border-glamxet-terracotta" aria-current={i === 0 ? 'true' : 'false'}>
+                <img src={src} alt="" class="w-full h-full object-cover" />
+              </button>
             ))}
           </div>
         )}
@@ -110,7 +110,7 @@ const categoriaLabels = {
               <svg class="w-5 h-5 text-glamxet-sage flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
-              <span>Pagament segur: Stripe · PayPal · Bizum (properament)</span>
+              <span>Pagament segur amb Stripe</span>
             </div>
             <div class="flex items-center gap-2">
               <svg class="w-5 h-5 text-glamxet-sage flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -132,4 +132,20 @@ const categoriaLabels = {
       </div>
     )}
   </section>
+  <script is:inline>
+    const visor = document.getElementById('visor');
+    const miniatures = [...document.querySelectorAll('[data-foto]')];
+    const total = visor.children.length;
+    const actual = () => Math.round(visor.scrollLeft / visor.clientWidth);
+    const ves = (i) => visor.scrollTo({ left: ((i + total) % total) * visor.clientWidth, behavior: 'smooth' });
+    visor.addEventListener('click', () => total > 1 && ves(actual() + 1));
+    document.querySelectorAll('[data-pas]').forEach((b) => b.addEventListener('click', () => ves(actual() + Number(b.dataset.pas))));
+    miniatures.forEach((m) => m.addEventListener('click', () => ves(Number(m.dataset.foto))));
+    visor.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') ves(actual() + 1); if (e.key === 'ArrowLeft') ves(actual() - 1); });
+    visor.addEventListener('scroll', () => {
+      miniatures.forEach((m, i) => m.setAttribute('aria-current', String(i === actual())));
+      const c = document.getElementById('comptador');
+      if (c) c.textContent = `${actual() + 1} / ${total}`;
+    });
+  </script>
 </Layout>
