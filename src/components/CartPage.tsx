@@ -113,27 +113,24 @@ function CartPageContingut() {
             <div className="flex justify-between">
               <dt className="font-body text-glamxet-charcoalLight">Enviament</dt>
               <dd className="font-body font-medium text-glamxet-charcoal">
-                {subtotal >= 75 ? (
+                {subtotal >= 40 ? (
                   <span className="text-glamxet-sage">Gratuït</span>
                 ) : (
                   <span>4,95 €</span>
                 )}
               </dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="font-body text-glamxet-charcoalLight">Impostos (IVA 21%)</dt>
-              <dd className="font-body font-medium text-glamxet-charcoal">{formatPrice(subtotal * 0.21)}</dd>
-            </div>
+            <p className="text-xs text-glamxet-charcoalLight">Preus amb IVA inclòs</p>
           </dl>
           
           <div className="border-t border-glamxet-sand pt-4 mb-6">
             <div className="flex justify-between text-xl">
               <dt className="font-display font-semibold text-glamxet-charcoal">Total</dt>
               <dd className="font-display font-semibold text-glamxet-terracotta">
-                {formatPrice(subtotal + (subtotal >= 75 ? 0 : 4.95) + subtotal * 0.21)}
+                {formatPrice(subtotal + (subtotal >= 40 ? 0 : 4.95))}
               </dd>
             </div>
-            <p className="text-xs text-center text-glamxet-charcoalLight mt-2">L'enviament és gratuït a partir de 75 €</p>
+            <p className="text-xs text-center text-glamxet-charcoalLight mt-2">L'enviament és gratuït a partir de 40 €</p>
           </div>
 
           <a 

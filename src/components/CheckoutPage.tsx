@@ -36,9 +36,8 @@ function CheckoutPageContingut() {
     );
   }
 
-  const enviament = subtotal >= 75 ? 0 : 4.95;
-  const impostos = subtotal * 0.21;
-  const total = subtotal + enviament + impostos;
+  const enviament = subtotal >= 40 ? 0 : 4.95;
+  const total = subtotal + enviament;
 
   const handleFormSubmit = (data: typeof orderData) => {
     setOrderData(data);
@@ -90,7 +89,6 @@ function CheckoutPageContingut() {
           onSubmit={handleFormSubmit}
           subtotal={subtotal}
           enviament={enviament}
-          impostos={impostos}
           total={total}
         />
       )}
@@ -124,10 +122,7 @@ function CheckoutPageContingut() {
                   )}
                 </dd>
               </div>
-              <div className='flex justify-between'>
-                <dt className='font-body text-glamxet-charcoalLight'>Impostos (IVA 21%)</dt>
-                <dd className='font-body font-medium text-glamxet-charcoal'>{formatPrice(impostos)}</dd>
-              </div>
+              <p className='text-xs text-glamxet-charcoalLight'>Preus amb IVA inclòs</p>
             </dl>
             
             <div className='border-t border-glamxet-sand pt-4 mb-6'>

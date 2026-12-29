@@ -275,7 +275,7 @@ export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => vo
           <span className="font-body">Subtotal ({items.reduce((s, i) => s + i.quantitat, 0)} articles)</span>
           <span className="font-display font-semibold text-xl">{new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR' }).format(subtotal)}</span>
         </div>
-        <p className="text-xs text-center text-glamxet-charcoalLight mb-4">Enviament i impostos calculats al finalizar la compra</p>
+        <p className="text-xs text-center text-glamxet-charcoalLight mb-4">IVA inclòs · L’enviament es calcula al pas següent</p>
         <button
           type="submit"
           disabled={loading || items.length === 0}

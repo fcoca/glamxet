@@ -138,7 +138,7 @@ function CartSidebarContent() {
               <span className="font-body">Subtotal ({totalItems} articles)</span>
               <span className="font-display font-semibold text-lg">{formatPrice(subtotal)}</span>
             </div>
-            <p className="text-xs text-center text-glamxet-charcoalLight">Enviament i impostos calculats al finalizar la compra</p>
+            <p className="text-xs text-center text-glamxet-charcoalLight">IVA inclòs · L’enviament es calcula al final</p>
             <a href="/checkout" className="btn-primary w-full py-4 text-lg block text-center" onClick={closeCart}>
               Finalitzar compra
             </a>
