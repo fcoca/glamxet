@@ -56,13 +56,13 @@ npm run dev
 
 ## Enviament i preus
 
-Enviament de 4,95 €, gratuït a partir de 75 €. Actualment el pagament suma un 21 % d'IVA als preus mostrats.
+Enviament de 4,95 €, gratuït a partir de 40 €. Els preus inclouen l’IVA.
 
 El cost d’enviament i l’IVA es calculen a `worker/index.js`, `src/components/CartPage.tsx` i `src/components/CheckoutPage.tsx`: cal canviar-los als tres llocs.
 
 ## Pendent abans de cobrar de veritat
 
-- Revisar la presentació dels preus amb IVA
+- Declarar l’IVA amb la gestoria
 - Revisar les pàgines legals i el botó de desistiment
 - Rebre un avís per cada comanda
 - Canviar la clau de prova de Stripe per la real
