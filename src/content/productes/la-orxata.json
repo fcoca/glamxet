@@ -1,16 +1,23 @@
 {
   "id": "la-orxata",
-  "nom": "La Orxata",
+  "nom": "Orxata la vaca",
   "slug": "la-orxata",
   "categoria": "elaborades",
-  "preu": 42,
-  "descripcioCurta": "Personatge tèxtil refrescant i dolç. La companya ideal per estius infinits.",
-  "descripcioLlarga": "La Orxata evoca la frescor i la dolçor de l'orxata tradicional. Els seus tons clars i suaus transmeten tranquilitat. Creada amb teixits naturals i packaging personalitzat.",
-  "imatgePrincipal": "/images/3orxata.jpg",
-  "galeriaImatges": ["/images/4orxata.jpg", "/images/5orxata.jpg", "/images/6orxata.jpg"],
+  "preu": 40,
+  "descripcioCurta": "Cada Orxata ha estat cosida i pintada a mà amb molta cura i amor. Per això, cada una és única i original. Si vols saber com és la teva, hauràs de jugar amb ella. ",
+  "descripcioLlarga": "La Orxata és una vaca tímida i amb molta imaginació a qui li agrada l'herba fresca, les margarides i jugar a disfressar-se. Sempre està disposada a ajudar, així que si mai et sents cansada, trista, espantada, nerviosa, sola, aclaparada o simplement no t'hi sents bé, estreny ben fort a la petita Bombó i ella t'ajudarà a allunyar les teves pors i neguits.",
+  "imatgePrincipal": "/images/6orxata.jpg",
+  "galeriaImatges": [
+    "/images/3orxata.jpg",
+    "/images/4orxata.jpg",
+    "/images/5orxata.jpg"
+  ],
   "destacat": true,
   "ordre": 5,
-  "etiquetes": ["premium", "packaging personalitzat", "personatge tèxtil", "tons clars"],
-  "stock": 12,
+  "etiquetes": [
+    "premium",
+    "packaging personalitzat"
+  ],
+  "stock": 5,
   "packagingPersonalitzat": true
 }
