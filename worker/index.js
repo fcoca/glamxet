@@ -25,8 +25,7 @@ async function checkout(request, env, url) {
     subtotal += cents * q;
     line(prod.nom, cents, q);
   }
-  if (subtotal < 7500) line('Enviament', 495, 1);
-  line('IVA (21%)', Math.round(subtotal * 0.21), 1);
+  if (subtotal < 4000) line('Enviament', 495, 1);
   const c = body.client || {};
   p.set('payment_intent_data[description]', `Comanda ${ref}`);
   p.set('payment_intent_data[metadata][ref]', ref);
