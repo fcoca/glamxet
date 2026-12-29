@@ -13,7 +13,7 @@
     "titol": "Senzilles",
     "titolDestacat": "Accessibles",
     "introduccio": "Personatges tèxtils més senzills però igual d'encantadors. Materials bonics, acoliments i fets amb l'amor de sempre. Per a qui busca companyes per jugar cada dia.",
-    "enllac": "Veure la línia Elaborades (Premium) →"
+    "enllac": "Veure la línia Elaborades (Premium)"
   },
   "targetes": {
     "etiquetaPremium": "Premium",
@@ -21,7 +21,7 @@
     "packaging": "Packaging personalitzat",
     "destacat": "Destacat",
     "afegir": "Afegir al carret",
-    "detalls": "Veure detalls →",
+    "detalls": "Veure detalls",
     "buit": "No hi ha productes en aquesta categoria."
   }
 }
