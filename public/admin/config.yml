@@ -116,6 +116,7 @@ collections:
             name: portada
             widget: object
             fields:
+              - {label: "Franja d’avís (buit = no surt)", name: avis, widget: string, required: false}
               - {label: "Titol", name: titol, widget: text}
               - {label: "Subtitol", name: subtitol, widget: text}
               - {label: "Boto elaborades", name: botoElaborades, widget: string}
