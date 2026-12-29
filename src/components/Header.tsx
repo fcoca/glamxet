@@ -25,6 +25,12 @@ export default function Header() {
           <div className="flex items-center gap-4">
             <Cercador />
 
+            <a href="/la-meva-comanda" aria-label="La meva comanda" className="p-2 text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path strokeLinecap="round" d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+              </svg>
+            </a>
             <CartButton />
 
             <button id="mobile-menu-toggle" className="md:hidden p-2 text-glamxet-charcoal hover:text-glamxet-terracotta transition-colors" aria-label="Obrir menú" aria-expanded="false" aria-controls="mobile-menu">

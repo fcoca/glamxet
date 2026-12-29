@@ -8,7 +8,8 @@ async function checkout(request, env, url) {
   const items = body?.items;
   if (!Array.isArray(items) || !items.length || items.length > 30) return json({ error: 'Carret no vàlid' }, 400);
   const cataleg = await (await env.ASSETS.fetch(new URL('/cataleg.json', url))).json();
-  const p = new URLSearchParams({ mode: 'payment', locale: 'auto', success_url: `${url.origin}/gracies`, cancel_url: `${url.origin}/checkout` });
+  const ref = 'GLX-' + crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase();
+  const p = new URLSearchParams({ mode: 'payment', locale: 'auto', success_url: `${url.origin}/gracies?ref=${ref}`, cancel_url: `${url.origin}/checkout` });
   let i = 0, subtotal = 0;
   const line = (name, cents, qty) => {
     p.set(`line_items[${i}][price_data][currency]`, 'eur');
@@ -27,6 +28,9 @@ async function checkout(request, env, url) {
   if (subtotal < 7500) line('Enviament', 495, 1);
   line('IVA (21%)', Math.round(subtotal * 0.21), 1);
   const c = body.client || {};
+  p.set('payment_intent_data[description]', `Comanda ${ref}`);
+  p.set('payment_intent_data[metadata][ref]', ref);
+  p.set('payment_intent_data[metadata][email]', String(c.email || '').trim().toLowerCase().slice(0, 200));
   if (c.email) p.set('customer_email', String(c.email).slice(0, 200));
   for (const k of ['nom', 'cognoms', 'adreca', 'codiPostal', 'ciutat', 'provincia', 'telefon', 'notes']) {
     if (c[k]) p.set(`payment_intent_data[metadata][${k}]`, String(c[k]).slice(0, 500));
@@ -86,11 +90,35 @@ async function foto(request, env, url) {
   }
 }
 
+// Estat d'una comanda: cal la referència i el mateix correu de la compra
+async function comanda(request, env, url) {
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'Origen no permès' }, 403);
+  const body = await request.json().catch(() => ({}));
+  const ref = String(body.ref || '').trim().toUpperCase();
+  const email = String(body.email || '').trim().toLowerCase();
+  const noTrobada = () => json({ error: 'No trobo cap comanda amb aquestes dades. Si l’acabes de fer, espera uns minuts.' }, 404);
+  if (!/^GLX-[0-9A-F]{10}$/.test(ref) || !email) return noTrobada();
+  const q = new URLSearchParams({ query: `metadata['ref']:'${ref}'` });
+  const res = await fetch(`https://api.stripe.com/v1/payment_intents/search?${q}`, { headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } });
+  if (!res.ok) return json({ error: 'Ara no es pot consultar. Torna-ho a provar més tard.' }, 502);
+  const pi = (await res.json()).data.find((x) => x.status === 'succeeded' && x.metadata.email === email);
+  if (!pi) return noTrobada();
+  const estat = (pi.metadata.estat || '').trim().toLowerCase();
+  return json({
+    ref,
+    data: new Date(pi.created * 1000).toLocaleDateString('ca-ES'),
+    total: (pi.amount / 100).toFixed(2),
+    estat: estat === 'enviada' ? 'Enviada' : 'Pagada, en preparació',
+    seguiment: pi.metadata.seguiment || '',
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/checkout' && request.method === 'POST') return checkout(request, env, url);
     if (url.pathname === '/api/foto' && request.method === 'POST') return foto(request, env, url);
+    if (url.pathname === '/api/comanda' && request.method === 'POST') return comanda(request, env, url);
     if (url.pathname === '/api/auth') return auth(env, url);
     if (url.pathname === '/api/callback') return callback(request, env, url);
     if (url.pathname.startsWith('/api/')) return new Response('No trobat', { status: 404 });

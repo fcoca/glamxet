@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="La meva comanda | GLAMXET" description="Consulta l’estat de la teva comanda">
+  <section class="section-container max-w-md mx-auto py-24">
+    <h1 class="font-display text-3xl text-glamxet-charcoal mb-6 text-center">La meva comanda</h1>
+    <form id="consulta" class="space-y-4">
+      <label class="block">Correu de la compra<input name="email" type="email" required class="w-full border border-glamxet-sand px-3 py-2" /></label>
+      <label class="block">Referència<input name="ref" required placeholder="GLX-…" class="w-full border border-glamxet-sand px-3 py-2" /></label>
+      <button type="submit" class="btn-primary w-full py-3">Consultar</button>
+    </form>
+    <p id="resultat" role="status" class="mt-6 whitespace-pre-line text-center"></p>
+  </section>
+</Layout>
+<script is:inline>
+  const form = document.getElementById('consulta');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const out = document.getElementById('resultat');
+    out.textContent = 'Consultant…';
+    try {
+      const res = await fetch('/api/comanda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      const d = await res.json();
+      out.textContent = d.error || `Comanda ${d.ref} (${d.data})\nTotal: ${d.total} €\nEstat: ${d.estat}${d.seguiment ? '\nSeguiment: ' + d.seguiment : ''}`;
+    } catch { out.textContent = 'No s’ha pogut consultar. Torna-ho a provar.'; }
+  });
+</script>
