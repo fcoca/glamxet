@@ -15,7 +15,7 @@
     },
     {
       "titol": "Pagament",
-      "text": "El pagament es fa amb targeta a la pàgina segura de Stripe. La comanda queda confirmada quan s’ha cobrat."
+      "text": "El pagament es fa amb targeta o PayPal a la pàgina segura de Stripe. La comanda queda confirmada quan s’ha cobrat."
     },
     {
       "titol": "Desistiment",
