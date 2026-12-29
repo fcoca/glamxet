@@ -15,7 +15,7 @@
     },
     {
       "titol": "Qui les pot rebre",
-      "text": "Proveïdors que ens presten serveis: Cloudflare (allotjament), Stripe (pagaments), Formspree (formulari), Google (tipografies, que rep l’adreça IP) i l’empresa de transport. També les administracions quan la llei ho exigeix. Alguns d’aquests proveïdors poden tractar dades fora de la Unió Europea amb les garanties previstes al RGPD."
+      "text": "Proveïdors que ens presten serveis: Cloudflare (allotjament), Stripe (pagaments), PayPal (si tries aquest mètode de pagament), Formspree (formulari), Google (tipografies, que rep l’adreça IP) i l’empresa de transport. També les administracions quan la llei ho exigeix. Alguns d’aquests proveïdors poden tractar dades fora de la Unió Europea amb les garanties previstes al RGPD."
     },
     {
       "titol": "Quant de temps",
