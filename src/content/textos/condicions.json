@@ -1,0 +1,41 @@
+{
+  "titol": "Condicions de venda",
+  "seccions": [
+    {
+      "titol": "Qui som",
+      "text": "{nom}, NIF {nif}, {adreca}. Correu: {email}. Telèfon: {telefon}."
+    },
+    {
+      "titol": "Productes i preus",
+      "text": "Són peces fetes a mà: poden tenir petites diferències respecte de les fotografies. El preu total, amb IVA i despeses d’enviament, es mostra abans de pagar."
+    },
+    {
+      "titol": "Enviament",
+      "text": "Enviem a Catalunya i a l’Espanya peninsular. L’enviament costa 4,95 € i és gratuït a partir de 75 € en productes. El termini màxim d’entrega és de 30 dies naturals."
+    },
+    {
+      "titol": "Pagament",
+      "text": "El pagament es fa amb targeta a la pàgina segura de Stripe. La comanda queda confirmada quan s’ha cobrat."
+    },
+    {
+      "titol": "Desistiment",
+      "text": "Tens 14 dies naturals des que reps la comanda per desistir-ne sense donar explicacions. Escriu a {email} indicant la comanda. Després tens 14 dies per retornar el producte; el cost de la devolució va a càrrec teu. Et tornarem l’import, inclòs l’enviament estàndard, en un màxim de 14 dies, i podrem esperar a rebre el producte o la prova que l’has enviat."
+    },
+    {
+      "titol": "Excepcions",
+      "text": "No es pot desistir dels productes personalitzats o fets segons les teves indicacions."
+    },
+    {
+      "titol": "Model de desistiment",
+      "text": "A {nom} ({email}): us comunico que desisteixo de la compra del producte ______, rebut el dia ______. Nom, adreça i data: ______."
+    },
+    {
+      "titol": "Garantia",
+      "text": "Tots els productes tenen una garantia legal de 3 anys des de l’entrega. Si hi ha un defecte, pots demanar la reparació o la substitució i, si no és possible, una rebaixa o el reemborsament."
+    },
+    {
+      "titol": "Reclamacions",
+      "text": "Escriu a {email}. També pots adreçar-te a l’Agència Catalana del Consum o a l’oficina de consum del teu municipi."
+    }
+  ]
+}

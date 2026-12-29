@@ -1,0 +1,29 @@
+{
+  "titol": "Política de privacitat",
+  "seccions": [
+    {
+      "titol": "Responsable",
+      "text": "{nom}, NIF {nif}, {adreca}. Correu: {email}."
+    },
+    {
+      "titol": "Quines dades recollim",
+      "text": "Formulari de contacte: nom, correu, assumpte i missatge. Comandes: nom, correu, telèfon, adreça d’enviament i notes. Les dades de la targeta les tracta directament Stripe; nosaltres no les veiem senceres."
+    },
+    {
+      "titol": "Per què i amb quina base",
+      "text": "Per respondre les consultes (el teu consentiment), gestionar la compra i l’enviament (execució del contracte) i complir les obligacions fiscals i comptables (obligació legal)."
+    },
+    {
+      "titol": "Qui les pot rebre",
+      "text": "Proveïdors que ens presten serveis: Cloudflare (allotjament), Stripe (pagaments), Formspree (formulari), Google (tipografies, que rep l’adreça IP) i l’empresa de transport. També les administracions quan la llei ho exigeix. Alguns d’aquests proveïdors poden tractar dades fora de la Unió Europea amb les garanties previstes al RGPD."
+    },
+    {
+      "titol": "Quant de temps",
+      "text": "Les consultes, el temps necessari per atendre-les i com a màxim un any. Les dades de compra, els terminis que marca la normativa fiscal i mercantil."
+    },
+    {
+      "titol": "Els teus drets",
+      "text": "Pots demanar l’accés, la rectificació, la supressió, l’oposició, la limitació i la portabilitat de les teves dades, i retirar el consentiment, escrivint a {email}. També pots reclamar davant l’Agència Espanyola de Protecció de Dades (aepd.es)."
+    }
+  ]
+}

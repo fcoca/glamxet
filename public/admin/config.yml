@@ -306,3 +306,45 @@ collections:
               - {label: "Afegir", name: afegir, widget: string}
               - {label: "Detalls", name: detalls, widget: string}
               - {label: "Buit", name: buit, widget: string}
+      - name: titular
+        label: "Dades legals del titular"
+        file: "src/content/textos/titular.json"
+        fields:
+          - {label: "Nom", name: nom, widget: string}
+          - {label: "NIF", name: nif, widget: string}
+          - {label: "Adreca", name: adreca, widget: string}
+          - {label: "Email", name: email, widget: string}
+          - {label: "Telefon", name: telefon, widget: string}
+      - name: privacitat
+        label: "Política de privacitat"
+        file: "src/content/textos/privacitat.json"
+        fields:
+          - {label: "Títol", name: titol, widget: string}
+          - label: "Seccions"
+            name: seccions
+            widget: list
+            fields:
+              - {label: "Títol", name: titol, widget: string}
+              - {label: "Text", name: text, widget: text}
+      - name: condicions
+        label: "Condicions de venda"
+        file: "src/content/textos/condicions.json"
+        fields:
+          - {label: "Títol", name: titol, widget: string}
+          - label: "Seccions"
+            name: seccions
+            widget: list
+            fields:
+              - {label: "Títol", name: titol, widget: string}
+              - {label: "Text", name: text, widget: text}
+      - name: cookies
+        label: "Política de cookies"
+        file: "src/content/textos/cookies.json"
+        fields:
+          - {label: "Títol", name: titol, widget: string}
+          - label: "Seccions"
+            name: seccions
+            widget: list
+            fields:
+              - {label: "Títol", name: titol, widget: string}
+              - {label: "Text", name: text, widget: text}

@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import titular from '../content/textos/titular.json';
+const { pagina } = Astro.props;
+const omple = (t) => t.replace(/\{(\w+)\}/g, (m, k) => titular[k] ?? m);
+---
+<Layout title={`${pagina.titol} | GLAMXET`} description={pagina.titol}>
+  <article class="section-container max-w-3xl mx-auto py-16">
+    <h1 class="font-display text-3xl text-glamxet-charcoal mb-10">{pagina.titol}</h1>
+    {pagina.seccions.map((s) => (
+      <section class="mb-8">
+        <h2 class="font-display text-xl text-glamxet-charcoal mb-2">{s.titol}</h2>
+        <p class="font-body text-glamxet-charcoalLight whitespace-pre-line">{omple(s.text)}</p>
+      </section>
+    ))}
+  </article>
+</Layout>

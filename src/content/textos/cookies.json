@@ -1,0 +1,17 @@
+{
+  "titol": "Política de cookies",
+  "seccions": [
+    {
+      "titol": "Què fem servir",
+      "text": "Aquesta web no fa servir cookies publicitàries ni d’anàlisi. Desa el contingut del carret a l’emmagatzematge local del navegador, i és imprescindible per poder comprar."
+    },
+    {
+      "titol": "Tercers",
+      "text": "La pàgina de pagament de Stripe és externa i fa servir les seves pròpies cookies, necessàries per al pagament i la prevenció del frau. Cloudflare pot fer servir cookies tècniques de seguretat."
+    },
+    {
+      "titol": "Com esborrar-les",
+      "text": "Pots esborrar les cookies i les dades del lloc des de la configuració del navegador; el carret es buidarà."
+    }
+  ]
+}
