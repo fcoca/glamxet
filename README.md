@@ -1,172 +1,68 @@
-# GLAMXET - Web artesanal de personatges tèxtils
+# GLAMXET
 
-Web d'e-commerce per a **GLAMXET**, la marca de Sònia Rodríguez: creadora de personatges tèxtils, generadora d'imaginació i teixidora de somnis.
+Botiga de personatges tèxtils artesanals de Sònia Rodríguez: https://glamxet.cat
 
-## 🚀 Tecnologies
+## Tecnologia
 
-- **Astro 4** - Framework web modern, ràpid i SEO-friendly
-- **React 18** - Components interactius (carret, checkout, formulari)
-- **Tailwind CSS** - Estils utilities-first amb disseny personalitzat
-- **Decap CMS (Netlify CMS)** - Gestió de continguts sense cap backend
-- **Stripe** - Pagaments amb targeta segurs
-- **PayPal** - Pagaments amb PayPal
-- **Netlify** - Hosting, funcions serverless, Git Gateway per CMS
+- Astro 4, React 18 i Tailwind CSS
+- Cloudflare Workers: allotjament i servidor (`worker/index.js`)
+- Stripe Checkout per als pagaments
+- Decap CMS a `/admin`, amb accés per GitHub
+- Formspree per al formulari de contacte
 
-## 📁 Estructura del projecte
+## Estructura
 
 ```
-glamxet-web/
-├── public/
-│   ├── admin/              # Decap CMS (config.yml, index.html)
-│   ├── images/             # Imatges de productes i placeholders
-│   ├── _redirects          # Redirects Netlify
-│   ├── _headers            # Headers HTTP Netlify
-│   ├── favicon.svg
-│   ├── manifest.json
-│   └── robots.txt
-├── src/
-│   ├── components/         # Components Astro i React
-│   │   ├── Header.astro
-│   │   ├── Footer.astro
-│   │   ├── Hero.astro
-│   │   ├── ProductCard.astro
-│   │   ├── ProductGrid.astro
-│   │   ├── InstagramFeed.astro
-│   │   ├── CartSidebar.tsx
-│   │   ├── CartProvider.tsx
-│   │   ├── CartButton.tsx
-│   │   ├── AddToCartButton.tsx
-│   │   └── CheckoutForm.tsx
-│   ├── content/
-│   │   ├── config.ts       # Col·leccions Astro Content
-│   │   └── productes/      # Productes com a JSON (gestionats per CMS)
-│   ├── layouts/
-│   │   └── Layout.astro
-│   ├── pages/
-│   │   ├── index.astro
-│   │   ├── elaborades.astro
-│   │   ├── senzilles.astro
-│   │   ├── producte/[slug].astro
-│   │   ├── carret.astro
-│   │   ├── checkout.astro
-│   │   ├── qui-soc.astro
-│   │   ├── contacte.astro
-│   │   ├── comanda/[...slug].astro
-│   │   └── api/
-│   │       ├── create-order.ts
-│   │       └── webhook-stripe.ts
-│   └── styles/
-│       └── global.css
-├── netlify.toml
-├── tailwind.config.mjs
-├── astro.config.mjs
-├── tsconfig.json
-├── package.json
-└── .env.example
+public/admin/             Configuració de l'admin (config.yml)
+public/images/            Fotografies i logotip
+public/_headers           Capçaleres de seguretat
+src/content/productes/    Productes (JSON)
+src/content/textos/       Textos editables i dades legals (JSON)
+src/pages/                Pàgines, cataleg.json i sitemap
+src/components/           Components
+worker/index.js           /api/checkout, /api/auth i /api/callback
+wrangler.jsonc            Configuració de Cloudflare
 ```
 
-## 🛠️ Desenvolupament local
+## Editar continguts
+
+Entra a https://glamxet.cat/admin/ (sense `www`). Cada publicació fa un commit a `main` i Cloudflare torna a generar la web.
+
+Abans de pujar fitxers a mà, comprova que no trepitgin canvis fets des de l'admin.
+
+## Desplegament
+
+Cada canvi a `main` es publica automàticament.
+
+- Compilació: `npm run build`
+- Desplegament: `npx wrangler deploy`
+
+Secrets a Cloudflare (mai al repositori):
+
+- `STRIPE_SECRET_KEY`
+- `GITHUB_CLIENT_ID`
+- `GITHUB_CLIENT_SECRET`
+
+L'aplicació OAuth de GitHub té com a adreça de retorn `https://glamxet.cat/api/callback`.
+
+## Desenvolupament local
 
 ```bash
-# Instal·lar dependències
 npm install
-
-# Iniciar servidor de desenvolupament
 npm run dev
-
-# Construir per producció
-npm run build
-
-# Previsualitzar build de producció
-npm run preview
 ```
 
-## 🌐 Desplegament a Netlify
+`npm run dev` no executa el Worker. Per provar el pagament: `npm run build` i després `npx wrangler dev`, amb els secrets en un fitxer `.dev.vars` (no el pugis a GitHub).
 
-1. **Connecta el repositori** a Netlify (GitHub/GitLab/Bitbucket)
-2. **Configura les variables d'entorn** al dashboard de Netlify:
-   - `SITE` = `https://glamxet.cat`
-   - `VITE_STRIPE_PUBLIC_KEY` = `pk_live_...` / `pk_test_...`
-   - `STRIPE_SECRET_KEY` = `sk_live_...` / `sk_test_...`
-   - `STRIPE_WEBHOOK_SECRET` = `whsec_...` (després de crear webhook a Stripe)
-   - `VITE_PAYPAL_CLIENT_ID` = `...`
-   - `PAYPAL_CLIENT_SECRET` = `...`
-3. **Activa Netlify Identity** al dashboard (Settings > Identity > Enable Identity)
-4. **Configura Git Gateway** (Settings > Identity > Services > Git Gateway > Enable)
-5. **Afegeix usuaris** a Identity per accedir a `/admin`
-6. **Configura webhook de Stripe** apuntant a `https://glamxet.cat/api/webhook-stripe`
-7. **Desplega!**
+## Enviament i preus
 
-## ✏️ Gestió de productes (Decap CMS)
+Enviament de 4,95 €, gratuït a partir de 75 €. Actualment el pagament suma un 21 % d'IVA als preus mostrats.
 
-1. Accedeix a `https://glamxet.cat/admin/`
-2. Inicia sessió amb el teu email (Netlify Identity)
-3. Veuràs dues col·leccions:
-   - **Productes Elaborades (Premium)**
-   - **Productes Senzilles (Accessibles)**
-4. Clica "New Producte" per afegir, o edita existents
-5. Omple els camps: Nom, Preu, Descripcions, Imatges, Etiquetes, Stock, etc.
-6. Clica "Publish" → Es fa commit automàtic a Git → Netlify reconstrueix la web
+El cost d’enviament i l’IVA es calculen a `worker/index.js`, `src/components/CartPage.tsx` i `src/components/CheckoutPage.tsx`: cal canviar-los als tres llocs.
 
-## 💳 Pagaments
+## Pendent abans de cobrar de veritat
 
-### Stripe (Targetes)
-- Configura `VITE_STRIPE_PUBLIC_KEY` i `STRIPE_SECRET_KEY`
-- Crea webhook a Stripe Dashboard apuntant a `/api/webhook-stripe`
-- Esdeveniments: `checkout.session.completed`, `checkout.session.expired`, `payment_intent.payment_failed`
-
-### PayPal
-- Configura `VITE_PAYPAL_CLIENT_ID` i `PAYPAL_CLIENT_SECRET`
-- Usa `@paypal/react-paypal-js` al frontend
-- Crea ordre al backend i redirigeix a PayPal
-
-### Bizum
-- **Requereix TPV virtual amb el teu banc** (Redsys, CECA, etc.)
-- Contracta "TPV Virtual amb Bizum" al teu banc
-- Implementa la integració a `/api/create-order` quan tinguis les credencials
-
-## 🎨 Personalització
-
-### Colors (tailwind.config.mjs)
-```js
-glamxet: {
-  cream: '#FDF8F3',
-  sand: '#E8DCC8',
-  terracotta: '#D47B4A',
-  sage: '#8BA896',
-  mustard: '#D4A84A',
-  rose: '#C47B8A',
-  charcoal: '#3D3D3D',
-}
-```
-
-### Tipografies (Google Fonts)
-- **Display**: Crimson Text (títols, cites)
-- **Body**: Fira Sans (text, UI)
-
-### Imatges
-- Posa les fotos a `public/images/`
-- El CMS les puja automàticament a la mateixa carpeta
-- Formats recomanats: WebP, JPG optimitzat (< 500KB each)
-
-## 📱 PWA
-- `manifest.json` configurat
-- `favicon.svg` amb la marca
-- Preparat per `astro-pwa` si es vol Service Worker
-
-## 🔒 Seguretat
-- Headers HTTP estrictes (`_headers`, `netlify.toml`)
-- CSP preparat (afegir a `Layout.astro` si es necessita)
-- Variables secrets només al servidor (Netlify Environment Variables)
-- Validació client + servidor al checkout
-
-## 📞 Contacte
-
-- **Sònia Rodríguez** - Creadora de GLAMXET
-- Email: `glamxet@gmail.com`
-- Tel: `606 90 36 63`
-- Instagram: `@amblaltrama`
-
----
-
-Fet amb ❤️ i codi a Catalunya 🇪🇸
+- Revisar la presentació dels preus amb IVA
+- Revisar les pàgines legals i el botó de desistiment
+- Rebre un avís per cada comanda
+- Canviar la clau de prova de Stripe per la real
