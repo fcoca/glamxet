@@ -589,6 +589,506 @@
    "ca": "Cercar productes",
    "es": "Buscar productos",
    "en": "Search products"
+  },
+  {
+   "ca": "Bosses animals",
+   "es": "Bolsas animales",
+   "en": "Animal bags"
+  },
+  {
+   "ca": "Bosses de tela amb disseny d'animals. Pràctiques i boniques.",
+   "es": "Bolsas de tela con diseños de animales. Prácticas y bonitas.",
+   "en": "Fabric bags with animal designs. Practical and pretty."
+  },
+  {
+   "ca": "Bosses de tela reutilitzables amb estampats d'animals fets a mà. Perfectes per guardar joguines, roba o com a bossa de compra sostenible. Dissenys únics GLAMXET.",
+   "es": "Bolsas de tela reutilizables con estampados de animales hechos a mano. Perfectas para guardar juguetes, ropa o como bolsa de compra sostenible. Diseños únicos GLAMXET.",
+   "en": "Reusable fabric bags with handmade animal prints. Perfect for toys, clothes or as a sustainable shopping bag. Unique GLAMXET designs."
+  },
+  {
+   "ca": "Estrelles de decoració",
+   "es": "Estrellas de decoración",
+   "en": "Decorative stars"
+  },
+  {
+   "ca": "Estrelles tèxtils per decorar espais màgics. Pack de 3 unitats.",
+   "es": "Estrellas textiles para decorar espacios mágicos. Pack de 3 unidades.",
+   "en": "Textile stars to decorate magical spaces. Pack of 3."
+  },
+  {
+   "ca": "Un conjunt de 3 estrelles fetes a mà per penjar, decorar el sostre, la paret o on la imaginació porti. Colors suaus i materials naturals.",
+   "es": "Un conjunto de 3 estrellas hechas a mano para colgar, decorar el techo, la pared o donde la imaginación lleve. Colores suaves y materiales naturales.",
+   "en": "A set of 3 handmade stars to hang on the ceiling, the wall or wherever your imagination takes you. Soft colours and natural materials."
+  },
+  {
+   "ca": "Personatge tèxtil premium amb packaging exclusiu. Dulça companya per somiar.",
+   "es": "Personaje textil premium con packaging exclusivo. Dulce compañera para soñar.",
+   "en": "Premium textile character with exclusive packaging. A sweet companion for dreaming."
+  },
+  {
+   "ca": "La Bombó és una creació elaborada amb teixits d'alta qualitat i acabats impecables. El seu disseny rodó i suavet la converteix en la companya perfecta per nens i grans. Ve presentada en packaging personalitzat GLAMXET.",
+   "es": "La Bombó es una creación elaborada con tejidos de alta calidad y acabados impecables. Su diseño redondo y suave la convierte en la compañera perfecta para niños y mayores. Se presenta en packaging personalizado GLAMXET.",
+   "en": "La Bombó is made with high-quality fabrics and flawless finishes. Her round, soft design makes her the perfect companion for children and grown-ups. She comes in custom GLAMXET packaging."
+  },
+  {
+   "ca": "Personatge tèxtil accessible i encisador, fet a mà amb amor.",
+   "es": "Personaje textil accesible y encantador, hecho a mano con amor.",
+   "en": "A charming, affordable textile character, handmade with love."
+  },
+  {
+   "ca": "La Manolita forma part de la línia accessible de GLAMXET. És un personatge tèxtil senzill però ple de personalitat, creat per acompanyar en el joc quotidià. Fet a mà amb teixits suaus i colors alegres.",
+   "es": "La Manolita forma parte de la línea accesible de GLAMXET. Es un personaje textil sencillo pero lleno de personalidad, creado para acompañar en el juego cotidiano. Hecho a mano con tejidos suaves y colores alegres.",
+   "en": "La Manolita is part of GLAMXET's affordable line. A simple textile character full of personality, made for everyday play. Handmade with soft fabrics and cheerful colours."
+  },
+  {
+   "ca": "Personatge tèxtil artesanal amb textura única. Suavetat per acariciar.",
+   "es": "Personaje textil artesanal con textura única. Suavidad para acariciar.",
+   "en": "Handmade textile character with a unique texture. Soft to stroke."
+  },
+  {
+   "ca": "La Molles destaca per la seva textura especial i el seu tacte increïblement suau. Cada punt està fet amb atenció al detall. Packaging personalitzat inclòs.",
+   "es": "La Molles destaca por su textura especial y su tacto increíblemente suave. Cada punto está hecho con atención al detalle. Packaging personalizado incluido.",
+   "en": "La Molles stands out for her special texture and incredibly soft touch. Every stitch is made with care. Custom packaging included."
+  },
+  {
+   "ca": "Orxata la vaca",
+   "es": "Orxata la vaca",
+   "en": "Orxata the cow"
+  },
+  {
+   "ca": "Cada Orxata ha estat cosida i pintada a mà amb molta cura i amor. Per això, cada una és única i original. Si vols saber com és la teva, hauràs de jugar amb ella. ",
+   "es": "Cada Orxata ha sido cosida y pintada a mano con mucho cuidado y amor. Por eso cada una es única y original. Si quieres saber cómo es la tuya, tendrás que jugar con ella.",
+   "en": "Each Orxata is sewn and painted by hand with great care and love, so every one is unique. To find out what yours is like, you will have to play with her."
+  },
+  {
+   "ca": "La Orxata és una vaca tímida i amb molta imaginació a qui li agrada l'herba fresca, les margarides i jugar a disfressar-se. Sempre està disposada a ajudar, així que si mai et sents cansada, trista, espantada, nerviosa, sola, aclaparada o simplement no t'hi sents bé, estreny ben fort a la petita Bombó i ella t'ajudarà a allunyar les teves pors i neguits.",
+   "es": "La Orxata es una vaca tímida y con mucha imaginación a la que le gustan la hierba fresca, las margaritas y jugar a disfrazarse. Siempre está dispuesta a ayudar, así que si alguna vez te sientes cansada, triste, asustada, nerviosa, sola, agobiada o simplemente no te sientes bien, abraza bien fuerte a la pequeña Bombó y ella te ayudará a alejar tus miedos y preocupaciones.",
+   "en": "Orxata is a shy cow with a big imagination who loves fresh grass, daisies and dressing up. She is always ready to help, so if you ever feel tired, sad, scared, nervous, lonely, overwhelmed or just not right, hug little Bombó tight and she will help chase your fears and worries away."
+  },
+  {
+   "ca": "Personatge tèxtil artesanal amb packaging personalitzat. Company per l'aventura de jugar.",
+   "es": "Personaje textil artesanal con packaging personalizado. Compañero para la aventura de jugar.",
+   "en": "Handmade textile character with custom packaging. A companion for the adventure of play."
+  },
+  {
+   "ca": "La Pebre és una creació única, feta a mà amb teixits seleccionats i emplomallada amb cura. Cada peça porta la seva pròpia personalitat i ve presentada en un packaging exclusiu dissenyat per GLAMXET. Ideal per regalar o col·leccionar.",
+   "es": "La Pebre es una creación única, hecha a mano con tejidos seleccionados y rematada con cuidado. Cada pieza tiene su propia personalidad y se presenta en un packaging exclusivo diseñado por GLAMXET. Ideal para regalar o coleccionar.",
+   "en": "La Pebre is a one-off, handmade with selected fabrics and carefully finished. Each piece has its own personality and comes in exclusive packaging designed by GLAMXET. Ideal as a gift or to collect."
+  },
+  {
+   "ca": "Personatge tèxtil d'estil clàssic amb toc modern. Elegància artesanal.",
+   "es": "Personaje textil de estilo clásico con toque moderno. Elegancia artesanal.",
+   "en": "A classic textile character with a modern touch. Handcrafted elegance."
+  },
+  {
+   "ca": "La Polo combina la tradició del joguinet de tela amb un disseny contemporani. Les seves línies netes i colors sofisticats en fan una peça atemporal. Amb packaging exclusiu GLAMXET.",
+   "es": "La Polo combina la tradición del muñeco de tela con un diseño contemporáneo. Sus líneas limpias y colores sofisticados la convierten en una pieza atemporal. Con packaging exclusivo GLAMXET.",
+   "en": "La Polo blends the tradition of the rag doll with contemporary design. Clean lines and sophisticated colours make her timeless. With exclusive GLAMXET packaging."
+  },
+  {
+   "ca": "Personatge tèxtil petit i encisador. Diversió en format bolsillo.",
+   "es": "Personaje textil pequeño y encantador. Diversión en formato de bolsillo.",
+   "en": "A small, charming textile character. Pocket-sized fun."
+  },
+  {
+   "ca": "La Sushi és la petita de la família accessible. El seu format compacte la fa ideal per portar a tot arreu. Feta a mà amb el mateix cariño que les grans.",
+   "es": "La Sushi es la pequeña de la familia accesible. Su formato compacto la hace ideal para llevar a todas partes. Hecha a mano con el mismo cariño que las grandes.",
+   "en": "La Sushi is the little one of the affordable family. Her compact size makes her easy to take anywhere. Handmade with the same affection as the big ones."
+  },
+  {
+   "ca": "Política de privacitat",
+   "es": "Política de privacidad",
+   "en": "Privacy policy"
+  },
+  {
+   "ca": "Responsable",
+   "es": "Responsable",
+   "en": "Data controller"
+  },
+  {
+   "ca": "{nom}, NIF {nif}, {adreca}. Correu: {email}.",
+   "es": "{nom}, NIF {nif}, {adreca}. Correo: {email}.",
+   "en": "{nom}, tax ID {nif}, {adreca}. Email: {email}."
+  },
+  {
+   "ca": "Quines dades recollim",
+   "es": "Qué datos recogemos",
+   "en": "What data we collect"
+  },
+  {
+   "ca": "Formulari de contacte: nom, correu, assumpte i missatge. Comandes: nom, correu, telèfon, adreça d’enviament i notes. Les dades de la targeta les tracta directament Stripe; nosaltres no les veiem senceres.",
+   "es": "Formulario de contacto: nombre, correo, asunto y mensaje. Pedidos: nombre, correo, teléfono, dirección de envío y notas. Los datos de la tarjeta los trata directamente Stripe; nosotros no los vemos completos.",
+   "en": "Contact form: name, email, subject and message. Orders: name, email, phone, shipping address and notes. Card data is processed directly by Stripe; we never see it in full."
+  },
+  {
+   "ca": "Per què i amb quina base",
+   "es": "Para qué y con qué base",
+   "en": "Purposes and legal basis"
+  },
+  {
+   "ca": "Per respondre les consultes (el teu consentiment), gestionar la compra i l’enviament (execució del contracte) i complir les obligacions fiscals i comptables (obligació legal).",
+   "es": "Para responder consultas (tu consentimiento), gestionar la compra y el envío (ejecución del contrato) y cumplir las obligaciones fiscales y contables (obligación legal).",
+   "en": "To answer enquiries (your consent), manage your purchase and shipping (performance of the contract) and meet tax and accounting duties (legal obligation)."
+  },
+  {
+   "ca": "Qui les pot rebre",
+   "es": "Quién puede recibirlos",
+   "en": "Who may receive them"
+  },
+  {
+   "ca": "Proveïdors que ens presten serveis: Cloudflare (allotjament), Stripe (pagaments), PayPal (si tries aquest mètode de pagament), Formspree (formulari), Google (tipografies, que rep l’adreça IP) i l’empresa de transport. També les administracions quan la llei ho exigeix. Alguns d’aquests proveïdors poden tractar dades fora de la Unió Europea amb les garanties previstes al RGPD.",
+   "es": "Proveedores que nos prestan servicios: Cloudflare (alojamiento), Stripe (pagos), PayPal (si eliges este método de pago), Formspree (formulario), Google (tipografías, que recibe la dirección IP) y la empresa de transporte. También las administraciones cuando la ley lo exige. Algunos de estos proveedores pueden tratar datos fuera de la Unión Europea con las garantías previstas en el RGPD.",
+   "en": "Our service providers: Cloudflare (hosting), Stripe (payments), PayPal (if you choose it), Formspree (contact form), Google (fonts, which receives your IP address) and the carrier. Also public authorities when required by law. Some providers may process data outside the European Union with the safeguards set out in the GDPR."
+  },
+  {
+   "ca": "Quant de temps",
+   "es": "Cuánto tiempo",
+   "en": "How long"
+  },
+  {
+   "ca": "Les consultes, el temps necessari per atendre-les i com a màxim un any. Les dades de compra, els terminis que marca la normativa fiscal i mercantil.",
+   "es": "Las consultas, el tiempo necesario para atenderlas y como máximo un año. Los datos de compra, los plazos que marca la normativa fiscal y mercantil.",
+   "en": "Enquiries: as long as needed to answer them, up to one year. Purchase data: the periods required by tax and commercial law."
+  },
+  {
+   "ca": "Els teus drets",
+   "es": "Tus derechos",
+   "en": "Your rights"
+  },
+  {
+   "ca": "Pots demanar l’accés, la rectificació, la supressió, l’oposició, la limitació i la portabilitat de les teves dades, i retirar el consentiment, escrivint a {email}. També pots reclamar davant l’Agència Espanyola de Protecció de Dades (aepd.es).",
+   "es": "Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad de tus datos, y retirar el consentimiento, escribiendo a {email}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+   "en": "You may request access, rectification, erasure, objection, restriction and portability of your data, and withdraw consent, by writing to {email}. You may also complain to the Spanish Data Protection Agency (aepd.es)."
+  },
+  {
+   "ca": "Condicions de venda",
+   "es": "Condiciones de venta",
+   "en": "Terms of sale"
+  },
+  {
+   "ca": "Qui som",
+   "es": "Quiénes somos",
+   "en": "Who we are"
+  },
+  {
+   "ca": "{nom}, NIF {nif}, {adreca}. Correu: {email}. Telèfon: {telefon}.",
+   "es": "{nom}, NIF {nif}, {adreca}. Correo: {email}. Teléfono: {telefon}.",
+   "en": "{nom}, tax ID {nif}, {adreca}. Email: {email}. Phone: {telefon}."
+  },
+  {
+   "ca": "Productes i preus",
+   "es": "Productos y precios",
+   "en": "Products and prices"
+  },
+  {
+   "ca": "Són peces fetes a mà: poden tenir petites diferències respecte de les fotografies. El preu total, amb IVA i despeses d’enviament, es mostra abans de pagar.",
+   "es": "Son piezas hechas a mano: pueden tener pequeñas diferencias respecto a las fotografías. El precio total, con IVA y gastos de envío, se muestra antes de pagar.",
+   "en": "These are handmade pieces and may differ slightly from the photos. The total price, including VAT and shipping, is shown before you pay."
+  },
+  {
+   "ca": "Enviem a l’Espanya peninsular, les Balears, les Canàries i la resta de la Unió Europea (no a Ceuta ni a Melilla). Península: {peninsulaCost} €, gratuït a partir de {peninsulaGratis} €. Balears, Canàries i UE: {foraCost} €, gratuït a partir de {foraGratis} €. El termini màxim d’entrega és de 30 dies naturals.",
+   "es": "Enviamos a la España peninsular, Baleares, Canarias y el resto de la Unión Europea (no a Ceuta ni Melilla). Península: {peninsulaCost} €, gratis a partir de {peninsulaGratis} €. Baleares, Canarias y UE: {foraCost} €, gratis a partir de {foraGratis} €. El plazo máximo de entrega es de 30 días naturales.",
+   "en": "We ship to mainland Spain, the Balearic and Canary Islands and the rest of the European Union (not Ceuta or Melilla). Mainland: €{peninsulaCost}, free from €{peninsulaGratis}. Islands and EU: €{foraCost}, free from €{foraGratis}. Maximum delivery time is 30 calendar days."
+  },
+  {
+   "ca": "Pagament",
+   "es": "Pago",
+   "en": "Payment"
+  },
+  {
+   "ca": "El pagament es fa amb targeta o PayPal a la pàgina segura de Stripe. La comanda queda confirmada quan s’ha cobrat.",
+   "es": "El pago se hace con tarjeta o PayPal en la página segura de Stripe. El pedido queda confirmado cuando se ha cobrado.",
+   "en": "Payment is by card or PayPal on Stripe's secure page. Your order is confirmed once payment is received."
+  },
+  {
+   "ca": "Desistiment",
+   "es": "Desistimiento",
+   "en": "Right of withdrawal"
+  },
+  {
+   "ca": "Tens 14 dies naturals des que reps la comanda per desistir-ne sense donar explicacions. Escriu a {email} indicant la comanda. Després tens 14 dies per retornar el producte; el cost de la devolució va a càrrec teu. Et tornarem l’import, inclòs l’enviament estàndard, en un màxim de 14 dies, i podrem esperar a rebre el producte o la prova que l’has enviat.",
+   "es": "Tienes 14 días naturales desde que recibes el pedido para desistir sin dar explicaciones. Escribe a {email} indicando el pedido. Después tienes 14 días para devolver el producto; el coste de la devolución corre a tu cargo. Te devolveremos el importe, incluido el envío estándar, en un máximo de 14 días, y podremos esperar a recibir el producto o la prueba de que lo has enviado.",
+   "en": "You have 14 calendar days from receiving your order to withdraw without giving a reason. Write to {email} quoting your order. You then have 14 days to return the product, at your own cost. We will refund you, including standard shipping, within 14 days, and may wait until we receive the product or proof that you sent it."
+  },
+  {
+   "ca": "Excepcions",
+   "es": "Excepciones",
+   "en": "Exceptions"
+  },
+  {
+   "ca": "No es pot desistir dels productes personalitzats o fets segons les teves indicacions.",
+   "es": "No se puede desistir de los productos personalizados o hechos según tus indicaciones.",
+   "en": "Personalised or made-to-order products cannot be returned under the right of withdrawal."
+  },
+  {
+   "ca": "Model de desistiment",
+   "es": "Modelo de desistimiento",
+   "en": "Withdrawal form"
+  },
+  {
+   "ca": "A {nom} ({email}): us comunico que desisteixo de la compra del producte ______, rebut el dia ______. Nom, adreça i data: ______.",
+   "es": "A {nom} ({email}): os comunico que desisto de la compra del producto ______, recibido el día ______. Nombre, dirección y fecha: ______.",
+   "en": "To {nom} ({email}): I hereby withdraw from the purchase of the product ______, received on ______. Name, address and date: ______."
+  },
+  {
+   "ca": "Garantia",
+   "es": "Garantía",
+   "en": "Warranty"
+  },
+  {
+   "ca": "Totes els articles han estat confeccionaya a mà especialment i disposen de 3 anys de garantia legal davant de qualsevol defecte de confecció o materials.\nRecorda que les petites variacions en el teixit o el color formen part de l'encant únic de l'artesania i no són defectes. Per mantenir-la com el primer dia i conservar la garantia, s'ha de tenir cura (la garantia no cobreix el desgast per l'ús ni els danys per un rentat inadequat).\nTens algun dubte o incidència? Contacta amb mi",
+   "es": "Todos los artículos han sido confeccionados a mano especialmente y disponen de 3 años de garantía legal ante cualquier defecto de confección o materiales.\nRecuerda que las pequeñas variaciones en el tejido o el color forman parte del encanto único de la artesanía y no son defectos. Para mantenerlo como el primer día y conservar la garantía, hay que cuidarlo (la garantía no cubre el desgaste por el uso ni los daños por un lavado inadecuado).\n¿Tienes alguna duda o incidencia? Contacta conmigo",
+   "en": "All items are specially handmade and have a 3-year legal warranty against any defect in workmanship or materials.\nSmall variations in fabric or colour are part of the charm of handcraft and are not defects. To keep it like new and preserve the warranty, please look after it (the warranty does not cover wear and tear or damage from improper washing).\nAny questions or problems? Contact me"
+  },
+  {
+   "ca": "Reclamacions",
+   "es": "Reclamaciones",
+   "en": "Complaints"
+  },
+  {
+   "ca": "Escriu a {email}. També pots adreçar-te a l’Agència Catalana del Consum o a l’oficina de consum del teu municipi.",
+   "es": "Escribe a {email}. También puedes dirigirte a la Agència Catalana del Consum o a la oficina de consumo de tu municipio.",
+   "en": "Write to {email}. You can also contact the Catalan Consumer Agency or your local consumer office."
+  },
+  {
+   "ca": "Política de cookies",
+   "es": "Política de cookies",
+   "en": "Cookie policy"
+  },
+  {
+   "ca": "Què fem servir",
+   "es": "Qué usamos",
+   "en": "What we use"
+  },
+  {
+   "ca": "Aquesta web no fa servir cookies publicitàries ni d’anàlisi. Desa el contingut del carret a l’emmagatzematge local del navegador, i és imprescindible per poder comprar.",
+   "es": "Esta web no usa cookies publicitarias ni de análisis. Guarda el contenido del carrito en el almacenamiento local del navegador, imprescindible para poder comprar.",
+   "en": "This site uses no advertising or analytics cookies. It stores your cart in your browser's local storage, which is essential for shopping."
+  },
+  {
+   "ca": "Tercers",
+   "es": "Terceros",
+   "en": "Third parties"
+  },
+  {
+   "ca": "La pàgina de pagament de Stripe és externa i fa servir les seves pròpies cookies, necessàries per al pagament i la prevenció del frau. Cloudflare pot fer servir cookies tècniques de seguretat.",
+   "es": "La página de pago de Stripe es externa y usa sus propias cookies, necesarias para el pago y la prevención del fraude. Cloudflare puede usar cookies técnicas de seguridad.",
+   "en": "Stripe's payment page is external and uses its own cookies, needed for payment and fraud prevention. Cloudflare may use technical security cookies."
+  },
+  {
+   "ca": "Com esborrar-les",
+   "es": "Cómo borrarlas",
+   "en": "How to delete them"
+  },
+  {
+   "ca": "Pots esborrar les cookies i les dades del lloc des de la configuració del navegador; el carret es buidarà.",
+   "es": "Puedes borrar las cookies y los datos del sitio desde la configuración del navegador; el carrito se vaciará.",
+   "en": "You can delete cookies and site data in your browser settings; your cart will be emptied."
+  },
+  {
+   "ca": "Imatge anterior",
+   "es": "Imagen anterior",
+   "en": "Previous image"
+  },
+  {
+   "ca": "Imatge següent",
+   "es": "Imagen siguiente",
+   "en": "Next image"
+  },
+  {
+   "ca": "Enviament a la península, Balears, Canàries i la UE",
+   "es": "Envío a la península, Baleares, Canarias y la UE",
+   "en": "Shipping to mainland Spain, the Balearics, Canaries and EU"
+  },
+  {
+   "ca": "Pagament segur amb Stripe",
+   "es": "Pago seguro con Stripe",
+   "en": "Secure payment with Stripe"
+  },
+  {
+   "ca": "Fet a mà a Catalunya amb materials sostenibles",
+   "es": "Hecho a mano en Catalunya con materiales sostenibles",
+   "en": "Handmade in Catalonia with sustainable materials"
+  },
+  {
+   "ca": "Detalls del producte",
+   "es": "Detalles del producto",
+   "en": "Product details"
+  },
+  {
+   "ca": "Buidar el carret",
+   "es": "Vaciar el carrito",
+   "en": "Empty cart"
+  },
+  {
+   "ca": "Resum del carret",
+   "es": "Resumen del carrito",
+   "en": "Cart summary"
+  },
+  {
+   "ca": "Total per a la península, gratuït a partir de",
+   "es": "Total para la península, gratis a partir de",
+   "en": "Total for mainland Spain, free from"
+  },
+  {
+   "ca": "€. Balears, Canàries i UE:",
+   "es": "€. Baleares, Canarias y UE:",
+   "en": "€. Balearics, Canaries and EU:"
+  },
+  {
+   "ca": ", gratuït a partir de",
+   "es": ", gratis a partir de",
+   "en": ", free from"
+  },
+  {
+   "ca": "2. Pagament",
+   "es": "2. Pago",
+   "en": "2. Payment"
+  },
+  {
+   "ca": "Mètode de pagament *",
+   "es": "Método de pago *",
+   "en": "Payment method *"
+  },
+  {
+   "ca": "IVA inclòs · L’enviament es calcula al pas següent",
+   "es": "IVA incluido · El envío se calcula en el siguiente paso",
+   "en": "VAT included · Shipping is calculated at the next step"
+  },
+  {
+   "ca": "IVA inclòs · L’enviament es calcula al final",
+   "es": "IVA incluido · El envío se calcula al final",
+   "en": "VAT included · Shipping is calculated at the end"
+  },
+  {
+   "ca": "Pagament 100% segur · Les teves dades estan protegides",
+   "es": "Pago 100% seguro · Tus datos están protegidos",
+   "en": "100% secure payment · Your data is protected"
+  },
+  {
+   "ca": "Àustria",
+   "es": "Austria",
+   "en": "Austria"
+  },
+  {
+   "ca": "Bèlgica",
+   "es": "Bélgica",
+   "en": "Belgium"
+  },
+  {
+   "ca": "Bulgària",
+   "es": "Bulgaria",
+   "en": "Bulgaria"
+  },
+  {
+   "ca": "Croàcia",
+   "es": "Croacia",
+   "en": "Croatia"
+  },
+  {
+   "ca": "Eslovàquia",
+   "es": "Eslovaquia",
+   "en": "Slovakia"
+  },
+  {
+   "ca": "Eslovènia",
+   "es": "Eslovenia",
+   "en": "Slovenia"
+  },
+  {
+   "ca": "Estònia",
+   "es": "Estonia",
+   "en": "Estonia"
+  },
+  {
+   "ca": "Finlàndia",
+   "es": "Finlandia",
+   "en": "Finland"
+  },
+  {
+   "ca": "França",
+   "es": "Francia",
+   "en": "France"
+  },
+  {
+   "ca": "Grècia",
+   "es": "Grecia",
+   "en": "Greece"
+  },
+  {
+   "ca": "Itàlia",
+   "es": "Italia",
+   "en": "Italy"
+  },
+  {
+   "ca": "Letònia",
+   "es": "Letonia",
+   "en": "Latvia"
+  },
+  {
+   "ca": "Lituània",
+   "es": "Lituania",
+   "en": "Lithuania"
+  },
+  {
+   "ca": "Polònia",
+   "es": "Polonia",
+   "en": "Poland"
+  },
+  {
+   "ca": "Txèquia",
+   "es": "Chequia",
+   "en": "Czechia"
+  },
+  {
+   "ca": "Suècia",
+   "es": "Suecia",
+   "en": "Sweden"
+  },
+  {
+   "ca": "Alemanya",
+   "es": "Alemania",
+   "en": "Germany"
+  },
+  {
+   "ca": "Espanya",
+   "es": "España",
+   "en": "Spain"
+  },
+  {
+   "ca": "Xipre",
+   "es": "Chipre",
+   "en": "Cyprus"
+  },
+  {
+   "ca": "Dinamarca",
+   "es": "Dinamarca",
+   "en": "Denmark"
+  },
+  {
+   "ca": "Hongria",
+   "es": "Hungría",
+   "en": "Hungary"
+  },
+  {
+   "ca": "Irlanda",
+   "es": "Irlanda",
+   "en": "Ireland"
+  },
+  {
+   "ca": "Luxemburg",
+   "es": "Luxemburgo",
+   "en": "Luxembourg"
+  },
+  {
+   "ca": "Països Baixos",
+   "es": "Países Bajos",
+   "en": "Netherlands"
+  },
+  {
+   "ca": "Romania",
+   "es": "Rumanía",
+   "en": "Romania"
   }
  ]
 }
