@@ -48,8 +48,6 @@ const {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site).href} />
     
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,7 +55,9 @@ const {
     <link rel="preconnect" href="https://js.stripe.com" />
     <link rel="preconnect" href="https://www.paypal.com" />
     
-  </head>
+    <link rel="icon" type="image/png" sizes="192x192" href="/icona-192.png" />
+  <link rel="apple-touch-icon" href="/icona-180.png" />
+</head>
   <body class="font-body text-glamxet-charcoal bg-glamxet-cream">
     <script is:inline>
       window.__GLAMXET_CART__ = JSON.parse(localStorage.getItem('glamxet-cart') || '[]');
@@ -97,5 +97,6 @@ const {
         });
       });
     </script>
-  </body>
+    <script is:inline src="/i18n.js" defer></script>
+</body>
 </html>

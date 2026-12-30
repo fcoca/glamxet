@@ -23,6 +23,9 @@ export default function Header() {
           </div>
 
           <div className="flex items-center gap-4">
+            <div className="flex text-xs font-medium" aria-label="Idioma">
+              {['ca', 'es', 'en'].map((l) => <button key={l} type="button" data-lang={l} lang={l} className="px-1 py-2 uppercase hover:text-glamxet-terracotta">{l}</button>)}
+            </div>
             <Cercador />
 
             <a href="/la-meva-comanda" aria-label="La meva comanda" className="p-2 text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">

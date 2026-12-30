@@ -358,3 +358,15 @@ collections:
           - {label: "Península: gratuït a partir de", name: peninsulaGratis, widget: number, value_type: float, min: 0}
           - {label: "Balears, Canàries i UE: cost", name: foraCost, widget: number, value_type: float, min: 0}
           - {label: "Balears, Canàries i UE: gratuït a partir de", name: foraGratis, widget: number, value_type: float, min: 0}
+      - name: traduccions
+        label: "Traduccions (castellà i anglès)"
+        file: "public/traduccions.json"
+        fields:
+          - label: "Textos"
+            name: textos
+            widget: list
+            summary: "{{fields.ca}}"
+            fields:
+              - {label: "Català (exactament com a la web)", name: ca, widget: text}
+              - {label: "Castellà", name: es, widget: text, required: false}
+              - {label: "Anglès", name: en, widget: text, required: false}
