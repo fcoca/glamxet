@@ -85,6 +85,8 @@ async function foto(request, env, url) {
   if (!authorization || !repo.ok || !(await repo.json()).permissions?.push) return json({ error: 'Torna a iniciar sessió a l’admin' }, 401);
   const size = Number(request.headers.get('Content-Length'));
   if (!size || size > 10_000_000) return json({ error: 'La foto és massa gran' }, 413);
+  const prompt = (url.searchParams.get('prompt') || '').trim().slice(0, 500);
+  if (prompt) return editaAmbIA(request, env, url, prompt);
   try {
     const out = await env.IMAGES.input(request.body).transform({ segment: 'foreground' }).output({ format: 'image/png' });
     return out.response();
@@ -115,6 +117,27 @@ async function comanda(request, env, url) {
     estat: estat === 'enviada' ? 'Enviada' : 'Pagada, en preparació',
     seguiment: pi.metadata.seguiment || '',
   });
+}
+
+// Edició amb FLUX.2 (Workers AI). La foto d'entrada ha de fer menys de 512 px.
+async function editaAmbIA(request, env, url, prompt) {
+  const mida = (v) => Math.min(1024, Math.max(256, Math.round(Number(v) / 16) * 16 || 1024));
+  try {
+    const form = new FormData();
+    form.append('prompt', `${prompt}. Keep the handmade textile toy exactly as it is: same shape, colours, stitching and details.`);
+    form.append('input_image_0', new Blob([await request.arrayBuffer()], { type: 'image/jpeg' }), 'foto.jpg');
+    form.append('width', String(mida(url.searchParams.get('w'))));
+    form.append('height', String(mida(url.searchParams.get('h'))));
+    const multipart = new Response(form);
+    const out = await env.AI.run('@cf/black-forest-labs/flux-2-klein-4b', {
+      multipart: { body: multipart.body, contentType: multipart.headers.get('content-type') },
+    });
+    const bytes = Uint8Array.from(atob(out.image), (c) => c.charCodeAt(0));
+    return new Response(bytes, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' } });
+  } catch (e) {
+    console.error(e.message);
+    return json({ error: 'La IA no ha pogut editar la foto. Potser s’ha esgotat el límit gratuït d’avui.' }, 502);
+  }
 }
 
 export default {
