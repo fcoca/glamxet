@@ -180,7 +180,7 @@ function PaymentMethods({ orderData, items, total, onBack }: {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ client: orderData, items: items.map(({ id, quantitat }) => ({ id, quantitat })) })
+        body: JSON.stringify({ lang: localStorage.getItem('glamxet-lang'), client: orderData, items: items.map(({ id, quantitat }) => ({ id, quantitat })) })
       });
       const data = await response.json();
       if (!data.url) throw new Error(data.error);
