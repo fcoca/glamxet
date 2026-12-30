@@ -11,7 +11,7 @@
     },
     {
       "titol": "Enviament",
-      "text": "Enviem a Catalunya i a l’Espanya peninsular. L’enviament costa 4,95 € i és gratuït a partir de 40 € en productes. El termini màxim d’entrega és de 30 dies naturals."
+      "text": "Enviem a l’Espanya peninsular, les Balears, les Canàries i la resta de la Unió Europea (no a Ceuta ni a Melilla). Península: {peninsulaCost} €, gratuït a partir de {peninsulaGratis} €. Balears, Canàries i UE: {foraCost} €, gratuït a partir de {foraGratis} €. El termini màxim d’entrega és de 30 dies naturals."
     },
     {
       "titol": "Pagament",

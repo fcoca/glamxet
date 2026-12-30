@@ -1,11 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { useCart } from './CartProvider';
+import tarifes from '../content/textos/enviament.json';
+import { PAISOS, zona, enviament } from '../lib/enviament.mjs';
 
 interface CheckoutData {
   email: string;
   nom: string;
   cognoms: string;
   adreca: string;
+  pais: string;
   codiPostal: string;
   ciutat: string;
   provincia: string;
@@ -14,7 +17,7 @@ interface CheckoutData {
   notes?: string;
 }
 
-export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => void; [clau: string]: unknown }) {
+export default function CheckoutForm({ onSubmit, onDesti }: { onSubmit: (data: any) => void; onDesti?: (pais: string, codiPostal: string) => void; [clau: string]: unknown }) {
   const { state, subtotal, clearCart, closeCart } = useCart();
   const { items } = state;
   const [step, setStep] = useState<'form' | 'payment' | 'success' | 'error'>('form');
@@ -23,6 +26,7 @@ export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => vo
     nom: '',
     cognoms: '',
     adreca: '',
+    pais: 'ES',
     codiPostal: '',
     ciutat: '',
     provincia: '',
@@ -36,7 +40,7 @@ export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => vo
 
   const validateForm = (): boolean => {
     const newErrors: Partial<CheckoutData> = {};
-    const requiredFields: (keyof CheckoutData)[] = ['email', 'nom', 'cognoms', 'adreca', 'codiPostal', 'ciutat', 'provincia', 'telefon'];
+    const requiredFields: (keyof CheckoutData)[] = ['email', 'nom', 'cognoms', 'adreca', 'codiPostal', 'ciutat', 'telefon'];
     
     requiredFields.forEach(field => {
       if (!formData[field]?.trim()) {
@@ -49,6 +53,8 @@ export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => vo
       newErrors.email = true;
     }
     
+    if (!zona(formData.pais, formData.codiPostal)) newErrors.codiPostal = true as any;
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -61,6 +67,10 @@ export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => vo
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    if (name === 'pais' || name === 'codiPostal') {
+      const nou = { ...formData, [name]: value };
+      onDesti?.(nou.pais, nou.codiPostal);
+    }
     if (errors[name as keyof CheckoutData]) {
       setErrors(prev => ({ ...prev, [name]: false }));
     }
@@ -192,7 +202,7 @@ export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => vo
             autoComplete="postal-code"
             disabled={loading}
           />
-          {errors.codiPostal && <p className="text-xs text-glamxet-rose mt-1">Codi postal requerit</p>}
+          {errors.codiPostal && <p className="text-xs text-glamxet-rose mt-1">Codi postal no vàlid (no enviem a Ceuta ni Melilla)</p>}
         </div>
         <div>
           <label htmlFor="ciutat" className="label-field">Ciutat *</label>
@@ -211,25 +221,18 @@ export default function CheckoutForm({ onSubmit }: { onSubmit: (data: any) => vo
           {errors.ciutat && <p className="text-xs text-glamxet-rose mt-1">Ciutat requerida</p>}
         </div>
         <div>
-          <label htmlFor="provincia" className="label-field">Província *</label>
-          <select
-            id="provincia"
-            name="provincia"
-            value={formData.provincia}
-            onChange={handleChange}
-            className={`input-field ${errors.provincia ? 'border-glamxet-rose focus:ring-glamxet-rose' : ''}`}
-            required
-            disabled={loading}
-          >
-            <option value="">Selecciona provincia</option>
-            <option value="Barcelona">Barcelona</option>
-            <option value="Girona">Girona</option>
-            <option value="Lleida">Lleida</option>
-            <option value="Tarragona">Tarragona</option>
-            <option value="Altres">Altres</option>
+          <label htmlFor="pais" className="block font-body text-sm font-medium mb-1">País *</label>
+          <select id="pais" name="pais" value={formData.pais} onChange={handleChange} autoComplete="country" className="w-full px-4 py-3 border border-glamxet-sand">
+            {Object.entries(PAISOS).map(([codi, nom]) => <option key={codi} value={codi}>{nom as string}</option>)}
           </select>
-          {errors.provincia && <p className="text-xs text-glamxet-rose mt-1">Província requerida</p>}
         </div>
+        <div>
+          <label htmlFor="provincia" className="block font-body text-sm font-medium mb-1">Província o regió</label>
+          <input type="text" id="provincia" name="provincia" value={formData.provincia} onChange={handleChange} autoComplete="address-level1" className="w-full px-4 py-3 border border-glamxet-sand" />
+        </div>
+        {zona(formData.pais, formData.codiPostal) && (
+          <p className="text-sm" role="status">Enviament a la teva adreça: {enviament(subtotal, zona(formData.pais, formData.codiPostal)!, tarifes).toFixed(2)} €</p>
+        )}
       </div>
 
       <div>

@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import titular from '../content/textos/titular.json';
+import enviament from '../content/textos/enviament.json';
 const { pagina } = Astro.props;
-const omple = (t) => t.replace(/\{(\w+)\}/g, (m, k) => titular[k] ?? m);
+const omple = (t) => t.replace(/\{(\w+)\}/g, (m, k) => ({ ...titular, ...enviament })[k] ?? m);
 ---
 <Layout title={`${pagina.titol} | GLAMXET`} description={pagina.titol}>
   <article class="section-container max-w-3xl mx-auto py-16">

@@ -1,3 +1,4 @@
+import tarifes from '../content/textos/enviament.json';
 import { CartProvider } from './CartProvider';
 import { useCart } from './CartProvider';
 import { formatPrice } from './utils/formatPrice';
@@ -113,11 +114,7 @@ function CartPageContingut() {
             <div className="flex justify-between">
               <dt className="font-body text-glamxet-charcoalLight">Enviament</dt>
               <dd className="font-body font-medium text-glamxet-charcoal">
-                {subtotal >= 40 ? (
-                  <span className="text-glamxet-sage">Gratuït</span>
-                ) : (
-                  <span>4,95 €</span>
-                )}
+                {subtotal >= tarifes.peninsulaGratis ? <span className="text-glamxet-sage">Gratuït</span> : <span>{formatPrice(tarifes.peninsulaCost)}</span>}
               </dd>
             </div>
             <p className="text-xs text-glamxet-charcoalLight">Preus amb IVA inclòs</p>
@@ -127,10 +124,10 @@ function CartPageContingut() {
             <div className="flex justify-between text-xl">
               <dt className="font-display font-semibold text-glamxet-charcoal">Total</dt>
               <dd className="font-display font-semibold text-glamxet-terracotta">
-                {formatPrice(subtotal + (subtotal >= 40 ? 0 : 4.95))}
+                {formatPrice(subtotal + (subtotal >= tarifes.peninsulaGratis ? 0 : tarifes.peninsulaCost))}
               </dd>
             </div>
-            <p className="text-xs text-center text-glamxet-charcoalLight mt-2">L'enviament és gratuït a partir de 40 €</p>
+            <p className="text-xs text-center text-glamxet-charcoalLight mt-2">Total per a la península, gratuït a partir de {tarifes.peninsulaGratis} €. Balears, Canàries i UE: {formatPrice(tarifes.foraCost)}, gratuït a partir de {tarifes.foraGratis} €.</p>
           </div>
 
           <a 

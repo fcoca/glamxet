@@ -1,3 +1,5 @@
+import tarifes from '../src/content/textos/enviament.json';
+import { zona, enviament } from '../src/lib/enviament.mjs';
 const html = (body, status = 200) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 
@@ -7,6 +9,8 @@ async function checkout(request, env, url) {
   const body = await request.json().catch(() => null);
   const items = body?.items;
   if (!Array.isArray(items) || !items.length || items.length > 30) return json({ error: 'Carret no vàlid' }, 400);
+  const desti = zona(body.client?.pais, body.client?.codiPostal);
+  if (!desti) return json({ error: 'No enviem a aquesta adreça' }, 400);
   const cataleg = await (await env.ASSETS.fetch(new URL('/cataleg.json', url))).json();
   const ref = 'GLX-' + crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase();
   const p = new URLSearchParams({ mode: 'payment', locale: 'auto', success_url: `${url.origin}/gracies?ref=${ref}`, cancel_url: `${url.origin}/checkout` });
@@ -25,13 +29,14 @@ async function checkout(request, env, url) {
     subtotal += cents * q;
     line(prod.nom, cents, q);
   }
-  if (subtotal < 4000) line('Enviament', 495, 1);
+  const ports = Math.round(enviament(subtotal / 100, desti, tarifes) * 100);
+  if (ports) line('Enviament', ports, 1);
   const c = body.client || {};
   p.set('payment_intent_data[description]', `Comanda ${ref}`);
   p.set('payment_intent_data[metadata][ref]', ref);
   p.set('payment_intent_data[metadata][email]', String(c.email || '').trim().toLowerCase().slice(0, 200));
   if (c.email) p.set('customer_email', String(c.email).slice(0, 200));
-  for (const k of ['nom', 'cognoms', 'adreca', 'codiPostal', 'ciutat', 'provincia', 'telefon', 'notes']) {
+  for (const k of ['pais', 'nom', 'cognoms', 'adreca', 'codiPostal', 'ciutat', 'provincia', 'telefon', 'notes']) {
     if (c[k]) p.set(`payment_intent_data[metadata][${k}]`, String(c[k]).slice(0, 500));
   }
   const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {

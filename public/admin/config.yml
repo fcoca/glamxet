@@ -350,3 +350,11 @@ collections:
             fields:
               - {label: "Títol", name: titol, widget: string}
               - {label: "Text", name: text, widget: text}
+      - name: enviament
+        label: "Tarifes d’enviament (€)"
+        file: "src/content/textos/enviament.json"
+        fields:
+          - {label: "Península: cost", name: peninsulaCost, widget: number, value_type: float, min: 0}
+          - {label: "Península: gratuït a partir de", name: peninsulaGratis, widget: number, value_type: float, min: 0}
+          - {label: "Balears, Canàries i UE: cost", name: foraCost, widget: number, value_type: float, min: 0}
+          - {label: "Balears, Canàries i UE: gratuït a partir de", name: foraGratis, widget: number, value_type: float, min: 0}

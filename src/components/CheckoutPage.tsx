@@ -1,3 +1,5 @@
+import tarifes from '../content/textos/enviament.json';
+import { zona, enviament as calculaEnviament } from '../lib/enviament.mjs';
 import { CartProvider } from './CartProvider';
 import { useState } from 'react';
 import { useCart } from './CartProvider';
@@ -8,6 +10,7 @@ function CheckoutPageContingut() {
   const { state, subtotal, clearCart, totalItems } = useCart();
   const { items } = state;
   const [step, setStep] = useState<'form' | 'payment' | 'success'>('form');
+  const [desti, setDesti] = useState({ pais: 'ES', codiPostal: '' });
   const [orderData, setOrderData] = useState<{
     email: string;
     nom: string;
@@ -36,7 +39,7 @@ function CheckoutPageContingut() {
     );
   }
 
-  const enviament = subtotal >= 40 ? 0 : 4.95;
+  const enviament = calculaEnviament(subtotal, zona(desti.pais, desti.codiPostal) || 'peninsula', tarifes);
   const total = subtotal + enviament;
 
   const handleFormSubmit = (data: typeof orderData) => {
@@ -85,7 +88,7 @@ function CheckoutPageContingut() {
       </div>
 
       {step === 'form' && (
-        <CheckoutForm 
+        <CheckoutForm onDesti={(pais: string, codiPostal: string) => setDesti({ pais, codiPostal })} 
           onSubmit={handleFormSubmit}
           subtotal={subtotal}
           enviament={enviament}
