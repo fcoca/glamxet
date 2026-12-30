@@ -13,7 +13,7 @@ async function checkout(request, env, url) {
   if (!desti) return json({ error: 'No enviem a aquesta adreça' }, 400);
   const cataleg = await (await env.ASSETS.fetch(new URL('/cataleg.json', url))).json();
   const ref = 'GLX-' + crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase();
-  const p = new URLSearchParams({ mode: 'payment', locale: 'auto', success_url: `${url.origin}/gracies?ref=${ref}`, cancel_url: `${url.origin}/checkout` });
+  const p = new URLSearchParams({ mode: 'payment', locale: body.lang === 'en' ? 'en' : 'es', success_url: `${url.origin}/gracies?ref=${ref}`, cancel_url: `${url.origin}/checkout` });
   let i = 0, subtotal = 0;
   const line = (name, cents, qty) => {
     p.set(`line_items[${i}][price_data][currency]`, 'eur');
@@ -30,7 +30,7 @@ async function checkout(request, env, url) {
     line(prod.nom, cents, q);
   }
   const ports = Math.round(enviament(subtotal / 100, desti, tarifes) * 100);
-  if (ports) line('Enviament', ports, 1);
+  if (ports) line({ es: 'Envío', en: 'Shipping' }[body.lang] || 'Enviament', ports, 1);
   const c = body.client || {};
   p.set('payment_intent_data[description]', `Comanda ${ref}`);
   p.set('payment_intent_data[metadata][ref]', ref);
