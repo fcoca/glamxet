@@ -10,9 +10,9 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-glamxet-cream/95 backdrop-blur-sm border-b border-glamxet-sand transition-all duration-300">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegació principal">
         <div className="flex items-center justify-between h-16 sm:h-20">
-          <a href="/" className="flex items-center gap-2 animate-fade-in" aria-label="GLAMXET - Inici">
-            <img src="/images/logo-arbres.png" alt="" className="h-12 sm:h-16 w-auto" />
-            <img src="/images/logo-nom.png" alt="glamxet" className="h-9 sm:h-11 w-auto" />
+          <a href="/" className="flex flex-shrink-0 items-center gap-1 sm:gap-2 animate-fade-in" aria-label="GLAMXET - Inici">
+            <img src="/images/logo-arbres.png" alt="" className="h-9 sm:h-16 w-auto" />
+            <img src="/images/logo-nom.png" alt="glamxet" className="h-7 sm:h-11 w-auto" />
           </a>
 
           <div className="hidden md:flex items-center gap-8">
@@ -22,8 +22,13 @@ export default function Header() {
             <a href="/contacte" className="font-body text-sm font-medium text-glamxet-charcoalLight hover:text-glamxet-terracotta transition-colors">{textos.menu.contacte}</a>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="flex text-xs font-medium" aria-label="Idioma">
+          <div className="flex items-center gap-0 sm:gap-4">
+            <select aria-label="Idioma" className="sm:hidden bg-transparent text-xs font-medium py-2"
+              ref={(el) => { if (el) try { el.value = localStorage.getItem('glamxet-lang') || 'ca'; } catch {} }}
+              onChange={(e) => { try { localStorage.setItem('glamxet-lang', e.target.value); } catch {} location.reload(); }}>
+              <option value="ca">CA</option><option value="es">ES</option><option value="en">EN</option>
+            </select>
+            <div className="hidden sm:flex text-xs font-medium" aria-label="Idioma">
               {['ca', 'es', 'en'].map((l) => <button key={l} type="button" data-lang={l} lang={l} className="px-1 py-2 uppercase hover:text-glamxet-terracotta">{l}</button>)}
             </div>
             <Cercador />
