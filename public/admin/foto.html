@@ -15,11 +15,11 @@ canvas{max-width:100%;margin:12px 0;background:repeating-conic-gradient(#ddd 0 2
 <h1>Millorar fotos</h1>
 <p>1. Tria la foto. 2. Ajusta-la. 3. Descarrega-la i puja-la al producte des de l’admin.</p>
 <input type="file" id="fitxer" accept="image/jpeg,image/png,image/webp">
-<p><button id="fons" disabled>Treure el fons</button> <button id="original" disabled>Tornar a l’original</button></p>
-<label>Editar amb IA: descriu el canvi (en anglès surt millor)
-<textarea id="prompt" rows="2" style="width:100%" placeholder="Put the toy on a light wooden table with soft daylight"></textarea></label>
-<button id="ia" disabled>Editar amb IA</button>
-<p><small>La IA pot canviar detalls de la peça. Compara sempre amb l’original abans de publicar.</small></p>
+<p><button id="fons" disabled>Treure el fons (BiRefNet)</button> <button id="original" disabled>Tornar a l’original</button></p>
+<fieldset><legend>Fons natural (el ninot no es modifica)</legend>
+<select id="escena"><option value="fusta">Fusta</option><option value="plantes">Plantes</option><option value="acollidor">Ambient acollidor</option></select>
+<button id="natural" disabled>Generar fons</button>
+<label>Intensitat de l’ombra <input type="range" id="ombra" min="0" max="80" value="40"></label></fieldset>
 <p id="estat" role="status"></p>
 <canvas id="c" width="0" height="0"></canvas>
 <label>Llum <input type="range" id="llum" min="60" max="150" value="100"></label>
@@ -30,7 +30,7 @@ canvas{max-width:100%;margin:12px 0;background:repeating-conic-gradient(#ddd 0 2
 <script>
 const $ = (id) => document.getElementById(id);
 const canvas = $('c'), ctx = canvas.getContext('2d');
-let fitxer, inicial, actual, nom = 'foto';
+let fitxer, inicial, actual, escenari, caixa, nom = 'foto';
 
 function pinta(transparent) {
   if (!actual) return;
@@ -38,7 +38,55 @@ function pinta(transparent) {
   ctx.filter = 'none';
   if ($('ambFons').checked && !transparent) { ctx.fillStyle = $('colorFons').value; ctx.fillRect(0, 0, canvas.width, canvas.height); }
   ctx.filter = `brightness(${$('llum').value}%) contrast(${$('contrast').value}%) saturate(${$('saturacio').value}%)`;
+  if (escenari && !transparent) return pintaEscena();
   ctx.drawImage(actual, 0, 0);
+}
+// Capes: fons generat, ombres i, a sobre, els píxels originals del ninot
+function pintaEscena() {
+  const W = canvas.width, H = canvas.height, forca = $('ombra').value / 100;
+  ctx.filter = 'none';
+  const k = Math.max(W / escenari.width, H / escenari.height);
+  ctx.drawImage(escenari, (W - escenari.width * k) / 2, (H - escenari.height * k) / 2, escenari.width * k, escenari.height * k);
+  // Ombra de contacte a la base
+  ctx.save();
+  ctx.translate((caixa.x0 + caixa.x1) / 2, caixa.y1);
+  const r = (caixa.x1 - caixa.x0) * 0.55;
+  ctx.scale(1, 0.14);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+  g.addColorStop(0, `rgba(30,20,10,${forca})`); g.addColorStop(1, 'rgba(30,20,10,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.restore();
+  // Ombra suau projectada (es dibuixa fora del llenç i només se'n veu l'ombra)
+  ctx.save();
+  ctx.shadowColor = `rgba(30,20,10,${forca * 0.7})`; ctx.shadowBlur = W * 0.03;
+  ctx.shadowOffsetX = W * 2 + W * 0.015; ctx.shadowOffsetY = H * 0.01;
+  ctx.drawImage(actual, -W * 2, 0);
+  ctx.restore();
+  ctx.drawImage(actual, 0, 0);
+}
+async function crida(adreca, body) {
+  let token;
+  try { token = JSON.parse(localStorage.getItem('decap-cms-user')).token; } catch {}
+  if (!token) throw new Error('Primer inicia sessió a /admin/ i torna aquí.');
+  const res = await fetch(adreca, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body });
+  if (!res.ok) throw new Error((await res.json()).error);
+  return createImageBitmap(await res.blob());
+}
+// De BiRefNet només fem servir la màscara: els colors surten de la foto original
+async function retalla() {
+  const mascara = await crida('/api/foto', fitxer);
+  const c = document.createElement('canvas');
+  c.width = inicial.width; c.height = inicial.height;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(inicial, 0, 0);
+  x.globalCompositeOperation = 'destination-in';
+  x.drawImage(mascara, 0, 0, c.width, c.height);
+  const a = x.getImageData(0, 0, c.width, c.height).data;
+  caixa = { x0: c.width, x1: 0, y1: 0 };
+  for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) {
+    if (a[(y * c.width + i) * 4 + 3] > 128) { caixa.x0 = Math.min(caixa.x0, i); caixa.x1 = Math.max(caixa.x1, i); caixa.y1 = y; }
+  }
+  return createImageBitmap(c);
 }
 // Reduïm la foto perquè la web carregui de pressa
 async function redueix(blob) {
@@ -50,52 +98,34 @@ $('fitxer').onchange = async (e) => {
   const f = e.target.files[0];
   if (!f) return;
   try {
+    escenari = null;
     inicial = actual = await redueix(f);
     nom = f.name.replace(/\.\w+$/, '');
     fitxer = await new Promise((ok) => { pinta(true); canvas.toBlob(ok, 'image/jpeg', 0.92); });
-    ['fons', 'ia', 'original', 'jpg', 'png'].forEach((i) => ($(i).disabled = false));
+    ['fons', 'natural', 'original', 'jpg', 'png'].forEach((i) => ($(i).disabled = false));
     $('estat').textContent = '';
     pinta();
   } catch { $('estat').textContent = 'No puc obrir aquesta foto. Prova amb un JPG o PNG.'; }
 };
 $('fons').onclick = async () => {
-  let token;
-  try { token = JSON.parse(localStorage.getItem('decap-cms-user')).token; } catch {}
-  if (!token) { $('estat').textContent = 'Primer inicia sessió a /admin/ i torna aquí.'; return; }
   $('fons').disabled = true; $('estat').textContent = 'Traient el fons…';
-  try {
-    const res = await fetch('/api/foto', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fitxer });
-    if (!res.ok) throw new Error((await res.json()).error);
-    actual = await createImageBitmap(await res.blob());
-    $('estat').textContent = 'Fons tret.';
-    pinta();
-  } catch (err) { $('estat').textContent = err.message || 'No s’ha pogut treure el fons.'; }
+  try { escenari = null; actual = await retalla(); $('estat').textContent = 'Fons tret.'; pinta(); }
+  catch (err) { $('estat').textContent = err.message || 'No s’ha pogut treure el fons.'; }
   $('fons').disabled = false;
 };
-$('ia').onclick = async () => {
-  let token;
-  try { token = JSON.parse(localStorage.getItem('decap-cms-user')).token; } catch {}
-  if (!token) { $('estat').textContent = 'Primer inicia sessió a /admin/ i torna aquí.'; return; }
-  if (!$('prompt').value.trim()) { $('estat').textContent = 'Escriu què vols canviar.'; return; }
-  $('ia').disabled = true; $('estat').textContent = 'La IA hi treballa…';
+$('natural').onclick = async () => {
+  $('natural').disabled = true; $('estat').textContent = 'Retallant el ninot i creant el fons…';
   try {
-    const k = 511 / Math.max(inicial.width, inicial.height);
-    const petit = document.createElement('canvas');
-    petit.width = Math.round(inicial.width * Math.min(1, k)); petit.height = Math.round(inicial.height * Math.min(1, k));
-    petit.getContext('2d').drawImage(inicial, 0, 0, petit.width, petit.height);
-    const blob = await new Promise((ok) => petit.toBlob(ok, 'image/jpeg', 0.92));
-    const gran = 1024 / Math.max(inicial.width, inicial.height);
-    const q = new URLSearchParams({ prompt: $('prompt').value, w: Math.round(inicial.width * gran), h: Math.round(inicial.height * gran) });
-    const res = await fetch(`/api/foto?${q}`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: blob });
-    if (!res.ok) throw new Error((await res.json()).error);
-    actual = await createImageBitmap(await res.blob());
-    $('estat').textContent = 'Fet. Revisa que la peça sigui igual.';
+    if (actual === inicial) actual = await retalla();
+    escenari = await crida(`/api/fons?${new URLSearchParams({ escena: $('escena').value, w: inicial.width * 1024 / Math.max(inicial.width, inicial.height), h: inicial.height * 1024 / Math.max(inicial.width, inicial.height) })}`);
+    ['llum', 'contrast', 'saturacio'].forEach((i) => ($(i).value = 100));
+    $('estat').textContent = 'Fet. Si no t’agrada el fons, torna a prémer «Generar fons».';
     pinta();
-  } catch (err) { $('estat').textContent = err.message || 'No s’ha pogut editar.'; }
-  $('ia').disabled = false;
+  } catch (err) { $('estat').textContent = err.message || 'No s’ha pogut.'; }
+  $('natural').disabled = false;
 };
-$('original').onclick = () => { actual = inicial; ['llum', 'contrast', 'saturacio'].forEach((i) => ($(i).value = 100)); pinta(); };
-['llum', 'contrast', 'saturacio', 'ambFons', 'colorFons'].forEach((i) => ($(i).oninput = () => pinta()));
+$('original').onclick = () => { escenari = null; actual = inicial; ['llum', 'contrast', 'saturacio'].forEach((i) => ($(i).value = 100)); pinta(); };
+['llum', 'contrast', 'saturacio', 'ambFons', 'colorFons', 'ombra'].forEach((i) => ($(i).oninput = () => pinta()));
 function baixa(tipus, ext) {
   pinta(ext === 'png');
   canvas.toBlob((b) => {

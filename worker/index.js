@@ -85,8 +85,6 @@ async function foto(request, env, url) {
   if (!authorization || !repo.ok || !(await repo.json()).permissions?.push) return json({ error: 'Torna a iniciar sessió a l’admin' }, 401);
   const size = Number(request.headers.get('Content-Length'));
   if (!size || size > 10_000_000) return json({ error: 'La foto és massa gran' }, 413);
-  const prompt = (url.searchParams.get('prompt') || '').trim().slice(0, 500);
-  if (prompt) return editaAmbIA(request, env, url, prompt);
   try {
     const out = await env.IMAGES.input(request.body).transform({ segment: 'foreground' }).output({ format: 'image/png' });
     return out.response();
@@ -119,24 +117,34 @@ async function comanda(request, env, url) {
   });
 }
 
-// Edició amb FLUX.2 (Workers AI). La foto d'entrada ha de fer menys de 512 px.
-async function editaAmbIA(request, env, url, prompt) {
+// Genera NOMÉS l'escenari (FLUX.2). La foto del ninot no s'envia mai al model.
+const ESCENES = {
+  fusta: 'a light oak wooden table top, blurred cosy room behind',
+  plantes: 'a pale wooden table with soft out-of-focus green house plants behind',
+  acollidor: 'a linen blanket on a table, warm cosy living room bokeh, soft window light',
+};
+async function fons(request, env, url) {
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'Origen no permès' }, 403);
+  const authorization = request.headers.get('Authorization') || '';
+  const repo = await fetch('https://api.github.com/repos/fcoca/glamxet', {
+    headers: { Authorization: authorization, 'User-Agent': 'glamxet', Accept: 'application/vnd.github+json' },
+  });
+  if (!authorization || !repo.ok || !(await repo.json()).permissions?.push) return json({ error: 'Torna a iniciar sessió a l’admin' }, 401);
+  const escena = ESCENES[url.searchParams.get('escena')] || ESCENES.fusta;
   const mida = (v) => Math.min(1024, Math.max(256, Math.round(Number(v) / 16) * 16 || 1024));
   try {
     const form = new FormData();
-    form.append('prompt', `${prompt}. Keep the handmade textile toy exactly as it is: same shape, colours, stitching and details.`);
-    form.append('input_image_0', new Blob([await request.arrayBuffer()], { type: 'image/jpeg' }), 'foto.jpg');
+    form.append('prompt', `Empty product photography backdrop: ${escena}. Natural daylight, eye-level view, shallow depth of field, the flat surface fills the lower half of the frame. No objects in the centre, no toys, no people, no text.`);
     form.append('width', String(mida(url.searchParams.get('w'))));
     form.append('height', String(mida(url.searchParams.get('h'))));
     const multipart = new Response(form);
     const out = await env.AI.run('@cf/black-forest-labs/flux-2-klein-4b', {
       multipart: { body: multipart.body, contentType: multipart.headers.get('content-type') },
     });
-    const bytes = Uint8Array.from(atob(out.image), (c) => c.charCodeAt(0));
-    return new Response(bytes, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' } });
+    return new Response(Uint8Array.from(atob(out.image), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' } });
   } catch (e) {
     console.error(e.message);
-    return json({ error: 'La IA no ha pogut editar la foto. Potser s’ha esgotat el límit gratuït d’avui.' }, 502);
+    return json({ error: 'No s’ha pogut generar el fons. Potser s’ha esgotat el límit gratuït d’avui.' }, 502);
   }
 }
 
@@ -146,6 +154,7 @@ export default {
     if (url.pathname === '/api/checkout' && request.method === 'POST') return checkout(request, env, url);
     if (url.pathname === '/api/foto' && request.method === 'POST') return foto(request, env, url);
     if (url.pathname === '/api/comanda' && request.method === 'POST') return comanda(request, env, url);
+    if (url.pathname === '/api/fons' && request.method === 'POST') return fons(request, env, url);
     if (url.pathname === '/api/auth') return auth(env, url);
     if (url.pathname === '/api/callback') return callback(request, env, url);
     if (url.pathname.startsWith('/api/')) return new Response('No trobat', { status: 404 });
