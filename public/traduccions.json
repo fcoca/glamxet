@@ -1089,6 +1089,71 @@
    "ca": "Romania",
    "es": "Rumanía",
    "en": "Romania"
+  },
+  {
+   "ca": "Totes",
+   "es": "Todas",
+   "en": "All"
+  },
+  {
+   "ca": "Ordenar:",
+   "es": "Ordenar:",
+   "en": "Sort by:"
+  },
+  {
+   "ca": "Preu: de menys a més",
+   "es": "Precio: de menor a mayor",
+   "en": "Price: low to high"
+  },
+  {
+   "ca": "Preu: de més a menys",
+   "es": "Precio: de mayor a menor",
+   "en": "Price: high to low"
+  },
+  {
+   "ca": "Nom per al packaging (opcional)",
+   "es": "Nombre para el packaging (opcional)",
+   "en": "Name for the packaging (optional)"
+  },
+  {
+   "ca": "Ex: Per a la Carla",
+   "es": "Ej.: Para Carla",
+   "en": "E.g. For Carla"
+  },
+  {
+   "ca": "Quantitat",
+   "es": "Cantidad",
+   "en": "Quantity"
+  },
+  {
+   "ca": "També et poden agradar",
+   "es": "También te pueden gustar",
+   "en": "You may also like"
+  },
+  {
+   "ca": "Ja tens enviament gratuït a la península!",
+   "es": "¡Ya tienes envío gratuito a la península!",
+   "en": "You have free shipping to mainland Spain!"
+  },
+  {
+   "ca": "Et falten per l’enviament gratuït a la península:",
+   "es": "Te faltan para el envío gratuito a la península:",
+   "en": "Left for free mainland shipping:"
+  },
+  {
+   "ca": "Pagament segur: targeta, Bizum o PayPal",
+   "es": "Pago seguro: tarjeta, Bizum o PayPal",
+   "en": "Secure payment: card, Bizum or PayPal"
+  },
+  {
+   "ca": "Targeta, Bizum o PayPal",
+   "es": "Tarjeta, Bizum o PayPal",
+   "en": "Card, Bizum or PayPal"
+  },
+  {
+   "ca": "Tries el mètode a la pàgina segura de Stripe",
+   "es": "Eliges el método en la página segura de Stripe",
+   "en": "Choose your method on Stripe’s secure page"
   }
  ]
 }
