@@ -120,7 +120,15 @@ export function CartProvider({ children }: CartProviderProps) {
       if (form.getAttribute('action') !== '/api/add-to-cart') return;
       e.preventDefault();
       const d = new FormData(form);
-      dispatch({ type: 'ADD_ITEM', payload: { id: String(d.get('id')), nom: String(d.get('nom')), preu: Number(d.get('preu')), imatge: String(d.get('imatge')), quantitat: 1 } });
+      const id = String(d.get('id'));
+      const item = { id, nom: String(d.get('nom')), preu: Number(d.get('preu')), imatge: String(d.get('imatge')), quantitat: 1 };
+      const q = Math.min(20, Math.max(1, Math.round(Number(d.get('quantitat') || 1))));
+      for (let i = 0; i < q; i++) dispatch({ type: 'ADD_ITEM', payload: item });
+      const packaging = String(d.get('packaging') || '').trim();
+      if (packaging) {
+        const noms = JSON.parse(localStorage.getItem('glamxet-packaging') || '{}');
+        localStorage.setItem('glamxet-packaging', JSON.stringify({ ...noms, [id]: packaging }));
+      }
       if (d.get('redirect')) {
         // Desar abans de canviar de pàgina
         setTimeout(() => { window.location.href = '/carret'; }, 50);

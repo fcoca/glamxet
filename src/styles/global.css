@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather+Sans:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   html {
@@ -141,9 +141,14 @@
 :focus-visible {
   @apply outline-none ring-2 ring-glamxet-terracotta ring-offset-2 ring-offset-glamxet-cream;
 }
-/* Estil clar i net: fons blanc, fotos grans, targetes sense caixa */
-body { background-color: #fff !important; }
-.card { box-shadow: none !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; text-align: center; }
-.card > div:last-child > div { justify-content: center; gap: 1rem; }
+/* Disseny Stitch */
+body { background-color: #FFF3F4 !important; }
 #destacats-title, #instagram-title { width: 100%; text-align: center; font-size: 2rem; }
-.btn-primary, .btn-outline { border-radius: 0 !important; }
+.btn-primary, .btn-outline { border-radius: 1rem !important; }
+footer { background-color: #250412 !important; }
+
+/* Carret i pagament (Stitch) */
+.stitch-compra input:not([type=radio]):not([type=checkbox]), .stitch-compra select, .stitch-compra textarea { border: 1px solid #D99CB1; border-radius: 1rem; background: #fff; }
+.stitch-compra .rounded-2xl.p-6, .stitch-compra .space-y-4 > li, .stitch-compra .space-y-4 > article, .stitch-compra .card { background: #fff; border: 1px solid #D99CB1; border-radius: 1.5rem; box-shadow: none; }
+.stitch-compra h1, .stitch-compra h2 { font-weight: 700; }
+.stitch-compra button[type=submit], .stitch-compra a.btn-primary { border-radius: 1rem; }

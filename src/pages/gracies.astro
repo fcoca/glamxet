@@ -10,6 +10,7 @@ import Layout from '../layouts/Layout.astro';
   </section>
 </Layout>
 <script is:inline>localStorage.removeItem('glamxet-cart');
+  localStorage.removeItem('glamxet-packaging');
   const ref = new URLSearchParams(location.search).get('ref');
   if (ref) { const p = document.getElementById('ref'); p.querySelector('strong').textContent = ref; p.hidden = false; }
 </script>

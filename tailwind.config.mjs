@@ -6,26 +6,26 @@ export default {
       colors: {
         // Paleta inspirada en les imatges artesanals: tons terrosos, càlids, alegres
         glamxet: {
-          cream: '#FDF8F3',
-          sand: '#E8DCC8',
-          terracotta: '#D47B4A',
-          terracottaLight: '#E8A87C',
-          sage: '#8BA896',
-          sageLight: '#B8D0C2',
-          mustard: '#D4A84A',
-          mustardLight: '#E8D08C',
+          cream: '#FFF4F5',
+          sand: '#D99CB1',
+          terracotta: '#AF1F45',
+          terracottaLight: '#C93A60',
+          sage: '#006854',
+          sageLight: '#C4FFEA',
+          mustard: '#006B57',
+          mustardLight: '#FFE0E9',
           rose: '#C47B8A',
-          roseLight: '#DCC8D0',
-          charcoal: '#3D3D3D',
-          charcoalLight: '#6B6B6B',
+          roseLight: '#FFE0E9',
+          charcoal: '#4B2132',
+          charcoalLight: '#7E4D5F',
           white: '#FFFFFF',
         },
       },
       fontFamily: {
         // Tipografies de la marca (extretes del PDF de la targeta)
-        display: ['Crimson Text', 'Georgia', 'serif'], // Títols, text expressiu
-        body: ['Fira Sans', 'system-ui', 'sans-serif'], // Text de cos, UI
-        accent: ['Crimson Text', 'Georgia', 'serif'], // Cites, lema
+        display: ['Zilla Slab', 'Georgia', 'serif'], // Títols, text expressiu
+        body: ['Merriweather Sans', 'system-ui', 'sans-serif'], // Text de cos, UI
+        accent: ['Zilla Slab', 'Georgia', 'serif'], // Cites, lema
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out forwards',

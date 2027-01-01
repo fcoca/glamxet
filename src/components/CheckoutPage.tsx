@@ -180,7 +180,7 @@ function PaymentMethods({ orderData, items, total, onBack }: {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lang: localStorage.getItem('glamxet-lang'), client: orderData, items: items.map(({ id, quantitat }) => ({ id, quantitat })) })
+        body: JSON.stringify({ packaging: JSON.parse(localStorage.getItem('glamxet-packaging') || '{}'), lang: localStorage.getItem('glamxet-lang'), client: orderData, items: items.map(({ id, quantitat }) => ({ id, quantitat })) })
       });
       const data = await response.json();
       if (!data.url) throw new Error(data.error);
@@ -212,8 +212,8 @@ function PaymentMethods({ orderData, items, total, onBack }: {
               <text x='50' y='58' textAnchor='middle' fontFamily='system-ui' fontSize='20' fontWeight='bold' fill='#635BFF'>Stripe</text>
             </svg>
             <div>
-              <p className='font-body font-medium text-glamxet-charcoal'>Targeta de crèdit/dèbit</p>
-              <p className='font-body text-sm text-glamxet-charcoalLight'>Visa, Mastercard, Amex via Stripe</p>
+              <p className='font-body font-medium text-glamxet-charcoal'>Targeta, Bizum o PayPal</p>
+              <p className='font-body text-sm text-glamxet-charcoalLight'>Tries el mètode a la pàgina segura de Stripe</p>
             </div>
           </div>
         </label>
@@ -247,7 +247,9 @@ function PaymentMethods({ orderData, items, total, onBack }: {
 export default function CheckoutPage() {
   return (
     <CartProvider>
-      <CheckoutPageContingut />
+      <div className="stitch-compra">
+        <CheckoutPageContingut />
+      </div>
     </CartProvider>
   );
 }

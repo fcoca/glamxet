@@ -31,35 +31,21 @@ const destacats = productes.filter(p => p.data.destacat).sort((a, b) => (a.data.
   />
 
   <section class="section-container" aria-labelledby="destacats-title">
-    <div class="flex items-center justify-between mb-8">
-      <h2 id="destacats-title" class="font-display text-2xl sm:text-3xl text-glamxet-charcoal">{textos.destacats.titol}</h2>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
+      <h2 id="destacats-title" class="!w-auto !text-left font-display font-bold text-3xl text-glamxet-charcoal">{textos.destacats.titol}</h2>
+      <a href="/elaborades" class="text-sm font-semibold text-glamxet-terracotta hover:underline">{textos.destacats.botoElaborades} →</a>
     </div>
     <ProductGrid products={destacats.map(p => p.data)} />
-    
-    <div class="text-center mt-12">
-      <a href="/elaborades" class="btn-primary mr-4">{textos.destacats.botoElaborades}</a>
-      <a href="/senzilles" class="btn-outline">{textos.destacats.botoSenzilles}</a>
-    </div>
   </section>
 
   <section class="section-container bg-glamxet-cream" aria-labelledby="instagram-title">
-    <div class="mb-8 text-center">
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-3">
+      <div>
       <h2 id="instagram-title" class="font-display text-2xl sm:text-3xl text-glamxet-charcoal mb-2">{textos.instagram.titol}</h2>
       <p class="font-accent italic text-glamxet-charcoalLight">{textos.instagram.subtitol}</p>
     </div>
-    <InstagramFeed client:load />
-    <div class="text-center mt-8">
-      <a href="https://instagram.com/amblaltrama" target="_blank" rel="noopener noreferrer" class="btn-outline">{textos.instagram.boto}</a>
+      <a href="https://instagram.com/amblaltrama" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white border border-glamxet-sand px-5 py-3 text-sm font-semibold self-start">{textos.instagram.boto}</a>
     </div>
+    <InstagramFeed client:load />
   </section>
-  <script is:inline>
-    // Prova de colors sense publicar: /?color=2a9d8f
-    const c = new URLSearchParams(location.search).get('color');
-    if (/^[0-9a-f]{6}$/i.test(c || '')) {
-      const f = document.getElementById('franja');
-      const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16));
-      f.style.backgroundColor = '#' + c;
-      f.style.color = r * 0.299 + g * 0.587 + b * 0.114 > 160 ? '#3D3D3D' : '#FFFFFF';
-    }
-  </script>
 </Layout>

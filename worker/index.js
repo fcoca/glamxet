@@ -32,6 +32,8 @@ async function checkout(request, env, url) {
   const ports = Math.round(enviament(subtotal / 100, desti, tarifes) * 100);
   if (ports) line({ es: 'Envío', en: 'Shipping' }[body.lang] || 'Enviament', ports, 1);
   const c = body.client || {};
+  const noms = items.filter((x) => body.packaging?.[x.id]).map((x) => `${cataleg[x.id].nom}: ${String(body.packaging[x.id]).slice(0, 40)}`);
+  if (noms.length) p.set('payment_intent_data[metadata][packaging]', noms.join('; ').slice(0, 500));
   p.set('payment_intent_data[description]', `Comanda ${ref}`);
   p.set('payment_intent_data[metadata][ref]', ref);
   p.set('payment_intent_data[metadata][email]', String(c.email || '').trim().toLowerCase().slice(0, 200));

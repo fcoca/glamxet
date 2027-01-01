@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import ProductGrid from './ProductGrid.astro';
+import textos from '../content/textos/colleccions.json';
+
+const { inicial } = Astro.props;
+const totes = (await getCollection('productes')).sort((a, b) => (a.data.ordre || 0) - (b.data.ordre || 0));
+const compta = (c: string) => totes.filter((p) => p.data.categoria === c).length;
+const filtres = [['totes', 'Totes', totes.length], ['elaborades', textos.elaborades.titol, compta('elaborades')], ['senzilles', textos.senzilles.titol, compta('senzilles')]];
+---
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-glamxet-sand pb-4 mb-6">
+  <div class="flex flex-wrap gap-2">
+    {filtres.map(([id, nom, n]) => (
+      <button type="button" data-filtre={id} aria-pressed={id === inicial ? 'true' : 'false'} class="rounded-full border border-glamxet-sand bg-white px-4 py-2 text-sm font-semibold aria-pressed:bg-glamxet-sage aria-pressed:text-white aria-pressed:border-glamxet-sage"><span>{nom}</span> ({n})</button>
+    ))}
+  </div>
+  <label class="text-sm"><span>Ordenar:</span>
+    <select id="ordre" class="ml-2 rounded-xl border border-glamxet-sand bg-white px-3 py-2">
+      <option value="">Destacats</option><option value="1">Preu: de menys a més</option><option value="-1">Preu: de més a menys</option>
+    </select>
+  </label>
+</div>
+<ProductGrid products={totes.map((p) => p.data)} />
+<script is:inline define:vars={{ inicial }}>
+  const targetes = [...document.querySelectorAll('article[data-cat]')];
+  const llista = targetes[0]?.parentElement;
+  const botons = [...document.querySelectorAll('[data-filtre]')];
+  const filtra = (c) => {
+    botons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtre === c)));
+    targetes.forEach((t) => (t.style.display = c === 'totes' || t.dataset.cat === c ? '' : 'none'));
+  };
+  botons.forEach((b) => b.addEventListener('click', () => filtra(b.dataset.filtre)));
+  document.getElementById('ordre').addEventListener('change', (e) => {
+    const s = Number(e.target.value);
+    [...targetes].sort((a, b) => s * (a.dataset.preu - b.dataset.preu)).forEach((t) => llista.appendChild(t));
+  });
+  filtra(inicial);
+</script>

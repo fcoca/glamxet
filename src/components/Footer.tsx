@@ -1,14 +1,14 @@
 import textos from '../content/textos/general.json';
 export default function Footer() {
   return (
-    <footer className="bg-glamxet-charcoal text-glamxet-cream relative overflow-hidden">
+    <footer className="bg-[#230211] text-[#FFEFEF]">
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-glamxet-terracotta via-glamxet-mustard to-glamxet-sage" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div className="lg:col-span-1">
             <a href="/" className="flex items-center gap-2 mb-6" aria-label="GLAMXET - Inici">
-              <img src="/images/logo-glamxet-clar.png" alt="glamxet" className="h-36 w-auto" />
+            <span className="block font-display font-bold text-2xl">glamxet</span>
             </a>
             
             <p className="font-accent italic text-glamxet-sand text-sm sm:text-base leading-relaxed mb-6">{textos.peu.lema}</p>

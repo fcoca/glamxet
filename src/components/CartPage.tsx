@@ -106,6 +106,12 @@ function CartPageContingut() {
         <aside className="bg-glamxet-white rounded-2xl p-6 sm:p-8 shadow-soft lg:sticky lg:top-24">
           <h2 className="font-display text-xl text-glamxet-charcoal mb-6">Resum del carret</h2>
           
+            <div className="mb-4 rounded-2xl bg-glamxet-sageLight p-3 text-sm font-semibold" role="status">
+              {subtotal >= tarifes.peninsulaGratis
+                ? <span>Ja tens enviament gratuït a la península!</span>
+                : <><span>Et falten per l’enviament gratuït a la península:</span> <span>{(tarifes.peninsulaGratis - subtotal).toFixed(2).replace('.', ',')} €</span></>}
+              <div className="mt-2 h-1.5 rounded-full bg-white"><div className="h-full rounded-full bg-glamxet-sage" style={{ width: `${Math.min(100, (subtotal / tarifes.peninsulaGratis) * 100)}%` }} /></div>
+            </div>
           <dl className="space-y-3 mb-6">
             <div className="flex justify-between">
               <dt className="font-body text-glamxet-charcoalLight">Subtotal ({totalItems} articles)</dt>
@@ -138,7 +144,7 @@ function CartPageContingut() {
           </a>
           
           <p className="text-xs text-center text-glamxet-charcoalLight">
-            Pagament segur: Stripe · PayPal · Bizum (properament)
+            Pagament segur: targeta, Bizum o PayPal
           </p>
         </aside>
       </div>
@@ -149,7 +155,7 @@ function CartPageContingut() {
 export default function CartPage() {
   return (
     <CartProvider>
-      <CartPageContingut />
+      <div className="stitch-compra"><CartPageContingut /></div>
     </CartProvider>
   );
 }

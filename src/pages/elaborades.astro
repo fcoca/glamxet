@@ -1,7 +1,7 @@
 ---
 import textos from '../content/textos/colleccions.json';
 import Layout from '../layouts/Layout.astro';
-import ProductGrid from '../components/ProductGrid.astro';
+import Cataleg from '../components/Cataleg.astro';
 import { getCollection } from 'astro:content';
 
 const productes = await getCollection('productes');
@@ -21,7 +21,7 @@ const elaborades = productes.filter(p => p.data.categoria === 'elaborades').sort
       </p>
     </header>
     
-    <ProductGrid products={elaborades.map(p => p.data)} />
+    <Cataleg inicial="elaborades" />
     
     <div class="text-center mt-16">
       <a href="/senzilles" class="btn-outline">{textos.elaborades.enllac}</a>

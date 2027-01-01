@@ -19,6 +19,7 @@ const categoriaLabels = {
   elaborades: 'Premium',
   senzilles: 'Accessible'
 };
+const relacionats = (await getCollection('productes')).map((p) => p.data).filter((p) => p.slug !== product.slug).slice(0, 3);
 ---
 
 <Layout 
@@ -55,7 +56,7 @@ const categoriaLabels = {
         )}
       </div>
 
-      <div class="lg:sticky lg:top-24">
+      <div class="lg:sticky lg:top-24 min-w-0">
         <div class="space-y-6">
           <div>
             <span class={product.categoria === 'elaborades' ? 'badge-premium' : 'badge-accessible'}>
@@ -88,15 +89,21 @@ const categoriaLabels = {
             </div>
           )}
 
-          <form action="/api/add-to-cart" method="POST" class="w-full">
+          <form action="/api/add-to-cart" method="POST" class="rounded-3xl border border-glamxet-sand bg-glamxet-cream p-4 space-y-3">
             <input type="hidden" name="id" value={product.id} />
             <input type="hidden" name="nom" value={product.nom} />
             <input type="hidden" name="preu" value={product.preu} />
             <input type="hidden" name="imatge" value={product.imatgePrincipal} />
             <input type="hidden" name="redirect" value="/carret" />
-            <button type="submit" class="btn-primary w-full py-5 text-xl" aria-label={`Afegir ${product.nom} al carret`}>
-              Afegir al carret
-            </button>
+            {product.packagingPersonalitzat && (
+              <label class="block text-sm font-semibold">Nom per al packaging (opcional)
+                <input type="text" name="packaging" maxlength="40" placeholder="Ex: Per a la Carla" class="mt-1 w-full rounded-2xl border border-glamxet-sand bg-white px-4 py-3 font-normal" />
+              </label>
+            )}
+            <div class="flex gap-3">
+              <input type="number" name="quantitat" value="1" min="1" max="20" aria-label="Quantitat" class="w-24 rounded-2xl border border-glamxet-sand bg-white px-4 text-center" />
+              <button type="submit" class="flex-1 rounded-2xl bg-glamxet-terracotta py-3 font-semibold text-white"><span>Afegir al carret</span> · {product.preu.toFixed(2).replace('.', ',')} €</button>
+            </div>
           </form>
 
           <div class="pt-4 border-t border-glamxet-sand space-y-4 text-sm text-glamxet-charcoalLight">
@@ -110,7 +117,7 @@ const categoriaLabels = {
               <svg class="w-5 h-5 text-glamxet-sage flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
-              <span>Pagament segur amb Stripe</span>
+              <span>Pagament segur: targeta, Bizum o PayPal</span>
             </div>
             <div class="flex items-center gap-2">
               <svg class="w-5 h-5 text-glamxet-sage flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -131,6 +138,17 @@ const categoriaLabels = {
         </div>
       </div>
     )}
+    <div class="mt-12 border-t border-glamxet-sand pt-8">
+      <h2 class="font-display text-2xl mb-4">També et poden agradar</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        {relacionats.map((p) => (
+          <a href={`/producte/${p.slug}`} class="flex items-center gap-3 rounded-2xl border border-glamxet-sand bg-white p-2">
+            <img src={p.imatgePrincipal} alt="" class="w-16 h-16 rounded-xl object-cover" loading="lazy" />
+            <span><span class="block font-display font-bold">{p.nom}</span><span class="text-sm text-glamxet-terracotta">{p.preu.toFixed(2).replace('.', ',')} €</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
   </section>
   <script is:inline>
     const visor = document.getElementById('visor');

@@ -239,7 +239,7 @@ export default function CheckoutForm({ onSubmit, onDesti }: { onSubmit: (data: a
         <label htmlFor="metodePagament" className="label-field">Mètode de pagament *</label>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
-            { value: 'stripe', label: 'Targeta (Stripe)', icon: '💳' },
+            { value: 'stripe', label: 'Targeta, Bizum o PayPal', icon: '💳' },
           ].map(({ value, label, icon }) => (
             <label key={value} className={`relative cursor-pointer ${formData.metodePagament === value ? 'ring-2 ring-glamxet-terracotta' : ''}`}>
               <input
