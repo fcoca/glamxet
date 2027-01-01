@@ -102,7 +102,7 @@ const relacionats = (await getCollection('productes')).map((p) => p.data).filter
             )}
             <div class="flex gap-3">
               <input type="number" name="quantitat" value="1" min="1" max="20" aria-label="Quantitat" class="w-24 rounded-2xl border border-glamxet-sand bg-white px-4 text-center" />
-              <button type="submit" class="flex-1 rounded-2xl bg-glamxet-terracotta py-3 font-semibold text-white"><span>Afegir al carret</span> · {product.preu.toFixed(2).replace('.', ',')} €</button>
+              <button type="submit" class="flex-1 rounded-2xl bg-glamxet-terracotta py-3 font-semibold text-white"><span>Triar aquest company</span> · {product.preu.toFixed(2).replace('.', ',')} €</button>
             </div>
           </form>
 

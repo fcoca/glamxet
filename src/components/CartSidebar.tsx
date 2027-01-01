@@ -140,8 +140,9 @@ function CartSidebarContent() {
             </div>
             <p className="text-xs text-center text-glamxet-charcoalLight">IVA inclòs · L’enviament es calcula al final</p>
             <a href="/checkout" className="btn-primary w-full py-4 text-lg block text-center" onClick={closeCart}>
-              Finalitzar compra
+              Portar-los a casa
             </a>
+            <a href="/elaborades" className="block text-center rounded-2xl bg-glamxet-roseLight text-glamxet-charcoal py-3 mt-3 text-sm font-semibold">Conèixer més personatges</a>
             <p className="text-xs text-center text-glamxet-charcoalLight">Pagament segur: Stripe · PayPal · Bizum</p>
           </footer>
         )}

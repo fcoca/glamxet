@@ -1154,6 +1154,131 @@
    "ca": "Tries el mètode a la pàgina segura de Stripe",
    "es": "Eliges el método en la página segura de Stripe",
    "en": "Choose your method on Stripe’s secure page"
+  },
+  {
+   "ca": "Triar aquest company",
+   "es": "Elegir este compañero",
+   "en": "Choose this companion"
+  },
+  {
+   "ca": "Portar-los a casa",
+   "es": "Llevarlos a casa",
+   "en": "Bring them home"
+  },
+  {
+   "ca": "Conèixer més personatges",
+   "es": "Conocer más personajes",
+   "en": "Meet more characters"
+  },
+  {
+   "ca": "1. Dades d'enviament",
+   "es": "1. Datos de envío",
+   "en": "1. Shipping details"
+  },
+  {
+   "ca": "3. Confirmació",
+   "es": "3. Confirmación",
+   "en": "3. Confirmation"
+  },
+  {
+   "ca": "Notes addicionals (opcional)",
+   "es": "Notas adicionales (opcional)",
+   "en": "Additional notes (optional)"
+  },
+  {
+   "ca": "Subtotal (",
+   "es": "Subtotal (",
+   "en": "Subtotal ("
+  },
+  {
+   "ca": "articles)",
+   "es": "artículos)",
+   "en": "items)"
+  },
+  {
+   "ca": "Instruccions d'entrega, dedicatòria, etc.",
+   "es": "Instrucciones de entrega, dedicatoria, etc.",
+   "en": "Delivery instructions, dedication, etc."
+  },
+  {
+   "ca": "elteu@email.com",
+   "es": "tu@email.com",
+   "en": "you@email.com"
+  },
+  {
+   "ca": "Carrer Exemple, 123, 4t 2a",
+   "es": "Calle Ejemplo, 123, 4º 2ª",
+   "en": "1 Example Street, Flat 2"
+  },
+  {
+   "ca": "Introdueix un email vàlid",
+   "es": "Introduce un email válido",
+   "en": "Enter a valid email"
+  },
+  {
+   "ca": "Telèfon requerit",
+   "es": "Teléfono obligatorio",
+   "en": "Phone is required"
+  },
+  {
+   "ca": "Nom requerit",
+   "es": "Nombre obligatorio",
+   "en": "First name is required"
+  },
+  {
+   "ca": "Cognoms requerits",
+   "es": "Apellidos obligatorios",
+   "en": "Surname is required"
+  },
+  {
+   "ca": "Adreça requerida",
+   "es": "Dirección obligatoria",
+   "en": "Address is required"
+  },
+  {
+   "ca": "Codi postal no vàlid (no enviem a Ceuta ni Melilla)",
+   "es": "Código postal no válido (no enviamos a Ceuta ni Melilla)",
+   "en": "Invalid postcode (we do not ship to Ceuta or Melilla)"
+  },
+  {
+   "ca": "Ciutat requerida",
+   "es": "Ciudad obligatoria",
+   "en": "City is required"
+  },
+  {
+   "ca": "Mètode de pagament",
+   "es": "Método de pago",
+   "en": "Payment method"
+  },
+  {
+   "ca": "Tornar enrere",
+   "es": "Volver atrás",
+   "en": "Go back"
+  },
+  {
+   "ca": "El pagament es processa de forma segura. No guardem les dades de la teva targeta.",
+   "es": "El pago se procesa de forma segura. No guardamos los datos de tu tarjeta.",
+   "en": "Payment is processed securely. We do not store your card details."
+  },
+  {
+   "ca": "Enviar a:",
+   "es": "Enviar a:",
+   "en": "Ship to:"
+  },
+  {
+   "ca": "Enviament a la teva adreça:",
+   "es": "Envío a tu dirección:",
+   "en": "Shipping to your address:"
+  },
+  {
+   "ca": "Pagar {import}",
+   "es": "Pagar {import}",
+   "en": "Pay {import}"
+  },
+  {
+   "ca": "Enviament a la teva adreça: {import} €",
+   "es": "Envío a tu dirección: {import} €",
+   "en": "Shipping to your address: €{import}"
   }
  ]
 }

@@ -145,7 +145,6 @@
 body { background-color: #FFF3F4 !important; }
 #destacats-title, #instagram-title { width: 100%; text-align: center; font-size: 2rem; }
 .btn-primary, .btn-outline { border-radius: 1rem !important; }
-footer { background-color: #250412 !important; }
 
 /* Carret i pagament (Stitch) */
 .stitch-compra input:not([type=radio]):not([type=checkbox]), .stitch-compra select, .stitch-compra textarea { border: 1px solid #D99CB1; border-radius: 1rem; background: #fff; }

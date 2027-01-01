@@ -140,8 +140,9 @@ function CartPageContingut() {
             href="/checkout" 
             className="btn-primary w-full py-4 text-lg block text-center mb-4"
           >
-            Finalitzar compra
+            Portar-los a casa
           </a>
+          <a href="/elaborades" className="block text-center rounded-2xl bg-glamxet-roseLight text-glamxet-charcoal py-3 mt-3 text-sm font-semibold">Conèixer més personatges</a>
           
           <p className="text-xs text-center text-glamxet-charcoalLight">
             Pagament segur: targeta, Bizum o PayPal
